@@ -201,6 +201,7 @@ When creating a new version:
 - Testimonials: v1.1.1 (`hrcef-testimonials-plugin-v1.1.1.zip`)
 - Announcement Banner: v1.0.3 (`hrcef-announcement-banner-v1.0.3.zip`)
 - Grant Highlights: v1.3.1 (`hrcef-grant-highlights-v1.3.1.zip`)
+- Scholarship Finder: v1.1.0 (`hrvhs-scholarship-finder-v1.1.0.zip`)
 
 ## Site Migration Notes (Future Reference)
 
@@ -255,6 +256,19 @@ If you ever need to migrate from WordPress.com:
 - Responsive: 3 → 2 → 1 cards
 - Admin settings page with usage instructions
 
+### 4. HRVHS Scholarship Finder Plugin
+**Location:** `/hrvhs-scholarship-finder/`
+**Current Version:** v1.1.0
+**Zip File:** `hrvhs-scholarship-finder-v1.1.0.zip`
+**Status:** Ready for installation
+**Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
+
+**Features:**
+- Daily sync from a Google Sheet (single source of truth), cached in the DB so visitors never hit Google
+- `[scholarship_finder]` shortcode; filters for degree path, GPA, FAFSA/ORSAA, essay workload/topic, funding partner, interest tags
+- English/Español toggle (UI strings + tag dictionary translated; scholarship names never translated)
+- Parses section-divider rows, multi-line notes, "--" GPAs, and dollar ranges as-is from the sheet
+
 ---
 
 ## Prototypes & Development Servers
@@ -284,11 +298,19 @@ python3 -m http.server 8002
 ```
 Open: http://localhost:8002
 
+**Scholarship Finder:**
+```bash
+cd /Users/barry/Projects/hrcef-wordpress/prototypes/scholarship-finder
+python3 -m http.server 8003
+```
+Open: http://localhost:8003
+
 ### Port Assignments
 - **8000** - Testimonials Plugin
 - **8001** - Announcement Banner
 - **8002** - Grant Highlights
-- **8003+** - Future prototypes
+- **8003** - Scholarship Finder
+- **8004+** - Future prototypes
 
 ### Stopping Servers
 Press `Ctrl+C` in the terminal running the server.

@@ -56,6 +56,19 @@ Showcase Impact Teaching Grant awards with image-focused card layout.
 - HRCEF brand gradient styling
 - Responsive: 3 → 2 → 1 cards
 
+### 4. HRVHS Scholarship Finder Plugin
+**Status:** Ready for installation (v1.1.0)
+**Location:** `/hrvhs-scholarship-finder/`
+**Site:** https://eschohrcef.wordpress.com/ (HRVHS Local Scholarship Program — a separate site from hrcef.wordpress.com)
+
+Filterable, student-facing scholarship finder synced from a Google Sheet.
+
+**Features:**
+- Daily sync from a Google Sheet (single source of truth), cached in the DB
+- `[scholarship_finder]` shortcode; filter by degree path, GPA, FAFSA/ORSAA, essay workload/topic, funding partner, and interest tags
+- English/Español toggle throughout
+- Keeps its own `hrvhs-` prefix rather than `hrcef-` — see `context-docs/scholarship-finder-summary.md` for why
+
 ## Project Structure
 
 ```
@@ -63,14 +76,17 @@ hrcef-wordpress/
 ├── hrcef-testimonials-plugin/      # Testimonials plugin (deployed)
 ├── hrcef-announcement-banner/      # Banner plugin (ready)
 ├── hrcef-grant-highlights/         # Grant highlights plugin (ready)
+├── hrvhs-scholarship-finder/       # Scholarship finder plugin (ready)
 ├── prototypes/                     # HTML/CSS/JS prototypes for testing
 │   ├── testimonials-plugin/
 │   ├── announcement-banner/
-│   └── grant-highlights/
+│   ├── grant-highlights/
+│   └── scholarship-finder/
 ├── context-docs/                   # Project documentation
 │   ├── foundation-background.md    # HRCEF overview and requirements
 │   ├── hrcef-style-guide.md       # Brand colors, typography, components
 │   ├── testimonials-plugin-summary.md
+│   ├── scholarship-finder-summary.md
 │   └── hosting-and-deployment.md   # Deployment instructions
 └── README.md                       # This file
 ```
@@ -130,6 +146,7 @@ Convert prototype to WordPress plugin following HRCEF naming conventions:
 - Testimonials: v1.0.4
 - Announcement Banner: v1.0.3
 - Grant Highlights: v1.1.4
+- Scholarship Finder: v1.1.0
 
 Keep only the latest zip file in the project root.
 
@@ -155,6 +172,7 @@ See `context-docs/hrcef-style-guide.md` for complete brand specifications.
 - **Style Guide:** `context-docs/hrcef-style-guide.md`
 - **Hosting & Deployment:** `context-docs/hosting-and-deployment.md`
 - **Testimonials Plugin:** `context-docs/testimonials-plugin-summary.md`
+- **Scholarship Finder Plugin:** `context-docs/scholarship-finder-summary.md`
 
 ## Support
 
