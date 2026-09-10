@@ -72,7 +72,11 @@ Not as a one-time action — every sync fully replaces the cached data with what
 **"Can 'View & apply' map to a spreadsheet column/URL?"**
 This already works — the plugin looks for a column named `Link`, `URL`, or `Apply Link` and wires it straight to the button. You just need to add that column to the sheet and fill in URLs; no code change required.
 
-## 5. Search scope — needs some testing, as you guessed
+## 5. Search — three problems in one function
+
+All three live in `matches()` in `finder.js`, so they're one pass, not three.
+
+### 5a. Matching too much (the "community" problem)
 
 Right now the search box matches against name, notes (English + Spanish), all tags, and the category/organization label — which is why "community" surfaces every scholarship whose *category* happens to be something like "Local & Community," even when the scholarship itself isn't community-related. Two independent levers, worth trying separately:
 
@@ -80,6 +84,38 @@ Right now the search box matches against name, notes (English + Spanish), all ta
 - **Rename the broad category dividers** — "Local & Community" as an umbrella label is doing double duty (grouping *and* searchable text). If it's renamed to something more specific once the tag redesign lands, fewer accidental matches happen either way.
 
 I'd try the first change alone before touching category names, since it's reversible and easy to A/B by eye.
+
+### 5b. Matching too little in Spanish (accents)
+
+The comparison is a plain `hay.indexOf(state.q.toLowerCase())` with no diacritic folding, so any query typed without accents misses:
+
+```
+typed "educacion"  ->  "Educación"                        NO MATCH
+typed "musica"     ->  "Música y artes"                   NO MATCH
+typed "espanol"    ->  "Español"                          NO MATCH
+typed "enfermeria" ->  "Enfermería"                       NO MATCH
+typed "generacion" ->  "Primera generación universitaria" NO MATCH
+```
+
+This hits a large share of `TAG_ES`: Educación, Música y artes, Artes escénicas, Enfermería, Español, Bilingüe, Natación, Sóftbol/béisbol/básquetbol, Primera generación universitaria, Vínculos con la comunidad local. Typing without accents is the realistic case on a phone keyboard, so in practice a Spanish-speaking student searching the most obvious term in their own language gets zero results and no explanation why.
+
+Fix — fold both sides before comparing:
+
+```js
+function fold(s) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+```
+
+Verified this resolves every case above, `ñ` included (it decomposes to `n` + combining tilde under NFD).
+
+Related: cards in Spanish display `t("catName")(it.category)` — "Becas HRCEF" — while the index holds the raw `"HRCEF Scholarships"`, so the word "Becas," printed on every card, matches nothing. Fixing 5a removes this as a side effect.
+
+### 5c. Not indexing what's displayed (both languages)
+
+The card pills aren't in the haystack at all — degree label, GPA label, `fafsaReq`, `noEssay`, `multiYear` — and neither is `it.essay`. So "sin ensayo," "renovable," and "no essay" all return nothing despite being printed on the cards. Anything visible on a card should be findable from the search box.
+
+Minor inconsistency worth cleaning up in the same pass: `notes_es` is in the haystack unconditionally, so English-mode searches can match Spanish note text.
 
 One trade-off to settle alongside this: clearing filters on search (item 8 above) means students lose the ability to search *within* a filtered set. Someone who filters to 4-year + 3.0 GPA and then types "nursing" gets all nursing scholarships, including ones they don't qualify for. That's inherent to the requested behavior, not a bug — but worth confirming it's the intent.
 
