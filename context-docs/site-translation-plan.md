@@ -1,49 +1,61 @@
 # Scholarship Site Translation Plan (Spanish)
 
-Plan for translating the WordPress site itself — the ~200 individual scholarship pages, "The BIG List," and hub/instruction pages — as distinct from the scholarship finder plugin's own EN/ES toggle, which is separate and already built.
+Plan for translating the WordPress site — the individual scholarship pages linked from the program spreadsheet, plus the main navigation. Distinct from the scholarship finder plugin's own EN/ES toggle, which is already built and handled separately.
 
-## Decision: human-translated only
+## Workflow: AI first pass, native-speaker review
 
-You've confirmed the site pages should follow the same policy already set for the finder's Notes column: no machine translation. Every Spanish page is written or reviewed by a person. That points to a specific plugin choice below.
+Decided approach:
 
-## Recommended plugin: Polylang (free)
+1. **Claude drafts** a first-pass Spanish translation of each in-scope page
+2. **Jaileen (native speaker) reviews and refines** every page before anything publishes
+3. **Approved Spanish text is entered** into WordPress as the linked Spanish version of each page
 
-- **Cost:** Free, forever, for unlimited languages — no Pro purchase needed for this project (Pro adds optional DeepL machine translation and a few power-user features you won't need)
-- **Custom content:** The free version translates pages, posts, and custom post types, which should cover however the ~200 scholarship listings are structured on the site
-- **No built-in machine translation:** Translation is entered by a person for every page — nothing gets auto-translated and published without a human writing it, matching your existing policy
-- **Maturity:** One of the most widely used WordPress multilingual plugins, actively maintained
+Nothing publishes without Jaileen's review, so this stays consistent with the "no unreviewed machine translation" standard already set for the finder's Notes (ES) column — the difference is only that she starts from a draft rather than a blank page, which is a large time saving across ~78 pages.
 
-*(If this ever changes to allow machine-translation-with-review for speed, TranslatePress or Weglot would be the alternatives — happy to write that version of the plan if the policy changes later.)*
+## Scope
 
-## How it fits with what already exists
+**In scope:**
 
-This is separate from — and doesn't touch — the scholarship finder plugin's own English/Español toggle, which already works today via `finder.js`'s built-in dictionaries and the sheet's optional "Notes (ES)" column. Polylang only covers the surrounding WordPress content: individual scholarship pages, category/degree-type hub pages, "The BIG List," instructions and forms pages, and so on. The two systems run independently; a visitor could in principle be looking at the finder in English while the WordPress page around it is in Spanish, or vice versa, unless the two toggles are wired together later.
+- Individual scholarship pages **linked from the spreadsheet** (~78 rows, pending link extraction — see prerequisite below)
+- **Main navigation** menu items
 
-## Hosting requirement — piggybacks on a decision you've already made
+**Not in scope (for now):** the rest of the site — "The BIG List," area-of-study and degree-type hub pages, forms/instructions pages, FAFSA and essay guidance. These can be added as a later phase if the first pass goes well.
 
-Polylang, like any custom plugin, needs a WordPress.com plan that allows plugin installs (Business/Commerce, or the managed-hosting tier). That's the same requirement — and the same one-time migration off Premium — already planned for uploading the `hrvhs-scholarship-finder` plugin. No separate hosting decision needed; install both in the same maintenance window once the migration happens.
+Note on volume: the site advertises ~200 scholarships awarded annually, but the spreadsheet holds **78 distinct scholarship entries** across five sections (HRCEF, Gorge Community Foundation, Rotary, Lions, Local). 78 is the realistic upper bound on pages, not 200.
 
-One research note: `eschol.hrcef.org` and `eschohrcef.wordpress.com` both resolve to what looks like the same underlying WordPress site (same content structure, same "BIG List," same Kaleidoscope application integration) — very likely `eschol.hrcef.org` is (or will be) the custom domain mapped onto this same WordPress.com install, the way HANDOFF.md described for the migration. Worth a two-second confirmation before assuming they're two different codebases to translate.
+## Prerequisite: the Link column
 
-## Scale reality check
+This is the blocker, and it's the same change already recommended in `scholarship-finder-feedback-plan.md`:
 
-~200 scholarship pages plus hub pages is a lot of hand-translation — this is the main cost of the human-only approach. Suggest phasing rather than a big-bang translation:
+Right now the per-scholarship URLs appear to exist only as **hyperlinks embedded in the Scholarship Name cells**. Those don't survive CSV export, which is why the finder plugin can't see them and why "which pages are in scope" isn't currently answerable from the sheet as-published. Two ways forward:
 
-1. **Phase 1 — highest traffic:** homepage, "The BIG List," FAFSA/ORSAA and essay instructions, degree-type and area-of-study hub pages
-2. **Phase 2 — highest-value individual scholarships:** the largest awards and/or most-applied-to scholarships
-3. **Phase 3 — everything else:** remaining scholarship pages, translated on a rolling basis as time allows
+- **Preferred:** add the plain-text `Link` column to the sheet (needed for the finder's "View & apply" button anyway — one change, two payoffs). Scope then becomes self-defining: any row with a Link is in scope.
+- **Interim:** extract the embedded hyperlinks programmatically from the sheet's underlying file. Workable for generating a one-time list, but it doesn't help the finder plugin and has to be redone whenever the sheet changes.
 
-## Who translates
+Either way, **the list of in-scope pages should be reviewed and confirmed before translation starts** — some rows are nomination-only or otherwise shouldn't be public (Ten for Tomorrow Reserve, per the feedback round), and those shouldn't get translated pages.
 
-Whoever ends up reviewing the tag and Notes (ES) translations for the finder plugin is a natural fit to also review (or write) the page content, since they're already doing this kind of QA for the project. Otherwise, a volunteer or student translator group would be the next place to look.
+## Proposed process
 
-## Next steps
+1. **Confirm scope** — extract/collect the linked URLs, produce a numbered list of pages, get sign-off on the list before drafting anything
+2. **Pull page content** — fetch each linked page's English text
+3. **Draft translations** — Claude produces Spanish for each page, preserving structure (headings, eligibility bullets, deadlines, dollar amounts) and leaving proper nouns, scholarship names, and organization names untranslated per existing project convention
+4. **Package for review** — one document, page by page, English and Spanish side by side, with space for Jaileen's edits and a per-page status marker
+5. **Jaileen reviews** — she edits directly in the review document
+6. **Enter into WordPress** — approved Spanish text goes in as the Polylang-linked Spanish version of each page
+7. **Main nav** — same cycle, but small enough to do in one pass
 
-- [ ] Confirm `eschol.hrcef.org` / `eschohrcef.wordpress.com` are the same site (see note above)
-- [ ] Confirm current WordPress.com plan and whether the plugin-install migration has happened yet
-- [ ] Install & activate Polylang, add Spanish as a language
-- [ ] Agree on the Phase 1 page list
-- [ ] Identify who's doing the actual translation work
+## Open questions
+
+- **Review format for Jaileen.** A Google Doc or Sheet she can edit in place is probably easiest, and a Sheet gives a clean per-page status column ("needs work / approved"). Worth asking her what she'd actually prefer to work in before building it.
+- **Batch size.** 78 pages is a lot to hand someone at once. Suggest a pilot batch of 5–10 pages first, so she can calibrate the draft quality and flag recurring issues (tone, terminology, formality) before the remaining pages are drafted with those corrections baked in.
+- **Terminology consistency.** Scholarship/financial-aid vocabulary (FAFSA, ORSAA, GPA, "award," "recipient," "trade certificate") should be settled once and applied uniformly. Worth building a short glossary during the pilot batch and reusing it — this also feeds the finder plugin's translation file, keeping both in sync.
+- **Maintenance.** Scholarship details change year to year. Whatever the process, it needs a lightweight way to re-review the pages that changed rather than redoing all 78 annually.
+
+## Dependencies
+
+- `Link` column added to the spreadsheet (shared with the finder's "View & apply" work)
+- WordPress.com plugin-install capability + Polylang installed (shared with the finder plugin's hosting migration)
+- Jaileen's availability, and her preferred review format
 
 ---
 
