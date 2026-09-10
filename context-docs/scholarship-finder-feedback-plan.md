@@ -60,6 +60,8 @@ Roughly in order of how tightly they depend on the spreadsheet redesign landing 
    - "Financial-need paperwork" → "FAFSA/ORSAA required"
    - Button labels → "Doesn't matter" (already matches) / "FAFSA required" / "No FAFSA"
 6. **Search scope.** See below — needs a decision before I touch code.
+7. **Make "Clear all" findable.** The function already exists: `resetAll()` is wired to a "Reset all" button in the filter rail header (`.sf-reset`), plus a second one in the empty state. But `.sf-reset` is `background: none; border: none;` at 12.5px, and it sits in the sidebar while the active filter pills (`.sf-active`) render in the main results column — so someone staring at their active filters never sees it. Fix is prominence and placement, not new functionality: real button styling, and a "Clear all" appended to the active-filter pill row.
+8. **Clear filters when a search begins.** Wipe active filters when text is entered in the search box. Should trigger only on the first keystroke of a new search (i.e. when `state.q` was empty), not on every `input` event — otherwise it fights the user mid-word and makes filters unusable after searching. Filters applied *after* a search starts should still combine with it normally. Consider a brief "Filters cleared" acknowledgement, since otherwise pills vanish and the result count jumps with no explanation.
 7. **"HRCEF portal" link and the separate "scholarship documents" tag group** you mentioned aren't actually in the WordPress plugin — they only exist in the older standalone HTML prototype. Nothing to remove from the plugin; just don't carry them over if the prototype gets revisited.
 
 ## 4. Your two open questions — answered
@@ -78,6 +80,8 @@ Right now the search box matches against name, notes (English + Spanish), all ta
 - **Rename the broad category dividers** — "Local & Community" as an umbrella label is doing double duty (grouping *and* searchable text). If it's renamed to something more specific once the tag redesign lands, fewer accidental matches happen either way.
 
 I'd try the first change alone before touching category names, since it's reversible and easy to A/B by eye.
+
+One trade-off to settle alongside this: clearing filters on search (item 8 above) means students lose the ability to search *within* a filtered set. Someone who filters to 4-year + 3.0 GPA and then types "nursing" gets all nursing scholarships, including ones they don't qualify for. That's inherent to the requested behavior, not a bug — but worth confirming it's the intent.
 
 ## Suggested order of operations
 
