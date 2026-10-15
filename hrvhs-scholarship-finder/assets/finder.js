@@ -18,28 +18,34 @@
     return;
   }
   var ITEMS = payload.items || [];
-  var CATEGORIES = payload.categories || [];
+  var ORGS = payload.orgs || [];
+  var GROUPS = payload.tag_groups || [];
   if (!ITEMS.length) return;
 
   /* ------------------------------------------------------------------
-   * Translations. UI strings are complete in both languages. Tags come
-   * from the sheet, so Spanish display names live in TAG_ES below —
-   * unknown tags fall back to their English sheet value. Notes use the
-   * sheet's optional "Notes (ES)" column when it exists.
+   * Translations.
+   *
+   * The Spanish below is the reviewed set. Anything without a Spanish
+   * entry falls back to English, so a new tag or label added to the sheet
+   * never breaks the page; it just shows in English until translated.
+   * Labels whose English wording changed in 1.2 are deliberately absent
+   * from `es` until reviewed, rather than showing an out-of-date meaning.
+   *
+   * A page may set window.HRVHS_SF_ES_DRAFT = { ui, tags, essay, groups }
+   * to preview unreviewed translations. The plugin itself never does.
    * ---------------------------------------------------------------- */
   var STRINGS = {
     en: {
-      filter: "Filter", reset: "Reset all", search: "Search",
+      filter: "Filter", clearAll: "Clear all", search: "Search",
       searchPh: "Name, topic, keyword…",
       headedTo: "After high school, I’m headed to…",
       anyPath: "Any path", fourYear: "A 4-year college", tradePath: "Trade / vocational / 2-year",
-      myGpa: "My GPA", gpaHint: "Hides scholarships you fall short of",
-      needPaperwork: "Financial-need paperwork",
-      needAny: "Doesn’t matter", needFiled: "I’ve filed FAFSA/ORSAA", needSkip: "Only ones that skip it",
+      myGpa: "My GPA",
+      needPaperwork: "FAFSA/ORSAA required",
+      needAny: "Doesn’t matter", needFiled: "FAFSA required", needSkip: "No FAFSA",
       noEssayOnly: "Only show scholarships with no essay",
-      essayFocus: "Essay prompt focus", partner: "Funding partner",
-      interests: "Interests & eligibility",
-      moreInterests: "+ Show more interests", fewerInterests: "− Show fewer interests",
+      essayFocus: "Essay Bank Question",
+      showMore: "+ Show more", showFewer: "− Show fewer",
       sort: "Sort", sortAmount: "Award amount, high to low", sortAwards: "Most awards given", sortAz: "Name, A–Z",
       ofScholarships: function (n, total) { return [String(n), " of " + total + " scholarships"]; },
       degAny: "Any degree path", degFour: "4-year only", degTrade: "Trade / 2-year only",
@@ -48,30 +54,28 @@
       noEssay: "No essay", essaySee: "Essay: see page", essayOf: function (e) { return e + " essay"; },
       multiYear: "Multi-year",
       awards: function (a) { return a === "1" ? "1 award" : a + " awards"; },
+      awardsVary: "Number of awards varies",
       amountVaries: "Amount varies",
+      amountUnknown: "Amount not listed",
       viewApply: "View & apply →",
       emptyTitle: "No scholarships match yet",
-      emptyBody: "Try loosening a filter — GPA and financial-need paperwork narrow the list the most.",
+      emptyBody: "Try loosening a filter — GPA and FAFSA/ORSAA narrow the list the most.",
       emptyReset: "Reset all filters",
       gpaLe: function (g) { return "GPA ≤ " + g; },
       requiresFafsa: "Requires FAFSA/ORSAA", skipsFafsa: "Skips FAFSA/ORSAA",
       noEssayPill: "No essay only",
       removeFilter: function (l) { return "Remove filter: " + l; },
-      footer: function (d) { return "Scholarship data last updated from the program spreadsheet on " + d + ". Always verify details on each scholarship’s own page."; },
-      catName: function (c) { return c; }
+      clearedForSearch: "Other filters were cleared for this search.",
+      footer: function (d) { return "Scholarship data last updated from the program spreadsheet on " + d + ". Always verify details on each scholarship’s own page."; }
     },
     es: {
-      filter: "Filtrar", reset: "Restablecer todo", search: "Buscar",
+      filter: "Filtrar", search: "Buscar",
       searchPh: "Nombre, tema, palabra clave…",
       headedTo: "Después de la preparatoria, planeo…",
       anyPath: "Cualquier camino", fourYear: "Universidad de 4 años", tradePath: "Técnica / vocacional / 2 años",
-      myGpa: "Mi GPA", gpaHint: "Oculta las becas cuyo requisito no cumples",
-      needPaperwork: "Trámites de necesidad económica",
-      needAny: "No importa", needFiled: "Ya presenté FAFSA/ORSAA", needSkip: "Solo las que no lo piden",
+      myGpa: "Mi GPA",
+      needAny: "No importa",
       noEssayOnly: "Mostrar solo becas sin ensayo",
-      essayFocus: "Tema del ensayo", partner: "Organización patrocinadora",
-      interests: "Intereses y elegibilidad",
-      moreInterests: "+ Ver más intereses", fewerInterests: "− Ver menos intereses",
       sort: "Ordenar", sortAmount: "Monto, de mayor a menor", sortAwards: "Más becas otorgadas", sortAz: "Nombre, A–Z",
       ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
       degAny: "Cualquier tipo de estudios", degFour: "Solo universidad de 4 años", degTrade: "Solo técnica / 2 años",
@@ -79,23 +83,21 @@
       fafsaReq: "Requiere FAFSA/ORSAA",
       noEssay: "Sin ensayo", essaySee: "Ensayo: ver página", essayOf: function (e) { return "Ensayo: " + e; },
       multiYear: "Renovable (varios años)",
-      awards: function (a) { return a === "1" ? "1 beca" : a + " becas"; },
+      awards: function (a) { return a === "1" ? "1 beca" : a.replace(/\s+or\s+/i, " o ") + " becas"; },
       amountVaries: "Monto variable",
       viewApply: "Ver y solicitar →",
       emptyTitle: "Ninguna beca coincide todavía",
-      emptyBody: "Prueba quitar algún filtro — el GPA y los trámites de necesidad económica son los que más reducen la lista.",
       emptyReset: "Restablecer filtros",
       gpaLe: function (g) { return "GPA ≤ " + g; },
       requiresFafsa: "Requiere FAFSA/ORSAA", skipsFafsa: "Sin FAFSA/ORSAA",
       noEssayPill: "Solo sin ensayo",
       removeFilter: function (l) { return "Quitar filtro: " + l; },
-      footer: function (d) { return "Datos de becas actualizados desde la hoja de cálculo del programa el " + d + ". Verifica siempre los detalles en la página de cada beca."; },
-      catName: function (c) { return "Becas " + c.replace(/\s*scholarships\s*$/i, ""); }
+      footer: function (d) { return "Datos de becas actualizados desde la hoja de cálculo del programa el " + d + ". Verifica siempre los detalles en la página de cada beca."; }
     }
   };
 
-  /* Spanish display names for tag values that appear in the sheet's Tags
-   * column. Keys are lowercase. Tags not listed here show in English. */
+  /* Spanish for tag values from the sheet's "Tags: …" columns, keyed by the
+   * lowercase English value. Unlisted tags show in English. */
   var TAG_ES = {
     "community service": "Servicio comunitario",
     "agriculture": "Agricultura",
@@ -119,11 +121,27 @@
     "cascade locks": "Cascade Locks"
   };
 
+  /* Spanish for Essay Bank values, keyed by the lowercase English value. */
   var ESSAY_ES = {
     "goals": "Metas", "service": "Servicio", "personal growth": "Crecimiento personal",
     "athletics": "Deportes", "music & arts": "Música y artes", "music and arts": "Música y artes",
     "agriculture": "Agricultura", "rotary": "Rotary", "no essay": "Sin ensayo"
   };
+
+  /* Spanish for filter group headings, keyed by normalised English label
+   * ("major/career interest"). None reviewed yet. */
+  var GROUP_ES = {};
+
+  var DRAFT = window.HRVHS_SF_ES_DRAFT;
+  if (DRAFT) {
+    merge(STRINGS.es, DRAFT.ui);
+    merge(TAG_ES, DRAFT.tags);
+    merge(ESSAY_ES, DRAFT.essay);
+    merge(GROUP_ES, DRAFT.groups);
+  }
+  function merge(into, from) {
+    if (from) Object.keys(from).forEach(function (k) { into[k] = from[k]; });
+  }
 
   var lang = payload.default_lang === "es" ? "es" : "en";
   try {
@@ -131,51 +149,81 @@
     if (saved === "en" || saved === "es") lang = saved;
   } catch (e) { /* storage unavailable — keep default */ }
 
-  function t(key) { return STRINGS[lang][key]; }
-  function tagLabel(tag) {
-    if (lang === "es") {
-      var hit = TAG_ES[tag.toLowerCase()];
-      if (hit) return hit;
-    }
-    return tag;
+  function t(key) {
+    var v = STRINGS[lang][key];
+    return v !== undefined ? v : STRINGS.en[key];
   }
-  function essayLabel(e) {
-    if (lang === "es") {
-      var hit = ESSAY_ES[e.toLowerCase()];
-      if (hit) return hit;
-    }
-    return e;
+  /* Lowercase and strip accents, so "educacion" matches "Educación". */
+  function fold(s) {
+    return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+  function lookup(dict, value) {
+    if (lang !== "es") return value;
+    return dict[String(value).toLowerCase()] || value;
+  }
+  function tagLabel(v) { return lookup(TAG_ES, v); }
+  function essayLabel(v) { return lookup(ESSAY_ES, v); }
+  function groupLabel(g) {
+    if (lang !== "es") return g.label;
+    var key = fold(g.label).replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ").trim();
+    return GROUP_ES[key] || g.label;
   }
 
   /* ------------------------------------------------------------------ */
-  var CAT_COLORS = ["#12283f", "#2f7d90", "#c9861f", "#4c7a4f", "#8a5a6b", "#5b5f8f", "#7a6248"];
-  function catColor(cat) {
-    var i = CATEGORIES.indexOf(cat);
-    return CAT_COLORS[(i < 0 ? 0 : i) % CAT_COLORS.length];
+  var ORG_COLORS = ["#12283f", "#2f7d90", "#c9861f", "#4c7a4f", "#8a5a6b", "#5b5f8f", "#7a6248"];
+  function orgColor(org) {
+    var i = ORGS.indexOf(org);
+    return ORG_COLORS[(i < 0 ? 0 : i) % ORG_COLORS.length];
   }
 
-  var tagCounts = {};
-  var essaySet = {};
-  ITEMS.forEach(function (it) {
-    (it.tags || []).forEach(function (tg) { tagCounts[tg] = (tagCounts[tg] || 0) + 1; });
+  function tagsOf(it, key) {
+    var v = it.tags && it.tags[key];
+    return Array.isArray(v) ? v : [];
+  }
+  function essayParts(it) {
     var e = it.essay || "";
-    if (e && e !== "No Essay" && e !== "Not specified") {
-      e.split(",").forEach(function (part) {
-        part = part.trim();
-        if (part) essaySet[part] = true;
-      });
-    }
+    if (!e || e === "No Essay" || e === "Not specified") return [];
+    return e.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  /* Filter options: essay values alphabetically, tag values most-common first. */
+  var essaySet = {};
+  ITEMS.forEach(function (it) { essayParts(it).forEach(function (p) { essaySet[p] = true; }); });
+  var ESSAY_OPTS = Object.keys(essaySet).sort();
+
+  var GROUP_OPTS = {};
+  GROUPS.forEach(function (g) {
+    var counts = {};
+    ITEMS.forEach(function (it) {
+      tagsOf(it, g.key).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    });
+    GROUP_OPTS[g.key] = Object.keys(counts).sort(function (a, b) {
+      return (counts[b] - counts[a]) || a.localeCompare(b);
+    });
   });
-  var ALL_TAGS = Object.keys(tagCounts).sort(function (a, b) { return tagCounts[b] - tagCounts[a]; });
-  var TAGS_PRIMARY = ALL_TAGS.slice(0, 12);
-  var TAGS_EXTRA = ALL_TAGS.slice(12);
-  var ESSAY_FOCI = Object.keys(essaySet).sort();
+  var VISIBLE_CHIPS = 6;   /* shown before "Show more"… */
+  var MIN_HIDDEN = 4;      /* …but only when at least this many would be hidden */
 
   var state = {
-    q: "", degree: "all", gpa: null, fafsa: "all",
-    noEssay: false, essayFoci: [], cats: [], tags: [], sort: "amount-desc",
-    tagsOpen: false
+    q: "", degree: "all", gpa: null, fafsa: "all", noEssay: false,
+    essays: [], tags: {}, sort: "amount-desc", open: {}, cleared: false
   };
+  GROUPS.forEach(function (g) { state.tags[g.key] = []; });
+
+  /* Selection lists are emptied in place, never replaced, because chip
+   * handlers hold references to them. */
+  function listFor(groupKey) {
+    return groupKey === "__essay" ? state.essays : state.tags[groupKey];
+  }
+  function anyFilterActive() {
+    if (state.degree !== "all" || state.gpa !== null || state.fafsa !== "all" || state.noEssay || state.essays.length) return true;
+    return GROUPS.some(function (g) { return state.tags[g.key].length > 0; });
+  }
+  function clearFilters() {
+    state.degree = "all"; state.gpa = null; state.fafsa = "all"; state.noEssay = false;
+    state.essays.length = 0;
+    GROUPS.forEach(function (g) { state.tags[g.key].length = 0; });
+  }
 
   /* ---------- tiny DOM helpers ---------- */
   function el(tag, cls, text) {
@@ -194,25 +242,84 @@
     if (d === "trade") return t("degTrade");
     return t("degAny");
   }
+  function amountLabel(it) {
+    var a = (it.amount || "").trim();
+    if (!a || /^varies$/i.test(a)) return t("amountVaries");
+    if (/^unknown$/i.test(a)) return t("amountUnknown");
+    return a;
+  }
+  function awardsLabel(it) {
+    var a = (it.awards || "").trim();
+    if (!a || /^unknown$/i.test(a)) return "";
+    if (/^varies$/i.test(a)) return t("awardsVary");
+    var plus = a.match(/^varies\s*\((\d+)\+\)$/i);
+    if (plus) return t("awards")(plus[1] + "+");
+    return t("awards")(a);
+  }
+  function cardPills(it) {
+    var p = [{ text: degreeLabel(it.degree), cls: "" }];
+    p.push(it.gpa === null
+      ? { text: t("noGpaMin"), cls: "sf-good" }
+      : { text: t("gpaPlus")(Number(it.gpa).toFixed(2)), cls: "" });
+    if (it.fafsa) p.push({ text: t("fafsaReq"), cls: "sf-flag" });
+    if (it.essay === "No Essay") p.push({ text: t("noEssay"), cls: "sf-good" });
+    else if (it.essay === "Not specified" || !it.essay) p.push({ text: t("essaySee"), cls: "" });
+    else p.push({ text: t("essayOf")(essayLabel(it.essay)), cls: "" });
+    if (it.multi_year) p.push({ text: t("multiYear"), cls: "" });
+    return p;
+  }
+  function cardTopics(it) {
+    var seen = {}, out = [];
+    GROUPS.forEach(function (g) {
+      tagsOf(it, g.key).forEach(function (v) {
+        if (!seen[v]) { seen[v] = true; out.push(v); }
+      });
+    });
+    return out;
+  }
 
-  function matches(it) {
+  /* Search text per item and language: the scholarship name, its tags and
+   * essay value in both English and the current language, and the words on
+   * its pills. Fields are joined with a line break so a phrase can't match
+   * across two of them. The organization name is deliberately left out —
+   * "Gorge Community Foundation" would otherwise match every search for
+   * "community". */
+  var INDEX = {};
+  function searchText(i) {
+    if (!INDEX[lang]) {
+      INDEX[lang] = ITEMS.map(function (it) {
+        var parts = [it.name];
+        cardTopics(it).forEach(function (v) { parts.push(v, tagLabel(v)); });
+        essayParts(it).forEach(function (e) { parts.push(e, essayLabel(e)); });
+        cardPills(it).forEach(function (p) { parts.push(p.text); });
+        return parts.map(function (p) { return fold(p).replace(/\s+/g, " "); }).join("\n");
+      });
+    }
+    return INDEX[lang][i];
+  }
+
+  function matches(it, i) {
     if (state.q) {
-      var hay = (it.name + " " + (it.notes || "") + " " + (it.notes_es || "") + " " + (it.tags || []).join(" ") + " " + (it.tags || []).map(tagLabel).join(" ") + " " + it.category).toLowerCase();
-      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+      var phrase = fold(state.q).replace(/\s+/g, " ").trim();
+      if (phrase && searchText(i).indexOf(phrase) === -1) return false;
     }
     if (state.degree !== "all" && it.degree !== "any" && it.degree !== state.degree) return false;
     if (state.gpa !== null && !isNaN(state.gpa) && it.gpa !== null && it.gpa > state.gpa) return false;
     if (state.fafsa === "yes" && !it.fafsa) return false;
     if (state.fafsa === "no" && it.fafsa) return false;
     if (state.noEssay && it.essay !== "No Essay") return false;
-    if (state.essayFoci.length) {
-      var hit = state.essayFoci.some(function (f) { return (it.essay || "").indexOf(f) !== -1; });
-      if (!hit) return false;
+    if (state.essays.length) {
+      var parts = essayParts(it);
+      if (!state.essays.some(function (e) { return parts.indexOf(e) !== -1; })) return false;
     }
-    if (state.cats.length && state.cats.indexOf(it.category) === -1) return false;
-    if (state.tags.length) {
-      var all = state.tags.every(function (tg) { return (it.tags || []).indexOf(tg) !== -1; });
-      if (!all) return false;
+    /* Within a group a scholarship needs any one selected value; across
+     * groups it needs to satisfy every group with a selection. */
+    for (var g = 0; g < GROUPS.length; g++) {
+      var sel = state.tags[GROUPS[g].key];
+      if (sel.length) {
+        var have = tagsOf(it, GROUPS[g].key);
+        if (!sel.some(function (v) { return have.indexOf(v) !== -1; })) return false;
+      }
     }
     return true;
   }
@@ -234,29 +341,30 @@
   }
 
   /* ------------------------------------------------------------------
-   * The whole UI is rebuilt by buildUI(); switching language re-runs it
-   * with the same filter state.
+   * buildUI() creates every control; switching language re-runs it with
+   * the same state. Other changes update controls in place via
+   * syncControls(), so the search box keeps focus while typing.
    * ---------------------------------------------------------------- */
   var refs = {};
 
   function buildUI() {
     root.textContent = "";
     root.setAttribute("lang", lang);
+    INDEX = {};
 
     var layout = el("div", "sf-layout");
     var rail = el("aside", "sf-filters");
-    var main = el("main", "sf-main");
+    var main = el("div", "sf-main");
     layout.appendChild(rail);
     layout.appendChild(main);
     root.appendChild(layout);
 
-    /* rail head */
     var railHead = el("div", "sf-filters-head");
     railHead.appendChild(el("h2", null, t("filter")));
-    var resetBtn = el("button", "sf-reset", t("reset"));
-    resetBtn.type = "button";
-    resetBtn.addEventListener("click", resetAll);
-    railHead.appendChild(resetBtn);
+    var clearBtn = el("button", "sf-reset", t("clearAll"));
+    clearBtn.type = "button";
+    clearBtn.addEventListener("click", clearEverything);
+    railHead.appendChild(clearBtn);
     rail.appendChild(railHead);
 
     function group(labelText) {
@@ -267,25 +375,40 @@
     }
 
     refs.searchInput = el("input", "sf-search");
-    refs.searchInput.type = "text";
+    refs.searchInput.type = "search";
+    refs.searchInput.id = "hrvhs-sf-search";
     refs.searchInput.placeholder = t("searchPh");
+    refs.searchInput.setAttribute("aria-label", t("search"));
     refs.searchInput.value = state.q;
-    refs.searchInput.addEventListener("input", function () { state.q = refs.searchInput.value; render(); });
+    refs.searchInput.addEventListener("input", function () {
+      var wasEmpty = !state.q.trim();
+      state.q = refs.searchInput.value;
+      if (wasEmpty && state.q.trim() && anyFilterActive()) {
+        clearFilters();
+        state.cleared = true;
+        syncControls();
+      } else if (!state.q.trim()) {
+        state.cleared = false;
+      }
+      render();
+    });
     group(t("search")).appendChild(refs.searchInput);
 
     function segmented(labelText, key, options) {
       var wrap = el("div", "sf-seg");
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", labelText);
       options.forEach(function (opt) {
         var b = el("button", state[key] === opt.val ? "is-active" : "");
         b.type = "button";
         b.setAttribute("data-val", opt.val);
+        b.setAttribute("aria-pressed", state[key] === opt.val ? "true" : "false");
         b.appendChild(el("span", null, opt.label));
         b.appendChild(el("span", "sf-count", ""));
         b.addEventListener("click", function () {
           state[key] = opt.val;
-          wrap.querySelectorAll("button").forEach(function (x) {
-            x.classList.toggle("is-active", x.getAttribute("data-val") === opt.val);
-          });
+          state.cleared = false;
+          syncSeg(wrap, opt.val);
           render();
         });
         wrap.appendChild(b);
@@ -300,18 +423,18 @@
       { val: "trade", label: t("tradePath") }
     ]);
 
-    var gpaGroup = group(t("myGpa"));
-    var gpaRow = el("div", "sf-gpa-row");
     refs.gpaInput = el("input", "sf-gpa-input");
-    refs.gpaInput.type = "number"; refs.gpaInput.min = "0"; refs.gpaInput.max = "4"; refs.gpaInput.step = "0.05"; refs.gpaInput.placeholder = "3.20";
+    refs.gpaInput.type = "number"; refs.gpaInput.min = "0"; refs.gpaInput.max = "4"; refs.gpaInput.step = "0.05";
+    refs.gpaInput.placeholder = "3.20";
+    refs.gpaInput.id = "hrvhs-sf-gpa";
+    refs.gpaInput.setAttribute("aria-label", t("myGpa"));
     if (state.gpa !== null && !isNaN(state.gpa)) refs.gpaInput.value = String(state.gpa);
     refs.gpaInput.addEventListener("input", function () {
       state.gpa = refs.gpaInput.value === "" ? null : parseFloat(refs.gpaInput.value);
+      state.cleared = false;
       render();
     });
-    gpaRow.appendChild(refs.gpaInput);
-    gpaRow.appendChild(el("span", "sf-gpa-hint", t("gpaHint")));
-    gpaGroup.appendChild(gpaRow);
+    group(t("myGpa")).appendChild(refs.gpaInput);
 
     refs.fafsaSeg = segmented(t("needPaperwork"), "fafsa", [
       { val: "all", label: t("needAny") },
@@ -323,58 +446,59 @@
     var checkLabel = el("label", "sf-check");
     refs.noEssayCheck = el("input");
     refs.noEssayCheck.type = "checkbox";
+    refs.noEssayCheck.id = "hrvhs-sf-no-essay";
     refs.noEssayCheck.checked = state.noEssay;
-    refs.noEssayCheck.addEventListener("change", function () { state.noEssay = refs.noEssayCheck.checked; render(); });
+    refs.noEssayCheck.addEventListener("change", function () {
+      state.noEssay = refs.noEssayCheck.checked;
+      state.cleared = false;
+      render();
+    });
     checkLabel.appendChild(refs.noEssayCheck);
     checkLabel.appendChild(el("span", null, t("noEssayOnly")));
     essayCheckGroup.appendChild(checkLabel);
     rail.appendChild(essayCheckGroup);
 
-    function chipCloud(container, values, list, labelFn) {
+    function chipGroup(labelText, groupKey, values, labelFn) {
+      if (!values.length) return;
+      var list = listFor(groupKey);
+      var g = group(labelText);
+      var wrap = el("div", "sf-chips");
+      wrap.setAttribute("data-group", groupKey);
       values.forEach(function (v) {
-        var c = el("button", "sf-chip" + (list.indexOf(v) !== -1 ? " is-active" : ""), labelFn(v));
+        var c = el("button", "sf-chip", labelFn(v));
         c.type = "button";
+        c.setAttribute("data-group", groupKey);
         c.setAttribute("data-val", v);
         c.addEventListener("click", function () {
           toggleIn(list, v);
-          c.classList.toggle("is-active", list.indexOf(v) !== -1);
+          state.cleared = false;
+          syncChips();
           render();
         });
-        container.appendChild(c);
+        wrap.appendChild(c);
       });
+      g.appendChild(wrap);
+      if (values.length >= VISIBLE_CHIPS + MIN_HIDDEN) {
+        var more = el("button", "sf-more");
+        more.type = "button";
+        more.setAttribute("data-group", groupKey);
+        more.addEventListener("click", function () {
+          state.open[groupKey] = !state.open[groupKey];
+          syncChips();
+        });
+        g.appendChild(more);
+      }
     }
 
-    if (ESSAY_FOCI.length) {
-      var essayWrap = el("div", "sf-chips");
-      chipCloud(essayWrap, ESSAY_FOCI, state.essayFoci, essayLabel);
-      group(t("essayFocus")).appendChild(essayWrap);
-    }
-    if (CATEGORIES.length > 1) {
-      var catWrap = el("div", "sf-chips");
-      chipCloud(catWrap, CATEGORIES, state.cats, t("catName"));
-      group(t("partner")).appendChild(catWrap);
-    }
-
-    var tagGroup = group(t("interests"));
-    var tagPrimaryWrap = el("div", "sf-chips");
-    chipCloud(tagPrimaryWrap, TAGS_PRIMARY, state.tags, tagLabel);
-    tagGroup.appendChild(tagPrimaryWrap);
-    if (TAGS_EXTRA.length) {
-      var moreBtn = el("button", "sf-more", state.tagsOpen ? t("fewerInterests") : t("moreInterests"));
-      moreBtn.type = "button";
-      var tagExtraWrap = el("div", "sf-chips sf-chips-extra" + (state.tagsOpen ? " is-open" : ""));
-      chipCloud(tagExtraWrap, TAGS_EXTRA, state.tags, tagLabel);
-      moreBtn.addEventListener("click", function () {
-        state.tagsOpen = tagExtraWrap.classList.toggle("is-open");
-        moreBtn.textContent = state.tagsOpen ? t("fewerInterests") : t("moreInterests");
-      });
-      tagGroup.appendChild(moreBtn);
-      tagGroup.appendChild(tagExtraWrap);
-    }
+    chipGroup(t("essayFocus"), "__essay", ESSAY_OPTS, essayLabel);
+    GROUPS.forEach(function (g) {
+      chipGroup(groupLabel(g), g.key, GROUP_OPTS[g.key], tagLabel);
+    });
 
     /* results head */
     var resultsHead = el("div", "sf-results-head");
     var countP = el("div", "sf-results-count");
+    countP.setAttribute("aria-live", "polite");
     refs.countStrong = el("strong", null, String(ITEMS.length));
     refs.countTail = document.createTextNode("");
     countP.appendChild(refs.countStrong);
@@ -382,11 +506,11 @@
     resultsHead.appendChild(countP);
 
     var controls = el("div", "sf-sort");
-
     var langWrap = el("span", "sf-lang");
     [["en", "English"], ["es", "Español"]].forEach(function (o) {
       var b = el("button", "sf-lang-btn" + (lang === o[0] ? " is-active" : ""), o[1]);
       b.type = "button";
+      b.setAttribute("lang", o[0]);
       b.setAttribute("aria-pressed", lang === o[0] ? "true" : "false");
       b.addEventListener("click", function () {
         if (lang === o[0]) return;
@@ -399,8 +523,11 @@
     });
     controls.appendChild(langWrap);
 
-    controls.appendChild(el("span", null, t("sort")));
+    var sortLabel = el("label", null, t("sort"));
+    sortLabel.setAttribute("for", "hrvhs-sf-sort");
+    controls.appendChild(sortLabel);
     refs.sortSelect = el("select");
+    refs.sortSelect.id = "hrvhs-sf-sort";
     [["amount-desc", t("sortAmount")], ["awards-desc", t("sortAwards")], ["az", t("sortAz")]].forEach(function (o) {
       var opt = el("option", null, o[1]);
       opt.value = o[0];
@@ -414,62 +541,96 @@
 
     refs.activeWrap = el("div", "sf-active");
     main.appendChild(refs.activeWrap);
+    refs.clearedNote = el("p", "sf-cleared");
+    refs.clearedNote.setAttribute("role", "status");
+    main.appendChild(refs.clearedNote);
     refs.grid = el("div", "sf-cards");
     main.appendChild(refs.grid);
 
     if (payload.synced_at) {
       main.appendChild(el("p", "sf-foot", t("footer")(payload.synced_at)));
     }
+    syncChips();
   }
 
-  function resetAll() {
-    state.q = ""; state.degree = "all"; state.gpa = null; state.fafsa = "all";
-    state.noEssay = false; state.essayFoci = []; state.cats = []; state.tags = [];
-    buildUI();
+  function clearEverything() {
+    clearFilters();
+    state.q = "";
+    state.cleared = false;
+    if (refs.searchInput) refs.searchInput.value = "";
+    syncControls();
     render();
+  }
+
+  function syncSeg(segEl, val) {
+    segEl.querySelectorAll("button").forEach(function (b) {
+      var on = b.getAttribute("data-val") === val;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* Chip state, plus which chips are folded away. A selected chip always
+   * stays visible even when its group is collapsed. */
+  function syncChips() {
+    root.querySelectorAll(".sf-chips[data-group]").forEach(function (wrap) {
+      var key = wrap.getAttribute("data-group");
+      var list = listFor(key);
+      var chips = wrap.querySelectorAll(".sf-chip");
+      var open = !!state.open[key] || chips.length < VISIBLE_CHIPS + MIN_HIDDEN;
+      chips.forEach(function (c, idx) {
+        var on = list.indexOf(c.getAttribute("data-val")) !== -1;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.hidden = !open && idx >= VISIBLE_CHIPS && !on;
+      });
+      var more = wrap.parentNode.querySelector(".sf-more");
+      if (more) {
+        more.textContent = open ? t("showFewer") : t("showMore");
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+    });
+  }
+
+  function syncControls() {
+    syncSeg(refs.degreeSeg, state.degree);
+    syncSeg(refs.fafsaSeg, state.fafsa);
+    refs.gpaInput.value = state.gpa !== null && !isNaN(state.gpa) ? String(state.gpa) : "";
+    refs.noEssayCheck.checked = state.noEssay;
+    syncChips();
   }
 
   /* ---------- rendering ---------- */
   function renderCard(it) {
-    var card = el("div", "sf-card");
-    card.style.setProperty("--sf-cat", catColor(it.category));
+    var card = el("article", "sf-card");
+    card.style.setProperty("--sf-cat", orgColor(it.org));
 
-    var catRow = el("div", "sf-card-cat");
-    catRow.appendChild(el("span", "sf-dot"));
-    catRow.appendChild(document.createTextNode(t("catName")(it.category)));
-    card.appendChild(catRow);
+    var orgRow = el("div", "sf-card-cat");
+    orgRow.appendChild(el("span", "sf-dot"));
+    orgRow.appendChild(document.createTextNode(it.org));
+    card.appendChild(orgRow);
 
     card.appendChild(el("h3", null, it.name));
 
     var amtRow = el("div", "sf-amount-row");
-    amtRow.appendChild(el("div", "sf-amount", it.amount || t("amountVaries")));
-    amtRow.appendChild(el("div", "sf-awards", it.awards ? t("awards")(it.awards) : ""));
+    amtRow.appendChild(el("div", "sf-amount", amountLabel(it)));
+    amtRow.appendChild(el("div", "sf-awards", awardsLabel(it)));
     card.appendChild(amtRow);
 
     var pills = el("div", "sf-pills");
-    pills.appendChild(el("span", "sf-pill", degreeLabel(it.degree)));
-    pills.appendChild(el("span", "sf-pill" + (it.gpa === null ? " sf-good" : ""), it.gpa === null ? t("noGpaMin") : t("gpaPlus")(it.gpa.toFixed(2))));
-    if (it.fafsa) pills.appendChild(el("span", "sf-pill sf-flag", t("fafsaReq")));
-    if (it.essay === "No Essay") {
-      pills.appendChild(el("span", "sf-pill sf-good", t("noEssay")));
-    } else if (it.essay === "Not specified") {
-      pills.appendChild(el("span", "sf-pill", t("essaySee")));
-    } else {
-      pills.appendChild(el("span", "sf-pill", t("essayOf")(essayLabel(it.essay))));
-    }
-    if (it.multi_year) pills.appendChild(el("span", "sf-pill", t("multiYear")));
+    cardPills(it).forEach(function (p) {
+      pills.appendChild(el("span", "sf-pill" + (p.cls ? " " + p.cls : ""), p.text));
+    });
     card.appendChild(pills);
 
-    if (it.tags && it.tags.length) {
-      var topics = el("div", "sf-topics");
-      it.tags.forEach(function (tg) { topics.appendChild(el("span", "sf-topic", tagLabel(tg))); });
-      card.appendChild(topics);
+    var topics = cardTopics(it);
+    if (topics.length) {
+      var wrap = el("div", "sf-topics");
+      topics.forEach(function (v) { wrap.appendChild(el("span", "sf-topic", tagLabel(v))); });
+      card.appendChild(wrap);
     }
 
-    var note = (lang === "es" && it.notes_es) ? it.notes_es : it.notes;
-    if (note) card.appendChild(el("p", "sf-note", note));
-
-    if (it.link) {
+    if (it.link && /^https?:\/\//i.test(it.link)) {
       var foot = el("div", "sf-card-foot");
       var a = el("a", null, t("viewApply"));
       a.href = it.link;
@@ -484,14 +645,19 @@
   function renderActive() {
     refs.activeWrap.textContent = "";
     var pills = [];
-    if (state.q) pills.push({ label: "“" + state.q + "”", clear: function () { state.q = ""; refs.searchInput.value = ""; } });
-    if (state.degree !== "all") pills.push({ label: degreeLabel(state.degree), clear: function () { state.degree = "all"; syncSeg(refs.degreeSeg, "all"); } });
-    if (state.gpa !== null && !isNaN(state.gpa)) pills.push({ label: t("gpaLe")(state.gpa), clear: function () { state.gpa = null; refs.gpaInput.value = ""; } });
-    if (state.fafsa !== "all") pills.push({ label: state.fafsa === "yes" ? t("requiresFafsa") : t("skipsFafsa"), clear: function () { state.fafsa = "all"; syncSeg(refs.fafsaSeg, "all"); } });
-    if (state.noEssay) pills.push({ label: t("noEssayPill"), clear: function () { state.noEssay = false; refs.noEssayCheck.checked = false; } });
-    state.essayFoci.slice().forEach(function (f) { pills.push({ label: t("essayOf")(essayLabel(f)), clear: function () { toggleIn(state.essayFoci, f); syncChip(f); } }); });
-    state.cats.slice().forEach(function (c) { pills.push({ label: t("catName")(c), clear: function () { toggleIn(state.cats, c); syncChip(c); } }); });
-    state.tags.slice().forEach(function (tg) { pills.push({ label: tagLabel(tg), clear: function () { toggleIn(state.tags, tg); syncChip(tg); } }); });
+    if (state.q) pills.push({ label: "“" + state.q + "”", clear: function () { state.q = ""; refs.searchInput.value = ""; state.cleared = false; } });
+    if (state.degree !== "all") pills.push({ label: degreeLabel(state.degree), clear: function () { state.degree = "all"; } });
+    if (state.gpa !== null && !isNaN(state.gpa)) pills.push({ label: t("gpaLe")(state.gpa), clear: function () { state.gpa = null; } });
+    if (state.fafsa !== "all") pills.push({ label: state.fafsa === "yes" ? t("requiresFafsa") : t("skipsFafsa"), clear: function () { state.fafsa = "all"; } });
+    if (state.noEssay) pills.push({ label: t("noEssayPill"), clear: function () { state.noEssay = false; } });
+    state.essays.forEach(function (e) {
+      pills.push({ label: t("essayOf")(essayLabel(e)), clear: function () { toggleIn(state.essays, e); } });
+    });
+    GROUPS.forEach(function (g) {
+      state.tags[g.key].forEach(function (v) {
+        pills.push({ label: tagLabel(v), clear: function () { toggleIn(state.tags[g.key], v); } });
+      });
+    });
 
     pills.forEach(function (p) {
       var pill = el("span", "sf-active-pill");
@@ -499,24 +665,20 @@
       var x = el("button", null, "×");
       x.type = "button";
       x.setAttribute("aria-label", t("removeFilter")(p.label));
-      x.addEventListener("click", function () { p.clear(); render(); });
+      x.addEventListener("click", function () { p.clear(); syncControls(); render(); });
       pill.appendChild(x);
       refs.activeWrap.appendChild(pill);
     });
-  }
+    if (pills.length) {
+      var all = el("button", "sf-active-clear", t("clearAll"));
+      all.type = "button";
+      all.addEventListener("click", clearEverything);
+      refs.activeWrap.appendChild(all);
+    }
+    refs.activeWrap.hidden = !pills.length;
 
-  function syncSeg(segEl, val) {
-    segEl.querySelectorAll("button").forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-val") === val);
-    });
-  }
-  function syncChip(val) {
-    root.querySelectorAll('.sf-chip[data-val]').forEach(function (c) {
-      if (c.getAttribute("data-val") === val) {
-        var inAny = state.essayFoci.indexOf(val) !== -1 || state.cats.indexOf(val) !== -1 || state.tags.indexOf(val) !== -1;
-        c.classList.toggle("is-active", inAny);
-      }
-    });
+    refs.clearedNote.textContent = state.cleared ? t("clearedForSearch") : "";
+    refs.clearedNote.hidden = !state.cleared;
   }
 
   function updateCounts() {
@@ -544,10 +706,10 @@
       var empty = el("div", "sf-empty");
       empty.appendChild(el("h3", null, t("emptyTitle")));
       empty.appendChild(el("p", null, t("emptyBody")));
-      var clearBtn = el("button", null, t("emptyReset"));
-      clearBtn.type = "button";
-      clearBtn.addEventListener("click", resetAll);
-      empty.appendChild(clearBtn);
+      var resetBtn = el("button", null, t("emptyReset"));
+      resetBtn.type = "button";
+      resetBtn.addEventListener("click", clearEverything);
+      empty.appendChild(resetBtn);
       refs.grid.appendChild(empty);
     } else {
       sorted.forEach(function (it) { refs.grid.appendChild(renderCard(it)); });

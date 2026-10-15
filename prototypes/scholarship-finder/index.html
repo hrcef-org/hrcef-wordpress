@@ -1,1040 +1,715 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gorge Scholarship Finder</title>
-
 <style>
-  :root {
-    --bg: #f4f4ef;
-    --surface: #ffffff;
-    --surface-2: #ebeae2;
-    --surface-3: #e2e1d7;
-    --border: #d9d7c9;
-    --text: #1a2129;
-    --text-muted: #5b6570;
-    --text-faint: #8b8f83;
-
-    --navy: #12283f;
-    --navy-ink: #0b1c2e;
-    --teal: #2f7d90;
-    --gold: #c9861f;
-    --gold-ink: #8f5f10;
-    --orchard: #4c7a4f;
-    --plum: #8a5a6b;
-
-    --seg-active-bg: #12283f;
-    --seg-active-text: #f4f2ea;
-    --seg-active-count: #d7e3ea;
-
-    --state-flag-bg: #fbf0dc;
-    --state-flag-text: #8f5f10;
-    --state-good-bg: #e7f1e4;
-    --state-good-text: #3c6b3f;
-    --state-neutral-bg: #ecebe3;
-    --state-neutral-text: #5b6570;
-
-    --focus: #2f7d90;
-    --shadow: 0 1px 2px rgba(20,25,20,0.06), 0 8px 24px -12px rgba(20,25,20,0.18);
-    --radius: 14px;
-
-    --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-    --font-body: "Public Sans", -apple-system, "Segoe UI", sans-serif;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0e161d;
-      --surface: #16212a;
-      --surface-2: #1c2a34;
-      --surface-3: #24343f;
-      --border: #2c3d48;
-      --text: #e9edee;
-      --text-muted: #a4b3ba;
-      --text-faint: #6d7d85;
-
-      --navy: #7fa8c9;
-      --navy-ink: #cfe0ec;
-      --teal: #6dbccf;
-      --gold: #e3ab52;
-      --gold-ink: #f0c780;
-      --orchard: #7fb583;
-      --plum: #c68ea0;
-
-      --seg-active-bg: #6dbccf;
-      --seg-active-text: #0e161d;
-      --seg-active-count: #16303a;
-
-      --state-flag-bg: #3a2f1a;
-      --state-flag-text: #eec784;
-      --state-good-bg: #1f3323;
-      --state-good-text: #9bd39e;
-      --state-neutral-bg: #24343f;
-      --state-neutral-text: #a4b3ba;
-
-      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --bg: #0e161d;
-    --surface: #16212a;
-    --surface-2: #1c2a34;
-    --surface-3: #24343f;
-    --border: #2c3d48;
-    --text: #e9edee;
-    --text-muted: #a4b3ba;
-    --text-faint: #6d7d85;
-
-    --navy: #7fa8c9;
-    --navy-ink: #cfe0ec;
-    --teal: #6dbccf;
-    --gold: #e3ab52;
-    --gold-ink: #f0c780;
-    --orchard: #7fb583;
-    --plum: #c68ea0;
-
-    --seg-active-bg: #6dbccf;
-      --seg-active-text: #0e161d;
-      --seg-active-count: #16303a;
-
-      --state-flag-bg: #3a2f1a;
-    --state-flag-text: #eec784;
-    --state-good-bg: #1f3323;
-    --state-good-text: #9bd39e;
-    --state-neutral-bg: #24343f;
-    --state-neutral-text: #a4b3ba;
-
-    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
-  }
-
-  * { box-sizing: border-box; }
-  html { color-scheme: light dark; }
-
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 15px;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+    background: #f3f3ee;
+    color: #1a2129;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
+  .preview-wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 20px 48px; }
+  .preview-band {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+    padding: 11px 15px; margin-bottom: 20px;
+    background: #ffffff; border: 1px solid #d9d7c9; border-left: 3px solid #2f7d90; border-radius: 8px;
+    font-size: 13px; line-height: 1.5; color: #4c5661;
+  }
+  .preview-band strong { color: #1a2129; }
+  .preview-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #2f7d90; background: #e5f0f2; border-radius: 4px; padding: 2px 7px;
+  }
+  .preview-band span[lang="es"] { color: #6b7580; }
+/* HRVHS Scholarship Finder — scoped under .hrvhs-sf so the site theme is untouched. */
 
-  a { color: var(--teal); }
-  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
+.hrvhs-sf {
+  --sf-bg: transparent;
+  --sf-surface: #ffffff;
+  --sf-surface-2: #f1f0ea;
+  --sf-surface-3: #e6e4da;
+  --sf-border: #d9d7c9;
+  --sf-text: #1a2129;
+  --sf-text-muted: #5b6570;
+  --sf-text-faint: #83887d;
+  --sf-navy: #12283f;
+  --sf-teal: #2f7d90;
+  --sf-gold-ink: #8f5f10;
+  --sf-flag-bg: #fbf0dc;
+  --sf-flag-text: #8f5f10;
+  --sf-good-bg: #e7f1e4;
+  --sf-good-text: #3c6b3f;
+  --sf-neutral-bg: #ecebe3;
+  --sf-neutral-text: #5b6570;
+  --sf-radius: 12px;
+  --sf-shadow: 0 1px 2px rgba(20, 25, 20, 0.06), 0 8px 24px -12px rgba(20, 25, 20, 0.16);
 
-  .banner {
-    background: linear-gradient(160deg, #0b1c2e, #12283f 80%);
-    color: #f2f4f0;
-    padding: 34px clamp(16px, 4vw, 48px) 30px;
-  }
+  color: var(--sf-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
 
-  .banner-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-  }
-  .banner-eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #b9d3e0;
-    margin: 0 0 10px;
-  }
-  .banner h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(28px, 4vw, 40px);
-    line-height: 1.08;
-    margin: 0 0 10px;
-    text-wrap: balance;
-    color: #fbfaf5;
-  }
-  .banner p {
-    margin: 0;
-    max-width: 54ch;
-    color: #cdd9dd;
-    font-size: 14.5px;
-  }
-  .banner-stats {
-    display: flex;
-    gap: 26px;
-    flex-wrap: wrap;
-  }
-  .stat-num {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 26px;
-    color: #f4c877;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 11.5px;
-    color: #aebfc4;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 5px;
-  }
+.hrvhs-sf *,
+.hrvhs-sf *::before,
+.hrvhs-sf *::after { box-sizing: border-box; }
+.hrvhs-sf [hidden] { display: none !important; }
+.hrvhs-sf button:focus-visible,
+.hrvhs-sf input:focus-visible,
+.hrvhs-sf select:focus-visible,
+.hrvhs-sf a:focus-visible {
+  outline: 2px solid var(--sf-teal);
+  outline-offset: 2px;
+}
 
-  .layout {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 26px clamp(16px, 4vw, 48px) 70px;
-    display: grid;
-    grid-template-columns: 292px 1fr;
-    gap: 26px;
-    align-items: start;
-  }
-  @media (max-width: 880px) {
-    .layout { grid-template-columns: 1fr; }
-  }
+.hrvhs-sf .sf-layout {
+  display: grid;
+  grid-template-columns: 272px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 840px) {
+  .hrvhs-sf .sf-layout { grid-template-columns: 1fr; }
+}
 
-  /* ---------- Filter rail ---------- */
-  .filters {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 20px;
-    position: sticky;
-    top: 16px;
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-  }
-  @media (max-width: 880px) {
-    .filters { position: static; max-height: none; }
-  }
-  .filters-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .filters-head h2 {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0;
-  }
-  .reset-btn {
-    background: none;
-    border: none;
-    color: var(--teal);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 4px 6px;
-  }
-  .reset-btn:hover { text-decoration: underline; }
+/* ---------- filter rail ---------- */
+.hrvhs-sf .sf-filters {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+  padding: 18px;
+}
+.hrvhs-sf .sf-filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.hrvhs-sf .sf-filters-head h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.hrvhs-sf .sf-reset,
+.hrvhs-sf .sf-active-clear {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-teal);
+  border-radius: 8px;
+  color: var(--sf-teal);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+.hrvhs-sf .sf-reset:hover,
+.hrvhs-sf .sf-active-clear:hover {
+  background: var(--sf-teal);
+  color: #ffffff;
+}
 
-  .field-group { margin-bottom: 20px; }
-  .field-group:last-child { margin-bottom: 4px; }
-  .field-label {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--text-faint);
-    margin-bottom: 9px;
-  }
+.hrvhs-sf .sf-group { margin-bottom: 18px; }
+.hrvhs-sf .sf-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--sf-text-faint);
+  margin-bottom: 8px;
+}
 
-  .search-input {
-    width: 100%;
-    padding: 9px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 14px;
-  }
-  .search-input::placeholder { color: var(--text-faint); }
+.hrvhs-sf .sf-search,
+.hrvhs-sf .sf-gpa-input {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
+  font-size: 14px;
+}
+.hrvhs-sf .sf-gpa-input { width: 84px; }
+.hrvhs-sf .sf-search { -webkit-appearance: none; appearance: none; }
 
-  .segmented {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .segmented button {
-    text-align: left;
-    padding: 8px 11px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .segmented button .count {
-    font-size: 11.5px;
-    color: var(--text-faint);
-    font-variant-numeric: tabular-nums;
-  }
-  .segmented button.active {
-    background: var(--seg-active-bg);
-    border-color: var(--seg-active-bg);
-    color: var(--seg-active-text);
-  }
-  .segmented button.active .count { color: var(--seg-active-count); }
+.hrvhs-sf .sf-seg { display: flex; flex-direction: column; gap: 6px; }
+.hrvhs-sf .sf-seg button {
+  text-align: left;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-surface-2);
+  color: var(--sf-text);
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hrvhs-sf .sf-seg button .sf-count {
+  font-size: 11.5px;
+  color: var(--sf-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.hrvhs-sf .sf-seg button.is-active {
+  background: var(--sf-navy);
+  border-color: var(--sf-navy);
+  color: #f4f2ea;
+}
+.hrvhs-sf .sf-seg button.is-active .sf-count { color: #d7e3ea; }
 
-  .gpa-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .gpa-row input[type="number"] {
-    width: 76px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-  }
-  .gpa-hint { font-size: 12px; color: var(--text-faint); margin-top: 7px; }
+.hrvhs-sf .sf-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.hrvhs-sf .sf-check input { margin-top: 3px; }
 
-  .check-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 13.5px;
-    cursor: pointer;
-    margin-bottom: 8px;
-    color: var(--text);
-  }
-  .check-row input { margin-top: 3px; accent-color: var(--teal); }
+.hrvhs-sf .sf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hrvhs-sf .sf-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-surface-2);
+  color: var(--sf-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hrvhs-sf .sf-chip.is-active {
+  background: var(--sf-teal);
+  border-color: var(--sf-teal);
+  color: #ffffff;
+}
+.hrvhs-sf .sf-more {
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: var(--sf-teal);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
 
-  .chip-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-muted);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--font-body);
-  }
-  .chip.active {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: #fff;
-  }
-  .more-toggle {
-    margin-top: 9px;
-    background: none;
-    border: none;
-    color: var(--teal);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 0;
-  }
-  .extra-chips { display: none; margin-top: 8px; }
-  .extra-chips.open { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* ---------- Results ---------- */
-  .results-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 14px;
-  }
-  .results-count {
-    font-size: 14px;
-    color: var(--text-muted);
-  }
-  .results-count strong { color: var(--text); font-variant-numeric: tabular-nums; }
-  .sort-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
-  .sort-row select {
-    padding: 7px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 13px;
-  }
+/* ---------- results ---------- */
+.hrvhs-sf .sf-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.hrvhs-sf .sf-results-count { font-size: 14px; color: var(--sf-text-muted); }
+.hrvhs-sf .sf-results-count strong { color: var(--sf-text); }
+.hrvhs-sf .sf-sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sf-text-muted); }
+.hrvhs-sf .sf-sort select {
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-surface);
+  color: var(--sf-text);
+  font-size: 13px;
+}
 
-  .active-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-  .active-filters .pill-x {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface-3);
-    border-radius: 999px;
-    padding: 4px 6px 4px 11px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .active-filters .pill-x button {
-    background: var(--border);
-    border: none;
-    border-radius: 999px;
-    width: 16px;
-    height: 16px;
-    line-height: 16px;
-    text-align: center;
-    cursor: pointer;
-    color: var(--text);
-    font-size: 11px;
-    padding: 0;
-  }
+.hrvhs-sf .sf-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.hrvhs-sf .sf-active-clear { padding: 4px 11px; border-radius: 999px; font-size: 12px; }
+.hrvhs-sf .sf-cleared {
+  margin: -6px 0 14px;
+  font-size: 12.5px;
+  color: var(--sf-text-muted);
+}
+.hrvhs-sf .sf-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--sf-surface-3);
+  border-radius: 999px;
+  padding: 4px 6px 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hrvhs-sf .sf-active-pill button {
+  background: var(--sf-border);
+  border: none;
+  border-radius: 999px;
+  width: 16px;
+  height: 16px;
+  line-height: 14px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--sf-text);
+  font-size: 11px;
+  padding: 0;
+}
 
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
+.hrvhs-sf .sf-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
 
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 18px 18px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    border-top: 3px solid var(--cat-color, var(--navy));
-  }
+.hrvhs-sf .sf-card {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+  box-shadow: var(--sf-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 3px solid var(--sf-cat, var(--sf-navy));
+}
 
-  .card-cat {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-faint);
-  }
-  .card-cat .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--cat-color, var(--navy));
-    flex-shrink: 0;
-  }
+.hrvhs-sf .sf-card-cat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sf-text-faint);
+}
+.hrvhs-sf .sf-card-cat .sf-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sf-cat, var(--sf-navy));
+  flex-shrink: 0;
+}
 
-  .card h3 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 17px;
-    line-height: 1.28;
-    margin: 0;
-    text-wrap: balance;
-  }
+.hrvhs-sf .sf-card h3 {
+  font-size: 16.5px;
+  line-height: 1.3;
+  margin: 0;
+}
 
-  .card-amount-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .card-amount {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 21px;
-    color: var(--gold-ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .card-awards {
-    font-size: 12px;
-    color: var(--text-faint);
-    text-align: right;
-    white-space: nowrap;
-  }
+.hrvhs-sf .sf-amount-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hrvhs-sf .sf-amount {
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--sf-gold-ink);
+  font-variant-numeric: tabular-nums;
+}
+.hrvhs-sf .sf-awards {
+  font-size: 12px;
+  color: var(--sf-text-faint);
+  white-space: nowrap;
+}
 
-  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill {
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: var(--state-neutral-bg);
-    color: var(--state-neutral-text);
-  }
-  .pill.good { background: var(--state-good-bg); color: var(--state-good-text); }
-  .pill.flag { background: var(--state-flag-bg); color: var(--state-flag-text); }
+.hrvhs-sf .sf-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hrvhs-sf .sf-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sf-neutral-bg);
+  color: var(--sf-neutral-text);
+}
+.hrvhs-sf .sf-pill.sf-good { background: var(--sf-good-bg); color: var(--sf-good-text); }
+.hrvhs-sf .sf-pill.sf-flag { background: var(--sf-flag-bg); color: var(--sf-flag-text); }
 
-  .card-topics { display: flex; flex-wrap: wrap; gap: 5px; }
-  .topic-chip {
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: var(--surface-2);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
+.hrvhs-sf .sf-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+.hrvhs-sf .sf-topic {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--sf-surface-2);
+  color: var(--sf-text-muted);
+  border: 1px solid var(--sf-border);
+}
 
-  .card-note {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin: 0;
-  }
+.hrvhs-sf .sf-card-foot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--sf-border);
+}
+.hrvhs-sf .sf-card-foot a {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sf-teal);
+  text-decoration: none;
+}
+.hrvhs-sf .sf-card-foot a:hover { text-decoration: underline; }
 
-  .card-footer {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .card-footer a {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--teal);
-    text-decoration: none;
-  }
-  .card-footer a:hover { text-decoration: underline; }
-  .card-footer .src {
-    font-size: 10.5px;
-    color: var(--text-faint);
-  }
+.hrvhs-sf .sf-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--sf-text-muted);
+  background: var(--sf-surface);
+  border: 1px dashed var(--sf-border);
+  border-radius: var(--sf-radius);
+}
+.hrvhs-sf .sf-empty h3 { margin: 0 0 6px; color: var(--sf-text); }
+.hrvhs-sf .sf-empty button {
+  margin-top: 12px;
+  background: var(--sf-navy);
+  color: #ffffff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
 
-  .empty-state {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-muted);
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-  }
-  .empty-state h3 { font-family: var(--font-display); font-weight: 600; margin: 0 0 6px; color: var(--text); }
-  .empty-state button {
-    margin-top: 14px;
-    background: var(--navy);
-    color: #fff;
-    border: none;
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--font-body);
-    font-size: 13px;
-  }
+.hrvhs-sf .sf-foot {
+  margin-top: 18px;
+  font-size: 11.5px;
+  color: var(--sf-text-faint);
+}
 
-  .foot-note {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 clamp(16px, 4vw, 48px) 50px;
-    font-size: 12px;
-    color: var(--text-faint);
-    line-height: 1.6;
-  }
-  .foot-note strong { color: var(--text-muted); }
+/* language toggle */
+.hrvhs-sf .sf-lang {
+  display: inline-flex;
+  border: 1px solid var(--sf-border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-right: 10px;
+}
+.hrvhs-sf .sf-lang-btn {
+  background: var(--sf-surface);
+  border: none;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sf-text-muted);
+  cursor: pointer;
+}
+.hrvhs-sf .sf-lang-btn.is-active {
+  background: var(--sf-navy);
+  color: #f4f2ea;
+}
 
-  .lang-toggle {
-    display: inline-flex;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-right: 6px;
-  }
-  .lang-btn {
-    background: var(--surface);
-    border: none;
-    padding: 6px 13px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    font-family: var(--font-body);
-  }
-  .lang-btn.active {
-    background: var(--seg-active-bg);
-    color: var(--seg-active-text);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .card { transition: transform 0.14s ease, box-shadow 0.14s ease; }
-    .card:hover { transform: translateY(-2px); }
-  }
 </style>
-
-<div class="banner">
-  <div class="banner-inner">
-    <div>
-      <p class="banner-eyebrow">HRCEF &middot; Hood River Valley Local Scholarship Program</p>
-      <h1 id="bannerTitle">Find the scholarships built for your plan after HRVHS</h1>
-      <p id="bannerSub">Filter the county&rsquo;s full local scholarship list by degree path, GPA, financial-need paperwork, and essay
-        workload &mdash; pulled from the same spreadsheet your counselors keep current.</p>
-    </div>
-    <div class="banner-stats">
-      <div><div class="stat-num" id="statCount">78</div><div class="stat-label" id="statL1">Scholarships</div></div>
-      <div><div class="stat-num">$500K+</div><div class="stat-label" id="statL2">Awarded / year</div></div>
-      <div><div class="stat-num">5</div><div class="stat-label" id="statL3">Funding partners</div></div>
-    </div>
-  </div>
+</head>
+<body>
+<div class="preview-wrap">
+  <p class="preview-band">
+    <span class="preview-tag">Preview</span>
+    <span><strong>Scholarship finder plugin 1.2.0</strong>, running on the program spreadsheet as of October 15, 2026. Spanish mode uses draft translations awaiting review.</span>
+    <span lang="es">Vista previa: la versión en español es un borrador pendiente de revisión.</span>
+  </p>
+	<div id="hrvhs-scholarship-finder" class="hrvhs-sf" data-hrvhs-sf>
+		<noscript><p>The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.</p></noscript>
+	</div>
+	<script type="application/json" id="hrvhs-sf-data">{"items":[{"name":"AVID Scholarship","org":"Hood River County Education Foundation","awards":"Varies","amount":"$500","amount_sort":500,"gpa":3,"fafsa":true,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Club / Organization"]},"link":"https://eschol.hrcef.org/hrcef-avid-scholarships/"},{"name":"Beachman / Jakku Memorial Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"Service","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"],"location":["Oregon School"]},"link":"https://eschol.hrcef.org/hrcef-beachman-jakku-scholarship/"},{"name":"Beardsley Family Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$2,000","amount_sort":2000,"gpa":3,"fafsa":true,"essay":"No Essay","degree":"any","multi_year":false,"tags":{"major-career-interest":["Business","Education"]},"link":"https://eschol.hrcef.org/beardsley-family-scholarship/"},{"name":"Bev \u0026 Jay Bryant Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"No Essay","degree":"any","multi_year":false,"tags":{"athletics":["Any sport"]},"link":"https://eschol.hrcef.org/jay-bryant-memorial-scholarship/"},{"name":"Board of Directors Scholarships","org":"Hood River County Education Foundation","awards":"Varies (5+)","amount":"$250-$1000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"No Essay","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hrcef-board-of-directors-scholarships/"},{"name":"Butch Gehrig Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$2,000","amount_sort":2000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"trade","multi_year":true,"tags":{"major-career-interest":["Automotive"]},"link":"https://eschol.hrcef.org/hrcef-butch-gehrig-memorial-scholarship/"},{"name":"Cascade Locks Alumni Scholarship","org":"Hood River County Education Foundation","awards":"Varies","amount":"$1,500","amount_sort":1500,"gpa":2.5,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":{"location":["Cascade Locks"]},"link":"https://eschol.hrcef.org/cascade-locks-alumni-scholarship/"},{"name":"Duckwall-Pooley Sons \u0026 Daughters Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":{"background":["Family in Agriculture"]},"link":"https://eschol.hrcef.org/hrcef-duckwall-pooley-sons-daughters-scholarship/"},{"name":"Dick Roth Memorial Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Athletics","degree":"any","multi_year":false,"tags":{"athletics":["Swimming","Water Polo"]},"link":"https://eschol.hrcef.org/dick-roth-memorial-scholarship/"},{"name":"Earl C. Koberg Memorial","org":"Hood River County Education Foundation","awards":"6","amount":"$1,000","amount_sort":1000,"gpa":3.5,"fafsa":true,"essay":"Goals","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hrcef-earl-c-koberg-scholarship/"},{"name":"Hogg Family Scholarship (next offere 25-26)","org":"Hood River County Education Foundation","awards":"1","amount":"$4,000","amount_sort":4000,"gpa":2.5,"fafsa":true,"essay":"Music \u0026 Arts","degree":"four","multi_year":true,"tags":{"extracurricular":["Performing Arts"]},"link":"https://eschol.hrcef.org/hrcef-hogg-family-scholarship/"},{"name":"Hood River Community Service Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$20,000","amount_sort":20000,"gpa":null,"fafsa":true,"essay":"Service","degree":"four","multi_year":true,"tags":{"extracurricular":["Community Service"]},"link":"https://eschol.hrcef.org/hrcef-hood-river-community-service-scholarship/"},{"name":"Isabel Gilkerson Memorial Scholarship","org":"Hood River County Education Foundation","awards":"3","amount":"$12,500","amount_sort":12500,"gpa":2.75,"fafsa":true,"essay":"Agriculture","degree":"any","multi_year":true,"tags":{"major-career-interest":["Agriculture"],"extracurricular":["Student in Agriculture"]},"link":"https://eschol.hrcef.org/hrcef-isabel-gilkerson-memorial-scholarship/"},{"name":"Jason Ashby Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$2,500","amount_sort":2500,"gpa":3,"fafsa":false,"essay":"Personal Growth","degree":"any","multi_year":false,"tags":{"major-career-interest":["Agriculture"]},"link":"https://eschol.hrcef.org/hrcef-jason-ashby-memorial-scholarship/"},{"name":"Jeff \u0026 Melissa Rippey Scholarship","org":"Hood River County Education Foundation","awards":"5","amount":"$6,000","amount_sort":6000,"gpa":2.75,"fafsa":true,"essay":"Goals","degree":"trade","multi_year":true,"tags":[],"link":"https://eschol.hrcef.org/hrcef-jeff-and-melissa-rippey-scholarship/"},{"name":"Jim Carnes Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,500","amount_sort":1500,"gpa":2.8,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":{"major-career-interest":["Education"]},"link":"https://eschol.hrcef.org/hrcef-jim-carnes-memorial-scholarship/"},{"name":"John \u0026 Martha Weber Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"No Essay","degree":"any","multi_year":false,"tags":{"background":["First Generation"]},"link":"https://eschol.hrcef.org/hrcef-john-martha-weber-memorial-scholarship/"},{"name":"Kate Mills Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,500","amount_sort":1500,"gpa":null,"fafsa":true,"essay":"Goals","degree":"any","multi_year":false,"tags":{"major-career-interest":["Performing Arts","Environmental Science","Agriculture"],"background":["Parkdale","Mid-Valley"]},"link":"https://eschol.hrcef.org/hrcef-kate-mills-memorial-scholarship/"},{"name":"Kyle Wood Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$2,500","amount_sort":2500,"gpa":3,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["Business"]},"link":"https://eschol.hrcef.org/hrcef-kyle-wood-memorial-scholarship/"},{"name":"Marie Asai Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$10,000","amount_sort":10000,"gpa":3,"fafsa":true,"essay":"Personal Growth","degree":"any","multi_year":true,"tags":{"extracurricular":["Student Employment","Community Service"],"background":["Women","Leadership","Minority"]},"link":"https://eschol.hrcef.org/hrcef-marie-asai-memorial-scholarship/"},{"name":"Mary Clifford Memorial Scholarship","org":"Hood River County Education Foundation","awards":"3","amount":"$5,000","amount_sort":5000,"gpa":3,"fafsa":true,"essay":"Goals","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hrcef-mary-clifford-memorial-scholarship/"},{"name":"Masami \"Min\" Asai Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":3.25,"fafsa":false,"essay":"Custom Prompt","degree":"four","multi_year":false,"tags":{"location":["Oregon School","Washington School"]},"link":"https://eschol.hrcef.org/hrcef-masami-min-asai-memorial-scholarship/"},{"name":"Megan Perkins Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,500","amount_sort":1500,"gpa":2.5,"fafsa":true,"essay":"Music \u0026 Arts","degree":"four","multi_year":false,"tags":{"extracurricular":["Performing Arts"]},"link":"https://eschol.hrcef.org/hrcef-megan-perkins-memorial-scholarship/"},{"name":"Mike's Ice Cream Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$4,000","amount_sort":4000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":true,"tags":{"background":["Bilingual"]},"link":"https://eschol.hrcef.org/hrcef-mikes-ice-cream-scholarship/"},{"name":"Monte Hull Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Athletics","degree":"any","multi_year":false,"tags":{"athletics":["Basketball","Baseball","Softball"]},"link":"https://eschol.hrcef.org/hrcef-monte-hull-memorial-scholarship/"},{"name":"Parkdale Elementary Alumni Scholarship","org":"Hood River County Education Foundation","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":2.5,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"location":["Parkdale"]},"link":"https://eschol.hrcef.org/hrcef-parkdale-elementary-alumni-scholarship/"},{"name":"Parkdale VFW Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":2.5,"fafsa":false,"essay":"No Essay","degree":"any","multi_year":false,"tags":{"location":["Parkdale"]},"link":"https://eschol.hrcef.org/hrcef-parkdale-vfw-scholarship/"},{"name":"Phil Brady Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,500","amount_sort":1500,"gpa":null,"fafsa":true,"essay":"Goals","degree":"any","multi_year":false,"tags":{"major-career-interest":["Education"],"background":["First Generation"]},"link":"https://eschol.hrcef.org/hrcef-phil-brady-memorial-scholarship/"},{"name":"Providence Hood River Memorial Hospital Healing Careers Scholarship","org":"Hood River County Education Foundation","awards":"8","amount":"$2,000","amount_sort":2000,"gpa":2.75,"fafsa":true,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["Healthcare","Human Services"],"background":["Bilingual"]},"link":""},{"name":"Rod \u0026 Mary Anne Parrott Scholarship (next offered 27-28)","org":"Hood River County Education Foundation","awards":"1","amount":"$8,000","amount_sort":8000,"gpa":3,"fafsa":true,"essay":"Custom Prompt","degree":"any","multi_year":true,"tags":[],"link":""},{"name":"Ryan Bowe Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"athletics":["Cross Country","Track"]},"link":"https://eschol.hrcef.org/hrcef-ryan-bowe-memorial-scholarship/"},{"name":"Sally H. Connell Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"No Essay","degree":"four","multi_year":false,"tags":{"location":["Oregon State University"]},"link":"https://eschol.hrcef.org/hrcef-sally-h-connell-memorial-scholarship/"},{"name":"Steve Gates Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$1,500","amount_sort":1500,"gpa":3,"fafsa":false,"essay":"Athletics","degree":"any","multi_year":false,"tags":{"athletics":["Soccer","Skiing","Tennis","Softball","Baseball","River Sports"]},"link":"https://eschol.hrcef.org/hrcef-steve-gates-memorial-scholarship/"},{"name":"Susan Kay McCarthy Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$2,500","amount_sort":2500,"gpa":3.25,"fafsa":true,"essay":"Goals","degree":"any","multi_year":false,"tags":{"major-career-interest":["Agriculture","STEM"]},"link":""},{"name":"Susanna Black Gabay Memorial Scholarship","org":"Hood River County Education Foundation","awards":"1","amount":"$2,000","amount_sort":2000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"background":["Mental Health"]},"link":""},{"name":"Ted Webber Memorial Scholarship","org":"Hood River County Education Foundation","awards":"2","amount":"$1,500","amount_sort":1500,"gpa":3,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":{"location":["May Street"]},"link":""},{"name":"Gorham Babson Family Scholarship","org":"Gorge Community Foundation","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["Nursing"]},"link":"https://eschol.hrcef.org/gorge-community-foundation-gorham-babson-family-scholarship/"},{"name":"Black in the Gorge Scholarship","org":"Gorge Community Foundation","awards":"Unknown","amount":"Unknown","amount_sort":null,"gpa":2.8,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"background":["Minority"]},"link":"https://eschol.hrcef.org/gcf-black-in-the-gorge-scholarship/"},{"name":"Greg Bumper Simpson Scholarship","org":"Gorge Community Foundation","awards":"Unknown","amount":"Unknown","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["First Responder","Emergency Healthcare","Fire Sciences"]},"link":"https://eschol.hrcef.org/gcf-greg-bumper-simpson-memorial-first-responder-fund/"},{"name":"Hood River Valley LEO Community Service Scholarship","org":"Gorge Community Foundation","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":true,"essay":"Custom Prompt","degree":"any","multi_year":true,"tags":{"extracurricular":["Community Service"]},"link":"https://eschol.hrcef.org/hood-river-valley-leo-community-service-scholarship/"},{"name":"Jernstedt Scholarship","org":"Gorge Community Foundation","awards":"1","amount":"Varies","amount_sort":null,"gpa":3.2,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"],"background":["Bilingual","Leadership"]},"link":"https://eschol.hrcef.org/gorge-community-foundation-jernstedt-scholarship/"},{"name":"Johnson Family Legacy Scholarship","org":"Gorge Community Foundation","awards":"1","amount":"$5,000","amount_sort":5000,"gpa":3,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"]},"link":"https://eschol.hrcef.org/gcf-johnson-family-legacy-scholarship/"},{"name":"Larry Sohler Trade School Scholarship","org":"Gorge Community Foundation","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":2.75,"fafsa":false,"essay":"Goals","degree":"trade","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/gcf-larry-sohler-trade-school-scholarship/"},{"name":"Laura Douglass Schaefer Memorial Scholarship","org":"Gorge Community Foundation","awards":"1","amount":"$20,000","amount_sort":20000,"gpa":null,"fafsa":true,"essay":"Music and Arts","degree":"any","multi_year":true,"tags":{"extracurricular":["Performing Arts"]},"link":"https://eschol.hrcef.org/gorge-community-foundation-laura-douglass-schaefer-memorial-music-scholarship/"},{"name":"Gorge Technology Alliance - Corwin Hardham Memorial Scholarship","org":"Gorge Community Foundation","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["STEM"],"extracurricular":["STEM"]},"link":"https://eschol.hrcef.org/gorge-technology-alliance-corwin-hardham-memorial-scholarship/"},{"name":"Hood River Rotary Scholarship","org":"The Hood River Rotary Club","awards":"10-15","amount":"$2,500 - $3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hood-river-rotary/"},{"name":"Alber Memorial Scholarship for Children of Military Service Personnel","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"any","multi_year":false,"tags":{"background":["Family in Military"]},"link":"https://eschol.hrcef.org/hood-river-rotary-foundation-alber-memorial-scholarship-for-children-of-military-service-personnel/"},{"name":"Bernice Hoffman Scholarship","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"four","multi_year":false,"tags":{"major-career-interest":["Education"]},"link":"https://eschol.hrcef.org/hood-river-rotary-bernice-hoffman-scholarship/"},{"name":"Maria Reier Scholarship","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"any","multi_year":false,"tags":{"background":["Immigration"]},"link":"https://eschol.hrcef.org/hood-river-rotary-maria-reier-scholarship/"},{"name":"Mason Scholarship for Children of First Responders","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"any","multi_year":false,"tags":{"background":["Family First Responder"]},"link":"https://eschol.hrcef.org/hood-river-rotary-foundation-mason-scholarship-for-children-of-first-responders/"},{"name":"Roy Reierson Memorial Scholarship","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"four","multi_year":false,"tags":{"extracurricular":["Student in Agriculture"]},"link":"https://eschol.hrcef.org/hood-river-rotary-foundation-roy-reierson-memorial-scholarship/"},{"name":"Sheppard Family Scholarship","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"any","multi_year":true,"tags":{"major-career-interest":["Agriculture"],"background":["First Generation"]},"link":"https://eschol.hrcef.org/hood-river-rotary-sheppard-family-scholarship/"},{"name":"Ted \u0026 Sylvia Brown Scholarship","org":"Hood River Rotary Foundation","awards":"1","amount":"$3,000","amount_sort":3000,"gpa":2.5,"fafsa":false,"essay":"Rotary","degree":"trade","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hood-river-rotary-ted-sylvia-brown-scholarship/"},{"name":"Beverly Thoman Memorial Scholarship","org":"The Hood River Lions Club","awards":"5","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Goals","degree":"trade","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hood-river-lions-club-beverly-thoman-memorial-scholarship/"},{"name":"Hood River Lions Club Scholarship Fund in Memory of Patti Simpson, Kevin White, Dorothy Odell \u0026 James Matthews","org":"The Hood River Lions Club","awards":"12","amount":"$1,500","amount_sort":1500,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"]},"link":"https://eschol.hrcef.org/hood-river-lions-club-patti-simpson-kevin-white-memorial-scholarship/"},{"name":"American Legion Hood River Post #22 Scholarship","org":"The American Legion","awards":"2","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"background":["Family in Military"]},"link":"https://eschol.hrcef.org/american-legion-hood-river-post-22-scholarship/"},{"name":"Cascade Eye Center Scholarship","org":"The Cascade Eye Center","awards":"2","amount":"$500","amount_sort":500,"gpa":3.5,"fafsa":false,"essay":"Goals","degree":"four","multi_year":false,"tags":{"major-career-interest":["Healthcare"]},"link":"https://eschol.hrcef.org/cascade-eye-center-scholarship/"},{"name":"Columbia Gorge Fruit Growers Scholarship","org":"The Columbia Gorge Fruit Growers","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":3.25,"fafsa":false,"essay":"Agriculture","degree":"any","multi_year":false,"tags":{"major-career-interest":["Agriculture"],"background":["Family in Agriculture"]},"link":"https://eschol.hrcef.org/columbia-gorge-fruit-growers-scholarship/"},{"name":"Delta Kappa Chapter of Epsilon Sigma Alpha International Scholarship","org":"The Delta Kappa Chapter of Epsilon Sigma Alpha International","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/delta-kappa-chapter-of-epsilon-sigma-alpha-international-scholarship/"},{"name":"Gene Euwer \u0026 Ray T. Yasui Memorial Scholarship","org":"Diamond Fruit Growers","awards":"2","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Goals","degree":"four","multi_year":false,"tags":{"background":["Family in Agriculture"]},"link":"https://eschol.hrcef.org/diamond-fruit-growers-gene-euwer-memorial-scholarship/"},{"name":"Duckwall-Pooley Fruit Company Scholarship","org":"Duckwall Fruit","awards":"2","amount":"$2,500","amount_sort":2500,"gpa":3.5,"fafsa":false,"essay":"Personal Growth","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"]},"link":"https://eschol.hrcef.org/duckwall-pooley-fruit-company-scholarship/"},{"name":"Millie May Memorial Scholarship","org":"Helping Hands Against Violence (HHAV)","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/helping-hands-against-violence-millie-may-memorial-scholarship/"},{"name":"Hood River County Farm Bureau Scholarship","org":"The Hood River County Farm Bureau","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["Agriculture","Forestry"]},"link":"https://eschol.hrcef.org/hood-river-county-farm-bureau-scholarship/"},{"name":"Hood River PEO Sisterhood Scholarship","org":"The PEO Sisterhood","awards":"1","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Community Service"],"background":["Women"]},"link":"https://eschol.hrcef.org/hood-river-peo-sisterhood-scholarship/"},{"name":"Hood River Valley High School Booster Club Scholarship","org":"The HRV High School Booster Club","awards":"5","amount":"$1,000","amount_sort":1000,"gpa":3,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/hood-river-valley-booster-club-scholarship/"},{"name":"Hood River Valley High School Memorial Wrestling Scholarship in memory of Don \u0026 Ella Schaeffer, Jan Anderson \u0026 Benny Kellogg","org":"Hood River Valley High School Wrestling","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Athletics","degree":"any","multi_year":false,"tags":{"athletics":["Wrestling"]},"link":"https://eschol.hrcef.org/hood-river-valley-high-school-memorial-wrestling-scholarship/"},{"name":"Hood River-Tsuruta Sister City Scholarship","org":"Hood River \u2013 Tsuruta Sister City, Inc","awards":"1","amount":"$1,000","amount_sort":1000,"gpa":3.2,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Club / Organization"]},"link":"https://eschol.hrcef.org/hood-river-tsuruta-sister-city-scholarship/"},{"name":"Saint Mary\u2019s Catholic Church, Mid-Columbia Knights of Columbus \u0026 Buchheit Family Scholarships","org":"The Mid-Columbia Knights of Columbus and the Buchheit family","awards":"2","amount":"$1,500","amount_sort":1500,"gpa":3,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"extracurricular":["Club / Organization"]},"link":""},{"name":"Mid-Columbia Unitarian Universalist Scholarship","org":"Mid-Columbia Unitarian Universalist Church","awards":"Varies","amount":"Varies","amount_sort":null,"gpa":2.5,"fafsa":false,"essay":"Goals","degree":"any","multi_year":false,"tags":{"background":["Bilingual","Immigration"]},"link":"https://eschol.hrcef.org/mid-columbia-unitarian-universalist-scholarship/"},{"name":"Mosier Grange #234 Scholarship","org":"The Mosier Grange","awards":"1","amount":"Varies","amount_sort":null,"gpa":2.75,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"location":["Mosier"]},"link":"https://eschol.hrcef.org/the-mosier-grange-234-scholarship-center/"},{"name":"Parkdale Garden Club Scholarship","org":"Parkdale Garden Club","awards":"1","amount":"$500","amount_sort":500,"gpa":2.75,"fafsa":false,"essay":"Agriculture","degree":"any","multi_year":false,"tags":{"major-career-interest":["Agriculture"]},"link":"https://eschol.hrcef.org/parkdale-garden-club-scholarship/"},{"name":"Preceptor Theta Sorority Scholarship","org":"Preceptor Theta Sorority","awards":"2","amount":"$500","amount_sort":500,"gpa":null,"fafsa":true,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"location":["Women"]},"link":"https://eschol.hrcef.org/preceptor-theta-sorority-scholarship/"},{"name":"Susanna Blake Gabay Peace Scholarship","org":"The Columbia River Fellowship for Peace","awards":"1","amount":"Varies","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":{"major-career-interest":["Human Services","Peace \u0026 Justice"]},"link":"https://eschol.hrcef.org/susanna-blake-gabay-peace-scholarship/"},{"name":"Ty Taylor Memorial Scholarship","org":"The Hood River Valley Fire Chief\u2019s Association","awards":"Unknown","amount":"Unknown","amount_sort":null,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"trade","multi_year":false,"tags":{"major-career-interest":["First Responder","Fire Sciences"]},"link":"https://eschol.hrcef.org/ty-taylor-memorial-scholarship/"},{"name":"Waucoma Bookstore Literary Scholarship","org":"Waucoma Bookstore","awards":"1 or 2","amount":"$1,000","amount_sort":1000,"gpa":null,"fafsa":false,"essay":"Custom Prompt","degree":"any","multi_year":false,"tags":[],"link":"https://eschol.hrcef.org/waucoma-bookstore-literary-scholarship/"}],"orgs":["Hood River County Education Foundation","Gorge Community Foundation","The Hood River Rotary Club","Hood River Rotary Foundation","The Hood River Lions Club","The American Legion","The Cascade Eye Center","The Columbia Gorge Fruit Growers","The Delta Kappa Chapter of Epsilon Sigma Alpha International","Diamond Fruit Growers","Duckwall Fruit","Helping Hands Against Violence (HHAV)","The Hood River County Farm Bureau","The PEO Sisterhood","The HRV High School Booster Club","Hood River Valley High School Wrestling","Hood River \u2013 Tsuruta Sister City, Inc","The Mid-Columbia Knights of Columbus and the Buchheit family","Mid-Columbia Unitarian Universalist Church","The Mosier Grange","Parkdale Garden Club","Preceptor Theta Sorority","The Columbia River Fellowship for Peace","The Hood River Valley Fire Chief\u2019s Association","Waucoma Bookstore"],"tag_groups":[{"key":"major-career-interest","label":"Major/Career Interest"},{"key":"extracurricular","label":"Extracurricular"},{"key":"athletics","label":"Athletics"},{"key":"background","label":"Background"},{"key":"location","label":"Location"}],"synced_at":"Oct 15, 2026","default_lang":"en"}</script>
+	
 </div>
-
-<div class="layout">
-  <aside class="filters">
-    <div class="filters-head">
-      <h2 id="filtersTitle">Filter</h2>
-      <button class="reset-btn" id="resetBtn" type="button">Reset all</button>
-    </div>
-
-    <div class="field-group">
-      <label class="field-label" id="lblSearch" for="searchInput">Search</label>
-      <input class="search-input" id="searchInput" type="text" placeholder="Name, topic, keyword&hellip;">
-    </div>
-
-    <div class="field-group">
-      <span class="field-label" id="lblDegree">After HRVHS, I&rsquo;m headed to&hellip;</span>
-      <div class="segmented" id="degreeSeg" role="group" aria-label="Degree path">
-        <button type="button" data-val="all" class="active">Any path <span class="count"></span></button>
-        <button type="button" data-val="four">A 4-year college <span class="count"></span></button>
-        <button type="button" data-val="trade">Trade / vocational / 2-year <span class="count"></span></button>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <label class="field-label" id="lblGpa" for="gpaInput">My GPA</label>
-      <div class="gpa-row">
-        <input type="number" id="gpaInput" min="0" max="4" step="0.05" placeholder="3.20">
-        <span class="gpa-hint" id="gpaHint">Hides scholarships you fall short of</span>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <span class="field-label" id="lblFafsa">Financial-need paperwork</span>
-      <div class="segmented" id="fafsaSeg" role="group" aria-label="FAFSA or ORSAA requirement">
-        <button type="button" data-val="all" class="active">Doesn&rsquo;t matter <span class="count"></span></button>
-        <button type="button" data-val="yes">I&rsquo;ve filed FAFSA/ORSAA <span class="count"></span></button>
-        <button type="button" data-val="no">Only ones that skip it <span class="count"></span></button>
-      </div>
-    </div>
-
-    <div class="field-group">
-      <label class="check-row">
-        <input type="checkbox" id="noEssayCheck">
-        <span id="noEssayText">Only show scholarships with no essay</span>
-      </label>
-    </div>
-
-    <div class="field-group">
-      <span class="field-label" id="lblEssay">Essay prompt focus</span>
-      <div class="chip-cloud" id="essayChips"></div>
-    </div>
-
-    <div class="field-group">
-      <span class="field-label" id="lblPartner">Funding partner</span>
-      <div class="chip-cloud" id="catChips"></div>
-    </div>
-
-    <div class="field-group">
-      <span class="field-label" id="lblInterests">Interests &amp; eligibility</span>
-      <div class="chip-cloud" id="topicChipsPrimary"></div>
-      <button class="more-toggle" id="moreTopicsBtn" type="button">+ Show more interests</button>
-      <div class="chip-cloud extra-chips" id="topicChipsExtra"></div>
-    </div>
-  </aside>
-
-  <main>
-    <div class="results-head">
-      <div class="results-count"><strong id="resultCount">78</strong><span id="resultTail"> of 78 scholarships</span></div>
-      <div class="sort-row">
-        <span class="lang-toggle" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn active" id="langEn" aria-pressed="true">English</button><button type="button" class="lang-btn" id="langEs" aria-pressed="false">Espa&ntilde;ol</button></span>
-        <label for="sortSelect" id="lblSort">Sort</label>
-        <select id="sortSelect">
-          <option value="amount-desc">Award amount, high to low</option>
-          <option value="awards-desc">Most awards given</option>
-          <option value="az">Name, A&ndash;Z</option>
-        </select>
-      </div>
-    </div>
-    <div class="active-filters" id="activeFilters"></div>
-    <div class="cards" id="cardGrid"></div>
-  </main>
-</div>
-
-<p class="foot-note" id="footNote">
-  <strong>About this prototype.</strong> Card data is a snapshot transcribed from the &ldquo;2026 HRVHS Local
-  Scholarship Program&rdquo; spreadsheet on Aug 26, 2026, for design review only &mdash; it is not wired to the live
-  sheet yet, dollar figures and GPA minimums should still be double-checked against each scholarship&rsquo;s own page
-  before a student relies on them, and the &ldquo;View &amp; apply&rdquo; links currently route to the HRCEF
-  scholarship portal rather than a per-scholarship page. Interest tags were grouped by hand from the sheet&rsquo;s
-  Tags column to keep the filter list usable.
-</p>
 
 <script>
+window.HRVHS_SF_ES_DRAFT = {
+  ui: {
+    filter: "Filtrar",
+    clearAll: "Borrar todo",
+    search: "Buscar",
+    searchPh: "Nombre, tema, palabra clave…",
+    headedTo: "Después de la preparatoria, planeo…",
+    anyPath: "Cualquier camino",
+    fourYear: "Una universidad de 4 años",
+    tradePath: "Técnica / vocacional / 2 años",
+    myGpa: "Mi GPA",
+    needPaperwork: "FAFSA/ORSAA requerido",
+    needAny: "No importa",
+    needFiled: "Requiere FAFSA",
+    needSkip: "Sin FAFSA",
+    noEssayOnly: "Mostrar solo becas sin ensayo",
+    essayFocus: "Pregunta del banco de ensayos",
+    showMore: "+ Ver más",
+    showFewer: "− Ver menos",
+    sort: "Ordenar",
+    sortAmount: "Monto, de mayor a menor",
+    sortAwards: "Más becas otorgadas",
+    sortAz: "Nombre, A–Z",
+    degAny: "Cualquier tipo de estudios",
+    degFour: "Solo licenciatura de 4 años",
+    degTrade: "Solo técnica / 2 años",
+    noGpaMin: "Sin GPA mínimo",
+    fafsaReq: "Requiere FAFSA/ORSAA",
+    noEssay: "Sin ensayo",
+    essaySee: "Ensayo: ver página",
+    multiYear: "Renovable (varios años)",
+    amountVaries: "Monto variable",
+    amountUnknown: "Monto no publicado",
+    awardsVary: "El número de becas varía",
+    viewApply: "Ver y solicitar →",
+    emptyTitle: "Ninguna beca coincide todavía",
+    emptyBody: "Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.",
+    emptyReset: "Restablecer los filtros",
+    requiresFafsa: "Requiere FAFSA/ORSAA",
+    skipsFafsa: "Sin FAFSA/ORSAA",
+    noEssayPill: "Solo sin ensayo",
+    clearedForSearch: "Se quitaron los demás filtros para esta búsqueda.",
+    ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
+    gpaPlus: function (x) { return "GPA " + x + "+"; },
+    essayOf: function (x) { return "Ensayo: " + x + ""; },
+    gpaLe: function (x) { return "GPA ≤ " + x + ""; },
+    removeFilter: function (x) { return "Quitar filtro: " + x + ""; },
+    footer: function (x) { return "Datos actualizados desde la hoja del programa el " + x + ". Verifica siempre los detalles en la página de cada beca."; },
+    awards: function (a) { return a === "1" ? "1 " + "beca" : String(a).replace(/\s+or\s+/i, " o ") + " " + "becas"; }
+  },
+  tags: {"agriculture": "Agricultura", "automotive": "Mecánica automotriz", "business": "Negocios", "education": "Educación", "emergency healthcare": "Atención médica de emergencia", "environmental science": "Ciencias ambientales", "fire sciences": "Ciencias del fuego", "first responder": "Servicios de emergencia", "forestry": "Silvicultura", "healthcare": "Atención médica", "human services": "Servicios sociales", "nursing": "Enfermería", "peace & justice": "Paz y justicia", "performing arts": "Artes escénicas", "stem": "STEM", "club / organization": "Club u organización", "community service": "Servicio comunitario", "student employment": "Empleo del estudiante", "student in agriculture": "Estudiante en agricultura", "any sport": "Cualquier deporte", "baseball": "Béisbol", "basketball": "Básquetbol", "cross country": "Campo traviesa", "river sports": "Deportes de río", "skiing": "Esquí", "soccer": "Fútbol", "softball": "Sóftbol", "swimming": "Natación", "tennis": "Tenis", "track": "Atletismo", "water polo": "Waterpolo", "wrestling": "Lucha", "bilingual": "Bilingüe", "family first responder": "Familiar en servicios de emergencia", "family in agriculture": "Familia en la agricultura", "family in military": "Familiar en el servicio militar", "first generation": "Primera generación universitaria", "immigration": "Inmigración", "leadership": "Liderazgo", "mental health": "Salud mental", "mid-valley": "Mid-Valley", "minority": "Grupo minoritario", "parkdale": "Parkdale", "women": "Mujeres", "cascade locks": "Cascade Locks", "may street": "May Street", "mosier": "Mosier", "oregon school": "Universidad en Oregon", "oregon state university": "Oregon State University (OSU)", "washington school": "Universidad en Washington"},
+  essay: {"agriculture": "Agricultura", "athletics": "Deportes", "custom prompt": "Pregunta propia de la beca", "goals": "Metas", "music & arts": "Música y artes", "music and arts": "Música y artes", "no essay": "Sin ensayo", "personal growth": "Crecimiento personal", "rotary": "Rotary", "service": "Servicio"},
+  groups: {"major/career interest": "Área de estudio o carrera", "extracurricular": "Actividades extracurriculares", "athletics": "Deportes", "background": "Situación personal y familiar", "location": "Comunidad o escuela"}
+};
+</script>
+<script>
+/* HRVHS Scholarship Finder front-end.
+ * Reads the cached sheet data injected by the shortcode (#hrvhs-sf-data)
+ * and renders a filterable card grid with an English/Spanish toggle.
+ * All data is inserted with textContent, so nothing typed into the
+ * spreadsheet can inject HTML.
+ */
 (function () {
   "use strict";
 
-  var CATS = {
-    hrcef:  { label: "HRCEF",                          color: "var(--navy)" },
-    gcf:    { label: "Gorge Community Foundation",      color: "var(--teal)" },
-    rotary: { label: "Rotary Club & Foundation",        color: "var(--gold)" },
-    lions:  { label: "Hood River Lions Club",           color: "var(--orchard)" },
-    local:  { label: "Local & Community",               color: "var(--plum)" }
-  };
+  var root = document.querySelector("[data-hrvhs-sf]");
+  var dataEl = document.getElementById("hrvhs-sf-data");
+  if (!root || !dataEl) return;
 
-  var PORTAL_URL = "https://eschohrcef.wordpress.com/";
+  var payload;
+  try {
+    payload = JSON.parse(dataEl.textContent);
+  } catch (e) {
+    return;
+  }
+  var ITEMS = payload.items || [];
+  var ORGS = payload.orgs || [];
+  var GROUPS = payload.tag_groups || [];
+  if (!ITEMS.length) return;
 
-  /* ---------------- i18n ---------------- */
+  /* ------------------------------------------------------------------
+   * Translations.
+   *
+   * The Spanish below is the reviewed set. Anything without a Spanish
+   * entry falls back to English, so a new tag or label added to the sheet
+   * never breaks the page; it just shows in English until translated.
+   * Labels whose English wording changed in 1.2 are deliberately absent
+   * from `es` until reviewed, rather than showing an out-of-date meaning.
+   *
+   * A page may set window.HRVHS_SF_ES_DRAFT = { ui, tags, essay, groups }
+   * to preview unreviewed translations. The plugin itself never does.
+   * ---------------------------------------------------------------- */
   var STRINGS = {
     en: {
-      title: "Find the scholarships built for your plan after HRVHS",
-      sub: "Filter the county\u2019s full local scholarship list by degree path, GPA, financial-need paperwork, and essay workload \u2014 pulled from the same spreadsheet your counselors keep current.",
-      statL1: "Scholarships", statL2: "Awarded / year", statL3: "Funding partners",
-      filter: "Filter", reset: "Reset all", search: "Search", searchPh: "Name, topic, keyword\u2026",
-      headedTo: "After HRVHS, I\u2019m headed to\u2026",
+      filter: "Filter", clearAll: "Clear all", search: "Search",
+      searchPh: "Name, topic, keyword…",
+      headedTo: "After high school, I’m headed to…",
       anyPath: "Any path", fourYear: "A 4-year college", tradePath: "Trade / vocational / 2-year",
-      myGpa: "My GPA", gpaHint: "Hides scholarships you fall short of",
-      needPaperwork: "Financial-need paperwork",
-      needAny: "Doesn\u2019t matter", needFiled: "I\u2019ve filed FAFSA/ORSAA", needSkip: "Only ones that skip it",
+      myGpa: "My GPA",
+      needPaperwork: "FAFSA/ORSAA required",
+      needAny: "Doesn’t matter", needFiled: "FAFSA required", needSkip: "No FAFSA",
       noEssayOnly: "Only show scholarships with no essay",
-      essayFocus: "Essay prompt focus", partner: "Funding partner", interests: "Interests & eligibility",
-      moreInterests: "+ Show more interests", fewerInterests: "\u2212 Show fewer interests",
-      sort: "Sort", sortAmount: "Award amount, high to low", sortAwards: "Most awards given", sortAz: "Name, A\u2013Z",
-      ofScholarships: " of 78 scholarships",
+      essayFocus: "Essay Bank Question",
+      showMore: "+ Show more", showFewer: "− Show fewer",
+      sort: "Sort", sortAmount: "Award amount, high to low", sortAwards: "Most awards given", sortAz: "Name, A–Z",
+      ofScholarships: function (n, total) { return [String(n), " of " + total + " scholarships"]; },
       degAny: "Any degree path", degFour: "4-year only", degTrade: "Trade / 2-year only",
-      noGpaMin: "No GPA minimum",
-      fafsaReq: "FAFSA/ORSAA required", noEssay: "No essay", essaySee: "Essay: see page",
-      viewApply: "View &amp; apply \u2192", portal: "HRCEF portal",
+      noGpaMin: "No GPA minimum", gpaPlus: function (g) { return g + "+ GPA"; },
+      fafsaReq: "FAFSA/ORSAA required",
+      noEssay: "No essay", essaySee: "Essay: see page", essayOf: function (e) { return e + " essay"; },
+      multiYear: "Multi-year",
+      awards: function (a) { return a === "1" ? "1 award" : a + " awards"; },
+      awardsVary: "Number of awards varies",
+      amountVaries: "Amount varies",
+      amountUnknown: "Amount not listed",
+      viewApply: "View & apply →",
       emptyTitle: "No scholarships match yet",
-      emptyBody: "Try loosening a filter \u2014 GPA and financial-need paperwork narrow the list the most.",
+      emptyBody: "Try loosening a filter — GPA and FAFSA/ORSAA narrow the list the most.",
       emptyReset: "Reset all filters",
-      requiresFafsa: "Requires FAFSA/ORSAA", skipsFafsa: "Skips FAFSA/ORSAA", noEssayPill: "No essay only",
-      foot: "<strong>About this prototype.</strong> Card data is a snapshot transcribed from the \u201c2026 HRVHS Local Scholarship Program\u201d spreadsheet on Aug 26, 2026, for design review only \u2014 it is not wired to the live sheet yet, dollar figures and GPA minimums should still be double-checked against each scholarship\u2019s own page before a student relies on them, and the \u201cView &amp; apply\u201d links currently route to the HRCEF scholarship portal rather than a per-scholarship page. Interest tags were grouped by hand from the sheet\u2019s Tags column to keep the filter list usable."
+      gpaLe: function (g) { return "GPA ≤ " + g; },
+      requiresFafsa: "Requires FAFSA/ORSAA", skipsFafsa: "Skips FAFSA/ORSAA",
+      noEssayPill: "No essay only",
+      removeFilter: function (l) { return "Remove filter: " + l; },
+      clearedForSearch: "Other filters were cleared for this search.",
+      footer: function (d) { return "Scholarship data last updated from the program spreadsheet on " + d + ". Always verify details on each scholarship’s own page."; }
     },
     es: {
-      title: "Encuentra las becas hechas para tu plan despu\u00e9s de HRVHS",
-      sub: "Filtra la lista completa de becas locales del condado por tipo de estudios, GPA, tr\u00e1mites de necesidad econ\u00f3mica y carga de ensayos \u2014 con los mismos datos de la hoja que mantienen tus consejeros.",
-      statL1: "Becas", statL2: "Otorgado / a\u00f1o", statL3: "Organizaciones",
-      filter: "Filtrar", reset: "Restablecer todo", search: "Buscar", searchPh: "Nombre, tema, palabra clave\u2026",
-      headedTo: "Despu\u00e9s de HRVHS, planeo\u2026",
-      anyPath: "Cualquier camino", fourYear: "Universidad de 4 a\u00f1os", tradePath: "T\u00e9cnica / vocacional / 2 a\u00f1os",
-      myGpa: "Mi GPA", gpaHint: "Oculta las becas cuyo requisito no cumples",
-      needPaperwork: "Tr\u00e1mites de necesidad econ\u00f3mica",
-      needAny: "No importa", needFiled: "Ya present\u00e9 FAFSA/ORSAA", needSkip: "Solo las que no lo piden",
+      filter: "Filtrar", search: "Buscar",
+      searchPh: "Nombre, tema, palabra clave…",
+      headedTo: "Después de la preparatoria, planeo…",
+      anyPath: "Cualquier camino", fourYear: "Universidad de 4 años", tradePath: "Técnica / vocacional / 2 años",
+      myGpa: "Mi GPA",
+      needAny: "No importa",
       noEssayOnly: "Mostrar solo becas sin ensayo",
-      essayFocus: "Tema del ensayo", partner: "Organizaci\u00f3n patrocinadora", interests: "Intereses y elegibilidad",
-      moreInterests: "+ Ver m\u00e1s intereses", fewerInterests: "\u2212 Ver menos intereses",
-      sort: "Ordenar", sortAmount: "Monto, de mayor a menor", sortAwards: "M\u00e1s becas otorgadas", sortAz: "Nombre, A\u2013Z",
-      ofScholarships: " de 78 becas",
-      degAny: "Cualquier tipo de estudios", degFour: "Solo universidad de 4 a\u00f1os", degTrade: "Solo t\u00e9cnica / 2 a\u00f1os",
-      noGpaMin: "Sin GPA m\u00ednimo",
-      fafsaReq: "Requiere FAFSA/ORSAA", noEssay: "Sin ensayo", essaySee: "Ensayo: ver p\u00e1gina",
-      viewApply: "Ver y solicitar \u2192", portal: "Portal HRCEF",
-      emptyTitle: "Ninguna beca coincide todav\u00eda",
-      emptyBody: "Prueba quitar alg\u00fan filtro \u2014 el GPA y los tr\u00e1mites de necesidad econ\u00f3mica son los que m\u00e1s reducen la lista.",
+      sort: "Ordenar", sortAmount: "Monto, de mayor a menor", sortAwards: "Más becas otorgadas", sortAz: "Nombre, A–Z",
+      ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
+      degAny: "Cualquier tipo de estudios", degFour: "Solo universidad de 4 años", degTrade: "Solo técnica / 2 años",
+      noGpaMin: "Sin GPA mínimo", gpaPlus: function (g) { return "GPA " + g + "+"; },
+      fafsaReq: "Requiere FAFSA/ORSAA",
+      noEssay: "Sin ensayo", essaySee: "Ensayo: ver página", essayOf: function (e) { return "Ensayo: " + e; },
+      multiYear: "Renovable (varios años)",
+      awards: function (a) { return a === "1" ? "1 beca" : a.replace(/\s+or\s+/i, " o ") + " becas"; },
+      amountVaries: "Monto variable",
+      viewApply: "Ver y solicitar →",
+      emptyTitle: "Ninguna beca coincide todavía",
       emptyReset: "Restablecer filtros",
-      requiresFafsa: "Requiere FAFSA/ORSAA", skipsFafsa: "Sin FAFSA/ORSAA", noEssayPill: "Solo sin ensayo",
-      foot: "<strong>Acerca de este prototipo.</strong> Los datos de las tarjetas son una copia de la hoja \u201c2026 HRVHS Local Scholarship Program\u201d tomada el 26 de agosto de 2026, solo para revisi\u00f3n de dise\u00f1o \u2014 a\u00fan no est\u00e1 conectado a la hoja en vivo; verifica montos y requisitos de GPA en la p\u00e1gina de cada beca antes de depender de ellos, y los enlaces \u201cVer y solicitar\u201d llevan por ahora al portal de becas de HRCEF."
+      gpaLe: function (g) { return "GPA ≤ " + g; },
+      requiresFafsa: "Requiere FAFSA/ORSAA", skipsFafsa: "Sin FAFSA/ORSAA",
+      noEssayPill: "Solo sin ensayo",
+      removeFilter: function (l) { return "Quitar filtro: " + l; },
+      footer: function (d) { return "Datos de becas actualizados desde la hoja de cálculo del programa el " + d + ". Verifica siempre los detalles en la página de cada beca."; }
     }
   };
 
+  /* Spanish for tag values from the sheet's "Tags: …" columns, keyed by the
+   * lowercase English value. Unlisted tags show in English. */
   var TAG_ES = {
-    "Club / Membership Required": "Requiere membres\u00eda de club",
-    "Community Service": "Servicio comunitario",
-    "OR/WA College Required": "Universidad en OR/WA",
-    "Business": "Negocios",
-    "Education": "Educaci\u00f3n",
-    "Athletics": "Deportes",
-    "Renewable (Multi-Year)": "Renovable (varios a\u00f1os)",
-    "Trades & Automotive": "Oficios y automotriz",
-    "Local Community Ties": "V\u00ednculos con la comunidad local",
-    "Employment / Family Business": "Empleo del estudiante o la familia",
-    "Music & Arts": "M\u00fasica y artes",
-    "Agriculture": "Agricultura",
-    "STEM": "STEM",
-    "Health & Medical": "Salud y medicina",
-    "First-Generation College": "Primera generaci\u00f3n universitaria",
-    "Women": "Mujeres",
-    "ESL / Immigrant or Refugee": "Inmigrante / refugiado / ESL",
-    "Bilingual / Spanish": "Biling\u00fce / espa\u00f1ol",
-    "Mental Health": "Salud mental",
-    "First Responder": "Servicios de emergencia",
-    "Veteran / Military Family": "Veteranos / familia militar",
-    "Writing": "Escritura",
-    "Peace & Justice": "Paz y justicia",
-    "Black / Biracial / Multiracial Identifying": "Afroamericanos, birraciales o multirraciales",
-    "International / Cultural Exchange": "Intercambio internacional / cultural"
+    "community service": "Servicio comunitario",
+    "agriculture": "Agricultura",
+    "stem": "STEM",
+    "education": "Educación",
+    "business": "Negocios",
+    "performing arts": "Artes escénicas",
+    "women": "Mujeres",
+    "first generation": "Primera generación universitaria",
+    "first responder": "Servicios de emergencia",
+    "automotive": "Automotriz",
+    "mental health": "Salud mental",
+    "peace & justice": "Paz y justicia",
+    "nursing": "Enfermería",
+    "immigration": "Inmigración",
+    "wrestling": "Lucha",
+    "forestry": "Silvicultura",
+    "parkdale": "Parkdale",
+    "mosier": "Mosier",
+    "mid-valley": "Mid-Valley",
+    "cascade locks": "Cascade Locks"
   };
 
+  /* Spanish for Essay Bank values, keyed by the lowercase English value. */
   var ESSAY_ES = {
-    "Goals": "Metas", "Service": "Servicio", "Personal Growth": "Crecimiento personal",
-    "Athletics": "Deportes", "Music & Arts": "M\u00fasica y artes", "Agriculture": "Agricultura",
-    "Rotary": "Rotary", "College Essay": "Ensayo universitario", "No Essay": "Sin ensayo",
-    "Goals + College Essay": "Metas + ensayo universitario"
+    "goals": "Metas", "service": "Servicio", "personal growth": "Crecimiento personal",
+    "athletics": "Deportes", "music & arts": "Música y artes", "music and arts": "Música y artes",
+    "agriculture": "Agricultura", "rotary": "Rotary", "no essay": "Sin ensayo"
   };
 
-  var CAT_ES = { local: "Locales y comunitarias" };
+  /* Spanish for filter group headings, keyed by normalised English label
+   * ("major/career interest"). None reviewed yet. */
+  var GROUP_ES = {};
 
-  var NOTES_ES = {
-    "Open to students in the AVID college-readiness program.": "Para estudiantes del programa de preparaci\u00f3n universitaria AVID.",
-    "Must attend an Oregon or Washington college or university.": "Debe asistir a un colegio o universidad de Oreg\u00f3n o Washington.",
-    "Auto-applied if you're eligible and intend to major in business or education.": "Se aplica autom\u00e1ticamente si eres elegible y planeas estudiar negocios o educaci\u00f3n.",
-    "Auto-consideration for anyone who applies to at least one other HRCEF scholarship.": "Consideraci\u00f3n autom\u00e1tica para quien solicite al menos otra beca de HRCEF.",
-    "Multi-year scholarship.": "Beca renovable por varios a\u00f1os.",
-    "Award amount varies, $1,500 minimum.": "El monto var\u00eda; m\u00ednimo $1,500.",
-    "For swim team or water polo participants.": "Para participantes de nataci\u00f3n o waterpolo.",
-    "Offered every 4 years (next offer 25\u201326); renewable up to 3 additional years.": "Se ofrece cada 4 a\u00f1os (pr\u00f3xima: 25\u201326); renovable hasta 3 a\u00f1os m\u00e1s.",
-    "For students intending a career in education, including early childhood.": "Para estudiantes que planean una carrera en educaci\u00f3n, incluida la educaci\u00f3n temprana.",
-    "Auto-applied if you're eligible.": "Se aplica autom\u00e1ticamente si eres elegible.",
-    "Performing arts, environmental science, and agricultural science degrees.": "Carreras de artes esc\u00e9nicas, ciencias ambientales y ciencias agr\u00edcolas.",
-    "Business-related field of study preferred.": "Se prefiere un campo de estudio relacionado con negocios.",
-    "For extra-curricular activity, sports, or a minority/marginalized-group background.": "Por actividades extracurriculares, deportes o pertenecer a un grupo minoritario o marginado.",
-    "Considers both academic standing and financial need.": "Considera tanto el desempe\u00f1o acad\u00e9mico como la necesidad econ\u00f3mica.",
-    "Must plan to attend an accredited 4-year college or university.": "Debe planear asistir a una universidad acreditada de 4 a\u00f1os.",
-    "For performing-arts participants (theater, music, band) planning a 4-year college.": "Para participantes de artes esc\u00e9nicas (teatro, m\u00fasica, banda) que planean una universidad de 4 a\u00f1os.",
-    "Multi-year scholarship; must have learned English as a second language, financial need considered.": "Renovable por varios a\u00f1os; debe haber aprendido ingl\u00e9s como segundo idioma; se considera la necesidad econ\u00f3mica.",
-    "For basketball, baseball, or softball seniors who embody teamwork and sportsmanship.": "Para seniors de b\u00e1squetbol, b\u00e9isbol o s\u00f3ftbol que demuestran trabajo en equipo y deportividad.",
-    "Attended Parkdale Elementary School.": "Haber asistido a la escuela primaria Parkdale.",
-    "First generation in family to attend college; intent to teach, counsel, or a related field.": "Primera generaci\u00f3n de la familia en ir a la universidad; intenci\u00f3n de ser maestro, consejero o un campo relacionado.",
-    "Preference to students preparing for health-care professions who intend to serve in the Gorge.": "Preferencia a estudiantes que se preparan para profesiones de la salud y quieren servir en la regi\u00f3n del Gorge.",
-    "Offered every 4 years (next offer 27\u201328); eligible for free or reduced lunch.": "Se ofrece cada 4 a\u00f1os (pr\u00f3xima: 27\u201328); elegible para almuerzo gratis o reducido.",
-    "Must have participated in cross country and/or track.": "Debe haber participado en campo traviesa y/o atletismo.",
-    "Must attend Oregon State University.": "Debe asistir a Oregon State University.",
-    "Soccer, skiing, tennis, softball, or baseball participation.": "Participaci\u00f3n en f\u00fatbol, esqu\u00ed, tenis, s\u00f3ftbol o b\u00e9isbol.",
-    "Field of study: agriculture, life or physical sciences, math, or engineering.": "Campo de estudio: agricultura, ciencias biol\u00f3gicas o f\u00edsicas, matem\u00e1ticas o ingenier\u00eda.",
-    "Can be awarded confidentially; financial need is a tiebreaker only.": "Puede otorgarse de forma confidencial; la necesidad econ\u00f3mica solo se usa como desempate.",
-    "Extra weight for sports like tennis/track, minority or marginalized background, working during school.": "Peso extra por deportes como tenis o atletismo, pertenecer a un grupo minoritario o marginado, o trabajar durante el a\u00f1o escolar.",
-    "Attended May Street Elementary School.": "Haber asistido a la escuela primaria May Street.",
-    "Reserve fund; check the linked page for current-year eligibility.": "Fondo de reserva; consulta la p\u00e1gina para la elegibilidad de este a\u00f1o.",
-    "Must be pursuing a degree in nursing.": "Debe estudiar enfermer\u00eda.",
-    "Black or Black-multiracial identifying; resides in the Columbia River Gorge region.": "Estudiantes que se identifican como afroamericanos o multirraciales; residir en la regi\u00f3n del Columbia River Gorge.",
-    "Any first-responder career: firefighting, paramedicine, ED nursing, law enforcement, and more.": "Cualquier carrera de primeros respondientes: bomberos, paramedicina, enfermer\u00eda de urgencias, polic\u00eda y m\u00e1s.",
-    "Priority to active Hood River Valley Leo Club members who'll continue community service in college.": "Prioridad a miembros activos del club Leo de Hood River Valley que continuar\u00e1n el servicio comunitario en la universidad.",
-    "Interest in civic activity and leadership and/or foreign language and cultural studies.": "Inter\u00e9s en actividad c\u00edvica y liderazgo, y/o idiomas y estudios culturales.",
-    "At least 75 hours of community service; describe your need for support and plans for financing college.": "Al menos 75 horas de servicio comunitario; describe tu necesidad de apoyo y tus planes para financiar la universidad.",
-    "For students planning trade or vocational school.": "Para estudiantes que planean escuela t\u00e9cnica o vocacional.",
-    "Up to $20,000, multi-year; demonstrated interest in music, plans to keep music in life during and after college.": "Hasta $20,000, renovable; inter\u00e9s demostrado en la m\u00fasica y planes de mantenerla durante la universidad y despu\u00e9s.",
-    "STEM activities past and present; art-oriented STEM projects also count. Financial need and academic merit considered.": "Actividades STEM pasadas y presentes; tambi\u00e9n cuentan proyectos STEM art\u00edsticos. Se consideran la necesidad econ\u00f3mica y el m\u00e9rito acad\u00e9mico.",
-    "All Rotary scholarships share one common application.": "Todas las becas Rotary comparten una sola solicitud.",
-    "Intent to pursue a teaching degree.": "Intenci\u00f3n de estudiar para maestro.",
-    "First-generation born in the United States.": "Primera generaci\u00f3n nacida en Estados Unidos.",
-    "Parent or guardian works in law enforcement, fire services, EMS, or search and rescue.": "El padre o tutor trabaja en polic\u00eda, bomberos, servicios m\u00e9dicos de emergencia o b\u00fasqueda y rescate.",
-    "Paid or unpaid experience working in agriculture; must attend a 4-year college or university.": "Experiencia trabajando en agricultura (pagada o no); debe asistir a una universidad de 4 a\u00f1os.",
-    "Intent to pursue agricultural machinery repair, maintenance, or agribusiness; first-gen student.": "Intenci\u00f3n de estudiar reparaci\u00f3n y mantenimiento de maquinaria agr\u00edcola o agronegocios; estudiante de primera generaci\u00f3n.",
-    "Shows career and leadership growth potential and motivation.": "Demuestra potencial de crecimiento profesional, liderazgo y motivaci\u00f3n.",
-    "Top half of graduating class; service to community/school; high integrity; extracurriculars and home/job responsibilities.": "Mitad superior de la clase; servicio a la comunidad y la escuela; integridad; actividades extracurriculares y responsabilidades en casa o el trabajo.",
-    "Related to a veteran honorably discharged from service; seeking post-high-school education.": "Familiar de un veterano con baja honorable; buscar educaci\u00f3n despu\u00e9s de la preparatoria.",
-    "$3,500 total, shared among all recipients.": "$3,500 en total, compartido entre todos los ganadores.",
-    "Award amount not published, but consistent year to year.": "El monto no se publica, pero es consistente a\u00f1o con a\u00f1o.",
-    "Demonstrated citizenship and community service.": "Ciudadan\u00eda y servicio comunitario demostrados.",
-    "Intends to pursue a career in forestry or an agriculture-related field.": "Planea una carrera en silvicultura o un campo relacionado con la agricultura.",
-    "Demonstrated community engagement and service.": "Participaci\u00f3n y servicio comunitario demostrados.",
-    "Current senior in good account standing with no Code of Conduct violations; exhibits school/community spirit.": "Senior actual en buen estado, sin violaciones del c\u00f3digo de conducta; demuestra esp\u00edritu escolar y comunitario.",
-    "In memory of Don & Ella Schaeffer, Jan Anderson & Benny Kellogg. For wrestling participants.": "En memoria de Don y Ella Schaeffer, Jan Anderson y Benny Kellogg. Para participantes de lucha.",
-    "Current NHS member in good standing; academic achievement and demonstrated leadership.": "Miembro actual de NHS en buen estado; logro acad\u00e9mico y liderazgo demostrado.",
-    "Active in the Sister City organization; genuine interest in Japanese culture and international relationships.": "Activo en la organizaci\u00f3n Sister City; inter\u00e9s genuino en la cultura japonesa y las relaciones internacionales.",
-    "St. Mary's member.": "Miembro de St. Mary's.",
-    "Essay may be submitted bilingually.": "El ensayo puede entregarse en dos idiomas.",
-    "For students planning to study peace and justice \u2014 human/civil rights, NGOs, Peace Corps, Habitat for Humanity, etc.": "Para estudiantes que planean estudiar paz y justicia: derechos humanos y civiles, ONG, Cuerpo de Paz, H\u00e1bitat para la Humanidad, etc.",
-    "For further education in fire science, prevention, or emergency medical care.": "Para continuar estudios en ciencias del fuego, prevenci\u00f3n o atenci\u00f3n m\u00e9dica de emergencia.",
-    "Award amount not published, but consistent year to year; demonstrated writing ability and passion for writing.": "El monto no se publica, pero es consistente a\u00f1o con a\u00f1o; habilidad y pasi\u00f3n por la escritura demostradas."
-  };
+  var DRAFT = window.HRVHS_SF_ES_DRAFT;
+  if (DRAFT) {
+    merge(STRINGS.es, DRAFT.ui);
+    merge(TAG_ES, DRAFT.tags);
+    merge(ESSAY_ES, DRAFT.essay);
+    merge(GROUP_ES, DRAFT.groups);
+  }
+  function merge(into, from) {
+    if (from) Object.keys(from).forEach(function (k) { into[k] = from[k]; });
+  }
 
-  var lang = "en";
+  var lang = payload.default_lang === "es" ? "es" : "en";
   try {
-    var savedLang = window.localStorage.getItem("gsf_lang");
-    if (savedLang === "en" || savedLang === "es") lang = savedLang;
-  } catch (e) { /* storage unavailable */ }
+    var saved = window.localStorage.getItem("hrvhs_sf_lang");
+    if (saved === "en" || saved === "es") lang = saved;
+  } catch (e) { /* storage unavailable — keep default */ }
 
-  function t(key) { return STRINGS[lang][key]; }
-  function tagLabel(tag) { return (lang === "es" && TAG_ES[tag]) ? TAG_ES[tag] : tag; }
-  function essayLabel(e) { return (lang === "es" && ESSAY_ES[e]) ? ESSAY_ES[e] : e; }
-  function essayPill(e) { return lang === "es" ? "Ensayo: " + essayLabel(e) : essayLabel(e) + " essay"; }
-  function catLabel(key) { return (lang === "es" && CAT_ES[key]) ? CAT_ES[key] : CATS[key].label; }
-  function noteFor(item) { return (lang === "es" && NOTES_ES[item.note]) ? NOTES_ES[item.note] : item.note; }
-  function gpaPill(g) { return lang === "es" ? "GPA " + g.toFixed(2) + "+" : g.toFixed(2) + "+ GPA"; }
-  function awardsLabel(a) {
-    if (!a) return "";
-    if (lang === "es") {
-      var x = String(a).replace(/Varies/g, "Var\u00eda").replace(/Unknown/g, "No publicado").replace(/ or /g, " o ");
-      if (x === "1") return "1 beca";
-      return /\d/.test(x) ? x + " becas" : x;
-    }
-    return a === "1" ? "1 award" : a + " awards";
+  function t(key) {
+    var v = STRINGS[lang][key];
+    return v !== undefined ? v : STRINGS.en[key];
   }
-  function amountLabel(a) {
-    if (lang === "es") return String(a).replace(/Varies/gi, "Var\u00eda").replace(/Unknown/gi, "No publicado").replace(/varies/gi, "var\u00eda").replace(/pool/gi, "total");
-    return a;
+  /* Lowercase and strip accents, so "educacion" matches "Educación". */
+  function fold(s) {
+    return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+  function lookup(dict, value) {
+    if (lang !== "es") return value;
+    return dict[String(value).toLowerCase()] || value;
+  }
+  function tagLabel(v) { return lookup(TAG_ES, v); }
+  function essayLabel(v) { return lookup(ESSAY_ES, v); }
+  function groupLabel(g) {
+    if (lang !== "es") return g.label;
+    var key = fold(g.label).replace(/\s*\/\s*/g, "/").replace(/\s+/g, " ").trim();
+    return GROUP_ES[key] || g.label;
   }
 
-  // n=name c=category amt=display amtMin=number|null awards=display gpa=number|null
-  // fafsa=bool essay=string deg=any|four|trade top=[topics] note=string
-  var DATA = [
-    {n:"AVID Scholarship", c:"hrcef", amt:"$500", amtMin:500, awards:"5", gpa:3.0, fafsa:true, essay:"Goals", deg:"any", top:["Club / Membership Required"], note:"Open to students in the AVID college-readiness program."},
-    {n:"Beachman Jakku Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"2", gpa:3.0, fafsa:false, essay:"Service", deg:"any", top:["Community Service","OR/WA College Required"], note:"Must attend an Oregon or Washington college or university."},
-    {n:"Beardsley Family", c:"hrcef", amt:"$2,000", amtMin:2000, awards:"2", gpa:3.0, fafsa:true, essay:"No Essay", deg:"any", top:["Business","Education"], note:"Auto-applied if you're eligible and intend to major in business or education."},
-    {n:"Bev & Jay Bryant Memorial Scholarship", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Athletics"], note:""},
-    {n:"HRCEF Board of Directors Scholarship", c:"hrcef", amt:"$250 – $1,000", amtMin:250, awards:"Varies (5+)", gpa:null, fafsa:false, essay:"No Essay", deg:"any", top:[], note:"Auto-consideration for anyone who applies to at least one other HRCEF scholarship."},
-    {n:"Butch Gehrig Memorial Scholarship", c:"hrcef", amt:"$2,000", amtMin:2000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"trade", top:["Trades & Automotive","Renewable (Multi-Year)"], note:"Multi-year scholarship."},
-    {n:"Cascade Locks Alumni Scholarship", c:"hrcef", amt:"$1,500+ (varies)", amtMin:1500, awards:"Varies", gpa:2.5, fafsa:false, essay:"Goals", deg:"any", top:["Local Community Ties"], note:"Award amount varies, $1,500 minimum."},
-    {n:"Duckwall Pooley Sons and Daughters Scholarship", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"2", gpa:3.0, fafsa:false, essay:"Goals", deg:"any", top:["Employment / Family Business"], note:""},
-    {n:"Dick Roth Memorial Scholarship", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"2", gpa:null, fafsa:false, essay:"Athletics", deg:"any", top:["Athletics"], note:"For swim team or water polo participants."},
-    {n:"Earl Koberg Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"6", gpa:3.5, fafsa:true, essay:"Goals", deg:"any", top:[], note:""},
-    {n:"Hogg Family Scholarship", c:"hrcef", amt:"$4,000", amtMin:4000, awards:"1", gpa:2.5, fafsa:true, essay:"Music & Arts", deg:"four", top:["Music & Arts"], note:"Offered every 4 years (next offer 25–26); renewable up to 3 additional years."},
-    {n:"Hood River Community Service Scholarship", c:"hrcef", amt:"$20,000", amtMin:20000, awards:"2", gpa:null, fafsa:true, essay:"Service", deg:"four", top:["Community Service","Renewable (Multi-Year)"], note:"Multi-year scholarship."},
-    {n:"Isabel Gilkerson Memorial", c:"hrcef", amt:"$12,500", amtMin:12500, awards:"3", gpa:2.75, fafsa:true, essay:"Agriculture", deg:"any", top:["Agriculture","Renewable (Multi-Year)","Employment / Family Business"], note:"Multi-year scholarship."},
-    {n:"Jason Ashby Memorial Scholarship", c:"hrcef", amt:"$2,500", amtMin:2500, awards:"1", gpa:3.0, fafsa:false, essay:"Personal Growth", deg:"any", top:["Agriculture"], note:""},
-    {n:"Jeff & Melissa Rippey Scholarship", c:"hrcef", amt:"$6,000", amtMin:6000, awards:"5", gpa:2.75, fafsa:true, essay:"Goals", deg:"trade", top:["Agriculture","Education","STEM","Health & Medical","Renewable (Multi-Year)"], note:"Multi-year scholarship."},
-    {n:"Jim Carnes Memorial Scholarship", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"1", gpa:2.8, fafsa:false, essay:"Goals", deg:"any", top:["Education"], note:"For students intending a career in education, including early childhood."},
-    {n:"John & Martha Weber Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:3.0, fafsa:false, essay:"No Essay", deg:"any", top:["First-Generation College"], note:"Auto-applied if you're eligible."},
-    {n:"Kate Mills Memorial Scholarship", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"1", gpa:null, fafsa:true, essay:"Goals", deg:"any", top:["Local Community Ties","Agriculture","STEM","Health & Medical"], note:"Performing arts, environmental science, and agricultural science degrees."},
-    {n:"Kyle Wood Memorial Scholarship", c:"hrcef", amt:"$2,500", amtMin:2500, awards:"1", gpa:3.0, fafsa:false, essay:"Not specified", deg:"any", top:["Business"], note:"Business-related field of study preferred."},
-    {n:"Marie Asai Memorial Scholarship", c:"hrcef", amt:"$6,000", amtMin:6000, awards:"1", gpa:3.0, fafsa:true, essay:"Personal Growth", deg:"any", top:["Women","Renewable (Multi-Year)"], note:"For extra-curricular activity, sports, or a minority/marginalized-group background."},
-    {n:"Mary Clifford Memorial Scholarship", c:"hrcef", amt:"$5,000", amtMin:5000, awards:"3", gpa:3.0, fafsa:true, essay:"Goals", deg:"any", top:[], note:"Considers both academic standing and financial need."},
-    {n:"Masami Min Asai Memorial Scholarship", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:3.25, fafsa:false, essay:"Not specified", deg:"four", top:["OR/WA College Required"], note:"Must plan to attend an accredited 4-year college or university."},
-    {n:"Megan Perkins Memorial", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"1", gpa:2.5, fafsa:true, essay:"Music & Arts", deg:"four", top:["Music & Arts"], note:"For performing-arts participants (theater, music, band) planning a 4-year college."},
-    {n:"Mike's Ice Cream", c:"hrcef", amt:"$4,000", amtMin:4000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["ESL / Immigrant or Refugee","Renewable (Multi-Year)"], note:"Multi-year scholarship; must have learned English as a second language, financial need considered."},
-    {n:"Monte Hull Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:null, fafsa:false, essay:"Athletics", deg:"any", top:["Athletics"], note:"For basketball, baseball, or softball seniors who embody teamwork and sportsmanship."},
-    {n:"Parkdale Elementary Alumni Scholarship", c:"hrcef", amt:"Varies", amtMin:null, awards:"Varies", gpa:2.5, fafsa:false, essay:"Not specified", deg:"any", top:["Local Community Ties"], note:"Attended Parkdale Elementary School."},
-    {n:"Parkdale VFW", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:2.5, fafsa:false, essay:"No Essay", deg:"any", top:["Local Community Ties"], note:""},
-    {n:"Phil Brady Scholarship", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"1", gpa:null, fafsa:true, essay:"Goals", deg:"any", top:["Education","First-Generation College","Renewable (Multi-Year)"], note:"First generation in family to attend college; intent to teach, counsel, or a related field."},
-    {n:"Providence HRMH Healing Careers Scholarship", c:"hrcef", amt:"$2,000", amtMin:2000, awards:"8", gpa:2.75, fafsa:true, essay:"Not specified", deg:"any", top:["Health & Medical","STEM","Bilingual / Spanish"], note:"Preference to students preparing for health-care professions who intend to serve in the Gorge."},
-    {n:"Rod & Mary Anne Parrott Scholarship", c:"hrcef", amt:"$8,000", amtMin:8000, awards:"1", gpa:3.0, fafsa:true, essay:"Not specified", deg:"any", top:["Renewable (Multi-Year)"], note:"Offered every 4 years (next offer 27–28); eligible for free or reduced lunch."},
-    {n:"Ryan Bowe Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:3.0, fafsa:false, essay:"Not specified", deg:"any", top:["Athletics"], note:"Must have participated in cross country and/or track."},
-    {n:"Sally H Connell Memorial", c:"hrcef", amt:"$1,000", amtMin:1000, awards:"1", gpa:3.0, fafsa:false, essay:"No Essay", deg:"any", top:["OR/WA College Required"], note:"Must attend Oregon State University."},
-    {n:"Steve Gates Memorial", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"1", gpa:3.0, fafsa:false, essay:"Athletics", deg:"any", top:["Athletics"], note:"Soccer, skiing, tennis, softball, or baseball participation."},
-    {n:"Susan McCarthy Memorial", c:"hrcef", amt:"$2,500", amtMin:2500, awards:"1", gpa:3.25, fafsa:true, essay:"Goals", deg:"any", top:["STEM","Agriculture","Health & Medical"], note:"Field of study: agriculture, life or physical sciences, math, or engineering."},
-    {n:"Susanna Blake Gabay Memorial Scholarship", c:"hrcef", amt:"$2,000", amtMin:2000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Mental Health"], note:"Can be awarded confidentially; financial need is a tiebreaker only."},
-    {n:"Taro Tot Asai Memorial", c:"hrcef", amt:"$2,500", amtMin:2500, awards:"1", gpa:null, fafsa:true, essay:"Personal Growth", deg:"any", top:["Women","Local Community Ties"], note:"Extra weight for sports like tennis/track, minority or marginalized background, working during school."},
-    {n:"Ted Webber Scholarship", c:"hrcef", amt:"$1,500", amtMin:1500, awards:"2", gpa:3.0, fafsa:false, essay:"Goals", deg:"any", top:["Local Community Ties"], note:"Attended May Street Elementary School."},
-    {n:"Ten For Tomorrow Scholarship (Reserve Fund)", c:"hrcef", amt:"$5,000", amtMin:5000, awards:"1", gpa:null, fafsa:true, essay:"No Essay", deg:"any", top:[], note:"Reserve fund; check the linked page for current-year eligibility."},
+  /* ------------------------------------------------------------------ */
+  var ORG_COLORS = ["#12283f", "#2f7d90", "#c9861f", "#4c7a4f", "#8a5a6b", "#5b5f8f", "#7a6248"];
+  function orgColor(org) {
+    var i = ORGS.indexOf(org);
+    return ORG_COLORS[(i < 0 ? 0 : i) % ORG_COLORS.length];
+  }
 
-    {n:"Gorham Babson Family Scholarship", c:"gcf", amt:"Varies", amtMin:null, awards:"Varies", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Health & Medical"], note:"Must be pursuing a degree in nursing."},
-    {n:"Black in the Gorge Scholarship", c:"gcf", amt:"Unknown", amtMin:null, awards:"Unknown", gpa:2.8, fafsa:false, essay:"Not specified", deg:"any", top:["Black / Biracial / Multiracial Identifying"], note:"Black or Black-multiracial identifying; resides in the Columbia River Gorge region."},
-    {n:"Greg Bumper Simpson Scholarship", c:"gcf", amt:"Unknown", amtMin:null, awards:"Unknown", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["First Responder","Health & Medical"], note:"Any first-responder career: firefighting, paramedicine, ED nursing, law enforcement, and more."},
-    {n:"Hood River Valley LEO Community Service Scholarship", c:"gcf", amt:"Varies", amtMin:null, awards:"Varies", gpa:null, fafsa:true, essay:"Goals", deg:"any", top:["Community Service","Renewable (Multi-Year)","Club / Membership Required"], note:"Priority to active Hood River Valley Leo Club members who'll continue community service in college."},
-    {n:"Jernstedt Scholarship", c:"gcf", amt:"Varies", amtMin:null, awards:"1", gpa:3.2, fafsa:false, essay:"Not specified", deg:"any", top:[], note:"Interest in civic activity and leadership and/or foreign language and cultural studies."},
-    {n:"Johnson Family Legacy Scholarship", c:"gcf", amt:"$5,000", amtMin:5000, awards:"1", gpa:3.0, fafsa:false, essay:"Not specified", deg:"any", top:["Community Service"], note:"At least 75 hours of community service; describe your need for support and plans for financing college."},
-    {n:"Larry Sohler Trade School Scholarship", c:"gcf", amt:"Varies", amtMin:null, awards:"Varies", gpa:2.75, fafsa:false, essay:"Goals", deg:"trade", top:["Trades & Automotive"], note:"For students planning trade or vocational school."},
-    {n:"Laura Douglass Schaefer Memorial Scholarship", c:"gcf", amt:"$20,000", amtMin:20000, awards:"1", gpa:null, fafsa:true, essay:"Music & Arts", deg:"four", top:["Music & Arts","Renewable (Multi-Year)"], note:"Up to $20,000, multi-year; demonstrated interest in music, plans to keep music in life during and after college."},
-    {n:"Gorge Technology Alliance – Corwin Hardham Memorial Scholarship", c:"gcf", amt:"Varies", amtMin:null, awards:"Varies", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["STEM"], note:"STEM activities past and present; art-oriented STEM projects also count. Financial need and academic merit considered."},
+  function tagsOf(it, key) {
+    var v = it.tags && it.tags[key];
+    return Array.isArray(v) ? v : [];
+  }
+  function essayParts(it) {
+    var e = it.essay || "";
+    if (!e || e === "No Essay" || e === "Not specified") return [];
+    return e.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+  }
 
-    {n:"Hood River Rotary Scholarship", c:"rotary", amt:"$2,500 – $3,000", amtMin:2500, awards:"10-15", gpa:2.5, fafsa:false, essay:"Rotary", deg:"any", top:[], note:"All Rotary scholarships share one common application."},
-    {n:"Alber Memorial Scholarship for Children of Military Service Personnel", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"any", top:["Veteran / Military Family"], note:""},
-    {n:"Bernice Hoffman Scholarship", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"four", top:["Education"], note:"Intent to pursue a teaching degree."},
-    {n:"Maria Reiar Scholarship", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"any", top:["ESL / Immigrant or Refugee"], note:"First-generation born in the United States."},
-    {n:"Mason Scholarship for Children of First Responders", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"any", top:["First Responder"], note:"Parent or guardian works in law enforcement, fire services, EMS, or search and rescue."},
-    {n:"Roy Reierson Memorial Scholarship", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"four", top:["Agriculture"], note:"Paid or unpaid experience working in agriculture; must attend a 4-year college or university."},
-    {n:"Sheppard Family Scholarship", c:"rotary", amt:"$6,000", amtMin:6000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"any", top:["Agriculture","First-Generation College","Renewable (Multi-Year)"], note:"Intent to pursue agricultural machinery repair, maintenance, or agribusiness; first-gen student."},
-    {n:"Ted & Sylvia Brown Scholarship", c:"rotary", amt:"$3,000", amtMin:3000, awards:"1", gpa:2.5, fafsa:false, essay:"Rotary", deg:"trade", top:[], note:""},
+  /* Filter options: essay values alphabetically, tag values most-common first. */
+  var essaySet = {};
+  ITEMS.forEach(function (it) { essayParts(it).forEach(function (p) { essaySet[p] = true; }); });
+  var ESSAY_OPTS = Object.keys(essaySet).sort();
 
-    {n:"Beverly Thoman Memorial Scholarship", c:"lions", amt:"$1,000", amtMin:1000, awards:"5", gpa:null, fafsa:false, essay:"Goals", deg:"trade", top:[], note:"Shows career and leadership growth potential and motivation."},
-    {n:"Scholarship Fund in Memory of Patti Simpson, Kevin White, Dorothy Odell & James Matthews", c:"lions", amt:"$1,500", amtMin:1500, awards:"12", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:[], note:"Top half of graduating class; service to community/school; high integrity; extracurriculars and home/job responsibilities."},
-
-    {n:"American Legion Hood River Post #22 Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"2", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Veteran / Military Family"], note:"Related to a veteran honorably discharged from service; seeking post-high-school education."},
-    {n:"Cascade Eye Center Scholarship", c:"local", amt:"$500", amtMin:500, awards:"2", gpa:3.5, fafsa:false, essay:"Goals", deg:"four", top:["Health & Medical"], note:""},
-    {n:"Columbia Gorge Fruit Growers Scholarship", c:"local", amt:"Varies (~$3,500 pool)", amtMin:null, awards:"Varies", gpa:3.25, fafsa:false, essay:"Agriculture", deg:"any", top:["Agriculture","Employment / Family Business"], note:"$3,500 total, shared among all recipients."},
-    {n:"Delta Kappa Chapter of Epsilon Sigma Alpha International Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"1", gpa:null, fafsa:false, essay:"Goals", deg:"any", top:[], note:"Award amount not published, but consistent year to year."},
-    {n:"Diamond Fruit Growers Gene Suwer & Ray T. Yasui Memorial Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"2", gpa:null, fafsa:false, essay:"Goals + College Essay", deg:"four", top:["Employment / Family Business","Agriculture"], note:""},
-    {n:"Duckwall-Pooley Fruit Company Scholarship", c:"local", amt:"$2,500", amtMin:2500, awards:"2", gpa:3.5, fafsa:false, essay:"Personal Growth", deg:"any", top:["Community Service"], note:"Demonstrated citizenship and community service."},
-    {n:"Helping Hands Against Violence – Millie May Memorial Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:[], note:""},
-    {n:"Hood River County Farm Bureau", c:"local", amt:"$1,000", amtMin:1000, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Agriculture"], note:"Intends to pursue a career in forestry or an agriculture-related field."},
-    {n:"Hood River PEO Sisterhood Scholarship", c:"local", amt:"Varies", amtMin:null, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Women"], note:"Demonstrated community engagement and service."},
-    {n:"Hood River Valley High School Booster Club Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"5", gpa:3.0, fafsa:false, essay:"Not specified", deg:"any", top:[], note:"Current senior in good account standing with no Code of Conduct violations; exhibits school/community spirit."},
-    {n:"HRVHS Memorial Wrestling Scholarship", c:"local", amt:"Varies", amtMin:null, awards:"Varies", gpa:null, fafsa:false, essay:"Athletics", deg:"any", top:["Athletics"], note:"In memory of Don & Ella Schaeffer, Jan Anderson & Benny Kellogg. For wrestling participants."},
-    {n:"Hood River Valley High School National Honor Society", c:"local", amt:"Varies", amtMin:null, awards:"Varies", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Club / Membership Required"], note:"Current NHS member in good standing; academic achievement and demonstrated leadership."},
-    {n:"Hood River-Tsuruta Sister City Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"1", gpa:3.2, fafsa:false, essay:"Not specified", deg:"any", top:["Club / Membership Required","International / Cultural Exchange"], note:"Active in the Sister City organization; genuine interest in Japanese culture and international relationships."},
-    {n:"Mid-Columbia Knights of Columbus & Buchheit Memorial Scholarship", c:"local", amt:"$1,500", amtMin:1500, awards:"2", gpa:3.0, fafsa:false, essay:"Not specified", deg:"any", top:["Club / Membership Required"], note:"St. Mary's member."},
-    {n:"Mid-Columbia Unitarian Universalist Scholarship", c:"local", amt:"Varies", amtMin:null, awards:"Varies", gpa:2.5, fafsa:false, essay:"Goals", deg:"any", top:["ESL / Immigrant or Refugee","Bilingual / Spanish"], note:"Essay may be submitted bilingually."},
-    {n:"Mosier Grange #294 Scholarship", c:"local", amt:"Varies", amtMin:null, awards:"1", gpa:2.75, fafsa:false, essay:"Not specified", deg:"any", top:["Local Community Ties"], note:""},
-    {n:"Parkdale Garden Club", c:"local", amt:"$500", amtMin:500, awards:"1", gpa:2.75, fafsa:false, essay:"Agriculture", deg:"any", top:["Agriculture"], note:""},
-    {n:"Preceptor Theta Sorority Scholarship", c:"local", amt:"$500", amtMin:500, awards:"2", gpa:null, fafsa:true, essay:"Not specified", deg:"any", top:["Women"], note:""},
-    {n:"Susanna Blake Gabay Peace Scholarship", c:"local", amt:"Varies", amtMin:null, awards:"1", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Peace & Justice"], note:"For students planning to study peace and justice — human/civil rights, NGOs, Peace Corps, Habitat for Humanity, etc."},
-    {n:"Ty Taylor Memorial Scholarship", c:"local", amt:"Unknown", amtMin:null, awards:"Unknown", gpa:null, fafsa:false, essay:"Not specified", deg:"trade", top:["First Responder","Health & Medical"], note:"For further education in fire science, prevention, or emergency medical care."},
-    {n:"Waucoma Bookstore Literary Scholarship", c:"local", amt:"$1,000", amtMin:1000, awards:"1 or 2", gpa:null, fafsa:false, essay:"Not specified", deg:"any", top:["Writing"], note:"Award amount not published, but consistent year to year; demonstrated writing ability and passion for writing."}
-  ];
-
-  var TOPIC_PRIMARY = ["Agriculture","Health & Medical","Renewable (Multi-Year)","Athletics","STEM","Community Service","Local Community Ties","Women","Education","Employment / Family Business","Club / Membership Required","First-Generation College"];
-  var TOPIC_EXTRA = ["OR/WA College Required","ESL / Immigrant or Refugee","First Responder","Veteran / Military Family","Business","Music & Arts","Trades & Automotive","Bilingual / Spanish","Writing","Mental Health","Peace & Justice","Black / Biracial / Multiracial Identifying","International / Cultural Exchange"];
-  var ESSAY_FOCI = ["Goals","Service","Personal Growth","Athletics","Music & Arts","Agriculture","Rotary","College Essay","No Essay"];
+  var GROUP_OPTS = {};
+  GROUPS.forEach(function (g) {
+    var counts = {};
+    ITEMS.forEach(function (it) {
+      tagsOf(it, g.key).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    });
+    GROUP_OPTS[g.key] = Object.keys(counts).sort(function (a, b) {
+      return (counts[b] - counts[a]) || a.localeCompare(b);
+    });
+  });
+  var VISIBLE_CHIPS = 6;   /* shown before "Show more"… */
+  var MIN_HIDDEN = 4;      /* …but only when at least this many would be hidden */
 
   var state = {
-    q: "",
-    degree: "all",
-    gpa: null,
-    fafsa: "all",
-    noEssay: false,
-    essayFoci: [],
-    cats: [],
-    topics: [],
-    sort: "amount-desc"
+    q: "", degree: "all", gpa: null, fafsa: "all", noEssay: false,
+    essays: [], tags: {}, sort: "amount-desc", open: {}, cleared: false
   };
+  GROUPS.forEach(function (g) { state.tags[g.key] = []; });
 
-  function el(tag, cls, html) {
+  /* Selection lists are emptied in place, never replaced, because chip
+   * handlers hold references to them. */
+  function listFor(groupKey) {
+    return groupKey === "__essay" ? state.essays : state.tags[groupKey];
+  }
+  function anyFilterActive() {
+    if (state.degree !== "all" || state.gpa !== null || state.fafsa !== "all" || state.noEssay || state.essays.length) return true;
+    return GROUPS.some(function (g) { return state.tags[g.key].length > 0; });
+  }
+  function clearFilters() {
+    state.degree = "all"; state.gpa = null; state.fafsa = "all"; state.noEssay = false;
+    state.essays.length = 0;
+    GROUPS.forEach(function (g) { state.tags[g.key].length = 0; });
+  }
+
+  /* ---------- tiny DOM helpers ---------- */
+  function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (html !== undefined) e.innerHTML = html;
+    if (text !== undefined) e.textContent = text;
     return e;
   }
-
-  function matches(item) {
-    if (state.q) {
-      var hay = (item.n + " " + item.note + " " + noteFor(item) + " " + item.top.join(" ") + " " + item.top.map(tagLabel).join(" ") + " " + CATS[item.c].label + " " + catLabel(item.c)).toLowerCase();
-      if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
-    }
-    if (state.degree !== "all") {
-      if (item.deg !== "any" && item.deg !== state.degree) return false;
-    }
-    if (state.gpa !== null && !isNaN(state.gpa)) {
-      if (item.gpa !== null && item.gpa > state.gpa) return false;
-    }
-    if (state.fafsa === "yes" && !item.fafsa) return false;
-    if (state.fafsa === "no" && item.fafsa) return false;
-    if (state.noEssay && item.essay !== "No Essay") return false;
-    if (state.essayFoci.length) {
-      var essayHit = state.essayFoci.some(function (f) { return item.essay.indexOf(f) !== -1; });
-      if (!essayHit) return false;
-    }
-    if (state.cats.length && state.cats.indexOf(item.c) === -1) return false;
-    if (state.topics.length) {
-      var topicHit = state.topics.every(function (t) { return item.top.indexOf(t) !== -1; });
-      if (!topicHit) return false;
-    }
-    return true;
-  }
-
-  function sortItems(items) {
-    var arr = items.slice();
-    if (state.sort === "amount-desc") {
-      arr.sort(function (a, b) { return (b.amtMin || -1) - (a.amtMin || -1); });
-    } else if (state.sort === "awards-desc") {
-      arr.sort(function (a, b) { return awardsNum(b.awards) - awardsNum(a.awards); });
-    } else if (state.sort === "az") {
-      arr.sort(function (a, b) { return a.n.localeCompare(b.n); });
-    }
-    return arr;
-  }
-  function awardsNum(s) {
-    var m = String(s).match(/\d+/g);
-    if (!m) return 0;
-    return Math.max.apply(null, m.map(Number));
+  function toggleIn(list, v) {
+    var i = list.indexOf(v);
+    if (i === -1) list.push(v); else list.splice(i, 1);
   }
 
   function degreeLabel(d) {
@@ -1042,289 +717,490 @@
     if (d === "trade") return t("degTrade");
     return t("degAny");
   }
+  function amountLabel(it) {
+    var a = (it.amount || "").trim();
+    if (!a || /^varies$/i.test(a)) return t("amountVaries");
+    if (/^unknown$/i.test(a)) return t("amountUnknown");
+    return a;
+  }
+  function awardsLabel(it) {
+    var a = (it.awards || "").trim();
+    if (!a || /^unknown$/i.test(a)) return "";
+    if (/^varies$/i.test(a)) return t("awardsVary");
+    var plus = a.match(/^varies\s*\((\d+)\+\)$/i);
+    if (plus) return t("awards")(plus[1] + "+");
+    return t("awards")(a);
+  }
+  function cardPills(it) {
+    var p = [{ text: degreeLabel(it.degree), cls: "" }];
+    p.push(it.gpa === null
+      ? { text: t("noGpaMin"), cls: "sf-good" }
+      : { text: t("gpaPlus")(Number(it.gpa).toFixed(2)), cls: "" });
+    if (it.fafsa) p.push({ text: t("fafsaReq"), cls: "sf-flag" });
+    if (it.essay === "No Essay") p.push({ text: t("noEssay"), cls: "sf-good" });
+    else if (it.essay === "Not specified" || !it.essay) p.push({ text: t("essaySee"), cls: "" });
+    else p.push({ text: t("essayOf")(essayLabel(it.essay)), cls: "" });
+    if (it.multi_year) p.push({ text: t("multiYear"), cls: "" });
+    return p;
+  }
+  function cardTopics(it) {
+    var seen = {}, out = [];
+    GROUPS.forEach(function (g) {
+      tagsOf(it, g.key).forEach(function (v) {
+        if (!seen[v]) { seen[v] = true; out.push(v); }
+      });
+    });
+    return out;
+  }
 
-  function renderCard(item) {
-    var card = el("div", "card");
-    card.style.setProperty("--cat-color", CATS[item.c].color);
+  /* Search text per item and language: the scholarship name, its tags and
+   * essay value in both English and the current language, and the words on
+   * its pills. Fields are joined with a line break so a phrase can't match
+   * across two of them. The organization name is deliberately left out —
+   * "Gorge Community Foundation" would otherwise match every search for
+   * "community". */
+  var INDEX = {};
+  function searchText(i) {
+    if (!INDEX[lang]) {
+      INDEX[lang] = ITEMS.map(function (it) {
+        var parts = [it.name];
+        cardTopics(it).forEach(function (v) { parts.push(v, tagLabel(v)); });
+        essayParts(it).forEach(function (e) { parts.push(e, essayLabel(e)); });
+        cardPills(it).forEach(function (p) { parts.push(p.text); });
+        return parts.map(function (p) { return fold(p).replace(/\s+/g, " "); }).join("\n");
+      });
+    }
+    return INDEX[lang][i];
+  }
 
-    var catRow = el("div", "card-cat");
-    catRow.appendChild(el("span", "dot"));
-    catRow.appendChild(document.createTextNode(catLabel(item.c)));
-    card.appendChild(catRow);
+  function matches(it, i) {
+    if (state.q) {
+      var phrase = fold(state.q).replace(/\s+/g, " ").trim();
+      if (phrase && searchText(i).indexOf(phrase) === -1) return false;
+    }
+    if (state.degree !== "all" && it.degree !== "any" && it.degree !== state.degree) return false;
+    if (state.gpa !== null && !isNaN(state.gpa) && it.gpa !== null && it.gpa > state.gpa) return false;
+    if (state.fafsa === "yes" && !it.fafsa) return false;
+    if (state.fafsa === "no" && it.fafsa) return false;
+    if (state.noEssay && it.essay !== "No Essay") return false;
+    if (state.essays.length) {
+      var parts = essayParts(it);
+      if (!state.essays.some(function (e) { return parts.indexOf(e) !== -1; })) return false;
+    }
+    /* Within a group a scholarship needs any one selected value; across
+     * groups it needs to satisfy every group with a selection. */
+    for (var g = 0; g < GROUPS.length; g++) {
+      var sel = state.tags[GROUPS[g].key];
+      if (sel.length) {
+        var have = tagsOf(it, GROUPS[g].key);
+        if (!sel.some(function (v) { return have.indexOf(v) !== -1; })) return false;
+      }
+    }
+    return true;
+  }
 
-    card.appendChild(el("h3", null, item.n));
+  function awardsNum(s) {
+    var m = String(s || "").match(/\d+/g);
+    return m ? Math.max.apply(null, m.map(Number)) : 0;
+  }
+  function sortItems(arr) {
+    arr = arr.slice();
+    if (state.sort === "amount-desc") {
+      arr.sort(function (a, b) { return (b.amount_sort || -1) - (a.amount_sort || -1); });
+    } else if (state.sort === "awards-desc") {
+      arr.sort(function (a, b) { return awardsNum(b.awards) - awardsNum(a.awards); });
+    } else {
+      arr.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+    return arr;
+  }
 
-    var amtRow = el("div", "card-amount-row");
-    amtRow.appendChild(el("div", "card-amount", amountLabel(item.amt)));
-    amtRow.appendChild(el("div", "card-awards", awardsLabel(item.awards)));
+  /* ------------------------------------------------------------------
+   * buildUI() creates every control; switching language re-runs it with
+   * the same state. Other changes update controls in place via
+   * syncControls(), so the search box keeps focus while typing.
+   * ---------------------------------------------------------------- */
+  var refs = {};
+
+  function buildUI() {
+    root.textContent = "";
+    root.setAttribute("lang", lang);
+    INDEX = {};
+
+    var layout = el("div", "sf-layout");
+    var rail = el("aside", "sf-filters");
+    var main = el("div", "sf-main");
+    layout.appendChild(rail);
+    layout.appendChild(main);
+    root.appendChild(layout);
+
+    var railHead = el("div", "sf-filters-head");
+    railHead.appendChild(el("h2", null, t("filter")));
+    var clearBtn = el("button", "sf-reset", t("clearAll"));
+    clearBtn.type = "button";
+    clearBtn.addEventListener("click", clearEverything);
+    railHead.appendChild(clearBtn);
+    rail.appendChild(railHead);
+
+    function group(labelText) {
+      var g = el("div", "sf-group");
+      g.appendChild(el("span", "sf-label", labelText));
+      rail.appendChild(g);
+      return g;
+    }
+
+    refs.searchInput = el("input", "sf-search");
+    refs.searchInput.type = "search";
+    refs.searchInput.id = "hrvhs-sf-search";
+    refs.searchInput.placeholder = t("searchPh");
+    refs.searchInput.setAttribute("aria-label", t("search"));
+    refs.searchInput.value = state.q;
+    refs.searchInput.addEventListener("input", function () {
+      var wasEmpty = !state.q.trim();
+      state.q = refs.searchInput.value;
+      if (wasEmpty && state.q.trim() && anyFilterActive()) {
+        clearFilters();
+        state.cleared = true;
+        syncControls();
+      } else if (!state.q.trim()) {
+        state.cleared = false;
+      }
+      render();
+    });
+    group(t("search")).appendChild(refs.searchInput);
+
+    function segmented(labelText, key, options) {
+      var wrap = el("div", "sf-seg");
+      wrap.setAttribute("role", "group");
+      wrap.setAttribute("aria-label", labelText);
+      options.forEach(function (opt) {
+        var b = el("button", state[key] === opt.val ? "is-active" : "");
+        b.type = "button";
+        b.setAttribute("data-val", opt.val);
+        b.setAttribute("aria-pressed", state[key] === opt.val ? "true" : "false");
+        b.appendChild(el("span", null, opt.label));
+        b.appendChild(el("span", "sf-count", ""));
+        b.addEventListener("click", function () {
+          state[key] = opt.val;
+          state.cleared = false;
+          syncSeg(wrap, opt.val);
+          render();
+        });
+        wrap.appendChild(b);
+      });
+      group(labelText).appendChild(wrap);
+      return wrap;
+    }
+
+    refs.degreeSeg = segmented(t("headedTo"), "degree", [
+      { val: "all", label: t("anyPath") },
+      { val: "four", label: t("fourYear") },
+      { val: "trade", label: t("tradePath") }
+    ]);
+
+    refs.gpaInput = el("input", "sf-gpa-input");
+    refs.gpaInput.type = "number"; refs.gpaInput.min = "0"; refs.gpaInput.max = "4"; refs.gpaInput.step = "0.05";
+    refs.gpaInput.placeholder = "3.20";
+    refs.gpaInput.id = "hrvhs-sf-gpa";
+    refs.gpaInput.setAttribute("aria-label", t("myGpa"));
+    if (state.gpa !== null && !isNaN(state.gpa)) refs.gpaInput.value = String(state.gpa);
+    refs.gpaInput.addEventListener("input", function () {
+      state.gpa = refs.gpaInput.value === "" ? null : parseFloat(refs.gpaInput.value);
+      state.cleared = false;
+      render();
+    });
+    group(t("myGpa")).appendChild(refs.gpaInput);
+
+    refs.fafsaSeg = segmented(t("needPaperwork"), "fafsa", [
+      { val: "all", label: t("needAny") },
+      { val: "yes", label: t("needFiled") },
+      { val: "no", label: t("needSkip") }
+    ]);
+
+    var essayCheckGroup = el("div", "sf-group");
+    var checkLabel = el("label", "sf-check");
+    refs.noEssayCheck = el("input");
+    refs.noEssayCheck.type = "checkbox";
+    refs.noEssayCheck.id = "hrvhs-sf-no-essay";
+    refs.noEssayCheck.checked = state.noEssay;
+    refs.noEssayCheck.addEventListener("change", function () {
+      state.noEssay = refs.noEssayCheck.checked;
+      state.cleared = false;
+      render();
+    });
+    checkLabel.appendChild(refs.noEssayCheck);
+    checkLabel.appendChild(el("span", null, t("noEssayOnly")));
+    essayCheckGroup.appendChild(checkLabel);
+    rail.appendChild(essayCheckGroup);
+
+    function chipGroup(labelText, groupKey, values, labelFn) {
+      if (!values.length) return;
+      var list = listFor(groupKey);
+      var g = group(labelText);
+      var wrap = el("div", "sf-chips");
+      wrap.setAttribute("data-group", groupKey);
+      values.forEach(function (v) {
+        var c = el("button", "sf-chip", labelFn(v));
+        c.type = "button";
+        c.setAttribute("data-group", groupKey);
+        c.setAttribute("data-val", v);
+        c.addEventListener("click", function () {
+          toggleIn(list, v);
+          state.cleared = false;
+          syncChips();
+          render();
+        });
+        wrap.appendChild(c);
+      });
+      g.appendChild(wrap);
+      if (values.length >= VISIBLE_CHIPS + MIN_HIDDEN) {
+        var more = el("button", "sf-more");
+        more.type = "button";
+        more.setAttribute("data-group", groupKey);
+        more.addEventListener("click", function () {
+          state.open[groupKey] = !state.open[groupKey];
+          syncChips();
+        });
+        g.appendChild(more);
+      }
+    }
+
+    chipGroup(t("essayFocus"), "__essay", ESSAY_OPTS, essayLabel);
+    GROUPS.forEach(function (g) {
+      chipGroup(groupLabel(g), g.key, GROUP_OPTS[g.key], tagLabel);
+    });
+
+    /* results head */
+    var resultsHead = el("div", "sf-results-head");
+    var countP = el("div", "sf-results-count");
+    countP.setAttribute("aria-live", "polite");
+    refs.countStrong = el("strong", null, String(ITEMS.length));
+    refs.countTail = document.createTextNode("");
+    countP.appendChild(refs.countStrong);
+    countP.appendChild(refs.countTail);
+    resultsHead.appendChild(countP);
+
+    var controls = el("div", "sf-sort");
+    var langWrap = el("span", "sf-lang");
+    [["en", "English"], ["es", "Español"]].forEach(function (o) {
+      var b = el("button", "sf-lang-btn" + (lang === o[0] ? " is-active" : ""), o[1]);
+      b.type = "button";
+      b.setAttribute("lang", o[0]);
+      b.setAttribute("aria-pressed", lang === o[0] ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (lang === o[0]) return;
+        lang = o[0];
+        try { window.localStorage.setItem("hrvhs_sf_lang", lang); } catch (e) { /* ignore */ }
+        buildUI();
+        render();
+      });
+      langWrap.appendChild(b);
+    });
+    controls.appendChild(langWrap);
+
+    var sortLabel = el("label", null, t("sort"));
+    sortLabel.setAttribute("for", "hrvhs-sf-sort");
+    controls.appendChild(sortLabel);
+    refs.sortSelect = el("select");
+    refs.sortSelect.id = "hrvhs-sf-sort";
+    [["amount-desc", t("sortAmount")], ["awards-desc", t("sortAwards")], ["az", t("sortAz")]].forEach(function (o) {
+      var opt = el("option", null, o[1]);
+      opt.value = o[0];
+      refs.sortSelect.appendChild(opt);
+    });
+    refs.sortSelect.value = state.sort;
+    refs.sortSelect.addEventListener("change", function () { state.sort = refs.sortSelect.value; render(); });
+    controls.appendChild(refs.sortSelect);
+    resultsHead.appendChild(controls);
+    main.appendChild(resultsHead);
+
+    refs.activeWrap = el("div", "sf-active");
+    main.appendChild(refs.activeWrap);
+    refs.clearedNote = el("p", "sf-cleared");
+    refs.clearedNote.setAttribute("role", "status");
+    main.appendChild(refs.clearedNote);
+    refs.grid = el("div", "sf-cards");
+    main.appendChild(refs.grid);
+
+    if (payload.synced_at) {
+      main.appendChild(el("p", "sf-foot", t("footer")(payload.synced_at)));
+    }
+    syncChips();
+  }
+
+  function clearEverything() {
+    clearFilters();
+    state.q = "";
+    state.cleared = false;
+    if (refs.searchInput) refs.searchInput.value = "";
+    syncControls();
+    render();
+  }
+
+  function syncSeg(segEl, val) {
+    segEl.querySelectorAll("button").forEach(function (b) {
+      var on = b.getAttribute("data-val") === val;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* Chip state, plus which chips are folded away. A selected chip always
+   * stays visible even when its group is collapsed. */
+  function syncChips() {
+    root.querySelectorAll(".sf-chips[data-group]").forEach(function (wrap) {
+      var key = wrap.getAttribute("data-group");
+      var list = listFor(key);
+      var chips = wrap.querySelectorAll(".sf-chip");
+      var open = !!state.open[key] || chips.length < VISIBLE_CHIPS + MIN_HIDDEN;
+      chips.forEach(function (c, idx) {
+        var on = list.indexOf(c.getAttribute("data-val")) !== -1;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+        c.hidden = !open && idx >= VISIBLE_CHIPS && !on;
+      });
+      var more = wrap.parentNode.querySelector(".sf-more");
+      if (more) {
+        more.textContent = open ? t("showFewer") : t("showMore");
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+    });
+  }
+
+  function syncControls() {
+    syncSeg(refs.degreeSeg, state.degree);
+    syncSeg(refs.fafsaSeg, state.fafsa);
+    refs.gpaInput.value = state.gpa !== null && !isNaN(state.gpa) ? String(state.gpa) : "";
+    refs.noEssayCheck.checked = state.noEssay;
+    syncChips();
+  }
+
+  /* ---------- rendering ---------- */
+  function renderCard(it) {
+    var card = el("article", "sf-card");
+    card.style.setProperty("--sf-cat", orgColor(it.org));
+
+    var orgRow = el("div", "sf-card-cat");
+    orgRow.appendChild(el("span", "sf-dot"));
+    orgRow.appendChild(document.createTextNode(it.org));
+    card.appendChild(orgRow);
+
+    card.appendChild(el("h3", null, it.name));
+
+    var amtRow = el("div", "sf-amount-row");
+    amtRow.appendChild(el("div", "sf-amount", amountLabel(it)));
+    amtRow.appendChild(el("div", "sf-awards", awardsLabel(it)));
     card.appendChild(amtRow);
 
-    var pills = el("div", "pill-row");
-    pills.appendChild(el("span", "pill", degreeLabel(item.deg)));
-    pills.appendChild(el("span", "pill" + (item.gpa === null ? " good" : ""), item.gpa === null ? t("noGpaMin") : gpaPill(item.gpa)));
-    if (item.fafsa) pills.appendChild(el("span", "pill flag", t("fafsaReq")));
-    if (item.essay === "No Essay") {
-      pills.appendChild(el("span", "pill good", t("noEssay")));
-    } else if (item.essay === "Not specified") {
-      pills.appendChild(el("span", "pill", t("essaySee")));
-    } else {
-      pills.appendChild(el("span", "pill", essayPill(item.essay)));
-    }
+    var pills = el("div", "sf-pills");
+    cardPills(it).forEach(function (p) {
+      pills.appendChild(el("span", "sf-pill" + (p.cls ? " " + p.cls : ""), p.text));
+    });
     card.appendChild(pills);
 
-    if (item.top.length) {
-      var topicsRow = el("div", "card-topics");
-      item.top.forEach(function (tg) { topicsRow.appendChild(el("span", "topic-chip", tagLabel(tg))); });
-      card.appendChild(topicsRow);
+    var topics = cardTopics(it);
+    if (topics.length) {
+      var wrap = el("div", "sf-topics");
+      topics.forEach(function (v) { wrap.appendChild(el("span", "sf-topic", tagLabel(v))); });
+      card.appendChild(wrap);
     }
 
-    var note = noteFor(item);
-    if (note) card.appendChild(el("p", "card-note", note));
-
-    var footer = el("div", "card-footer");
-    var link = el("a", null, t("viewApply"));
-    link.href = PORTAL_URL;
-    link.target = "_blank";
-    link.rel = "noopener";
-    footer.appendChild(link);
-    footer.appendChild(el("span", "src", t("portal")));
-    card.appendChild(footer);
-
+    if (it.link && /^https?:\/\//i.test(it.link)) {
+      var foot = el("div", "sf-card-foot");
+      var a = el("a", null, t("viewApply"));
+      a.href = it.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      foot.appendChild(a);
+      card.appendChild(foot);
+    }
     return card;
   }
 
-  function renderActiveFilters() {
-    var wrap = document.getElementById("activeFilters");
-    wrap.innerHTML = "";
-    var chips = [];
-    if (state.q) chips.push({ label: "“" + state.q + "”", clear: function () { state.q = ""; document.getElementById("searchInput").value = ""; } });
-    if (state.degree !== "all") chips.push({ label: degreeLabel(state.degree), clear: function () { setDegree("all"); } });
-    if (state.gpa !== null && !isNaN(state.gpa)) chips.push({ label: "GPA \u2264 " + state.gpa, clear: function () { state.gpa = null; document.getElementById("gpaInput").value = ""; } });
-    if (state.fafsa !== "all") chips.push({ label: state.fafsa === "yes" ? t("requiresFafsa") : t("skipsFafsa"), clear: function () { setFafsa("all"); } });
-    if (state.noEssay) chips.push({ label: t("noEssayPill"), clear: function () { state.noEssay = false; document.getElementById("noEssayCheck").checked = false; } });
-    state.essayFoci.forEach(function (f) { chips.push({ label: essayPill(f), clear: function () { toggleEssayFocus(f); } }); });
-    state.cats.forEach(function (c) { chips.push({ label: catLabel(c), clear: function () { toggleCat(c); } }); });
-    state.topics.forEach(function (tg) { chips.push({ label: tagLabel(tg), clear: function () { toggleTopic(tg); } }); });
+  function renderActive() {
+    refs.activeWrap.textContent = "";
+    var pills = [];
+    if (state.q) pills.push({ label: "“" + state.q + "”", clear: function () { state.q = ""; refs.searchInput.value = ""; state.cleared = false; } });
+    if (state.degree !== "all") pills.push({ label: degreeLabel(state.degree), clear: function () { state.degree = "all"; } });
+    if (state.gpa !== null && !isNaN(state.gpa)) pills.push({ label: t("gpaLe")(state.gpa), clear: function () { state.gpa = null; } });
+    if (state.fafsa !== "all") pills.push({ label: state.fafsa === "yes" ? t("requiresFafsa") : t("skipsFafsa"), clear: function () { state.fafsa = "all"; } });
+    if (state.noEssay) pills.push({ label: t("noEssayPill"), clear: function () { state.noEssay = false; } });
+    state.essays.forEach(function (e) {
+      pills.push({ label: t("essayOf")(essayLabel(e)), clear: function () { toggleIn(state.essays, e); } });
+    });
+    GROUPS.forEach(function (g) {
+      state.tags[g.key].forEach(function (v) {
+        pills.push({ label: tagLabel(v), clear: function () { toggleIn(state.tags[g.key], v); } });
+      });
+    });
 
-    chips.forEach(function (c) {
-      var pill = el("span", "pill-x");
-      pill.appendChild(document.createTextNode(c.label));
-      var btn = el("button", null, "×");
-      btn.type = "button";
-      btn.addEventListener("click", function () { c.clear(); render(); });
-      pill.appendChild(btn);
-      wrap.appendChild(pill);
+    pills.forEach(function (p) {
+      var pill = el("span", "sf-active-pill");
+      pill.appendChild(document.createTextNode(p.label));
+      var x = el("button", null, "×");
+      x.type = "button";
+      x.setAttribute("aria-label", t("removeFilter")(p.label));
+      x.addEventListener("click", function () { p.clear(); syncControls(); render(); });
+      pill.appendChild(x);
+      refs.activeWrap.appendChild(pill);
+    });
+    if (pills.length) {
+      var all = el("button", "sf-active-clear", t("clearAll"));
+      all.type = "button";
+      all.addEventListener("click", clearEverything);
+      refs.activeWrap.appendChild(all);
+    }
+    refs.activeWrap.hidden = !pills.length;
+
+    refs.clearedNote.textContent = state.cleared ? t("clearedForSearch") : "";
+    refs.clearedNote.hidden = !state.cleared;
+  }
+
+  function updateCounts() {
+    function countWith(key, val) {
+      var savedVal = state[key];
+      state[key] = val;
+      var n = ITEMS.filter(matches).length;
+      state[key] = savedVal;
+      return n;
+    }
+    refs.degreeSeg.querySelectorAll("button").forEach(function (b) {
+      b.querySelector(".sf-count").textContent = String(countWith("degree", b.getAttribute("data-val")));
+    });
+    refs.fafsaSeg.querySelectorAll("button").forEach(function (b) {
+      b.querySelector(".sf-count").textContent = String(countWith("fafsa", b.getAttribute("data-val")));
     });
   }
 
   function render() {
-    var filtered = DATA.filter(matches);
+    var filtered = ITEMS.filter(matches);
     var sorted = sortItems(filtered);
 
-    var grid = document.getElementById("cardGrid");
-    grid.innerHTML = "";
+    refs.grid.textContent = "";
     if (!sorted.length) {
-      var empty = el("div", "empty-state");
+      var empty = el("div", "sf-empty");
       empty.appendChild(el("h3", null, t("emptyTitle")));
       empty.appendChild(el("p", null, t("emptyBody")));
-      var clearBtn = el("button", null, t("emptyReset"));
-      clearBtn.type = "button";
-      clearBtn.addEventListener("click", resetAll);
-      empty.appendChild(clearBtn);
-      grid.appendChild(empty);
+      var resetBtn = el("button", null, t("emptyReset"));
+      resetBtn.type = "button";
+      resetBtn.addEventListener("click", clearEverything);
+      empty.appendChild(resetBtn);
+      refs.grid.appendChild(empty);
     } else {
-      sorted.forEach(function (item) { grid.appendChild(renderCard(item)); });
+      sorted.forEach(function (it) { refs.grid.appendChild(renderCard(it)); });
     }
 
-    document.getElementById("resultCount").textContent = filtered.length;
-    document.getElementById("resultTail").textContent = t("ofScholarships");
-    renderActiveFilters();
-    updateSegmentCounts();
+    var parts = t("ofScholarships")(filtered.length, ITEMS.length);
+    refs.countStrong.textContent = parts[0];
+    refs.countTail.textContent = parts[1];
+    renderActive();
+    updateCounts();
   }
 
-  function updateSegmentCounts() {
-    // degree counts among all-other-filters-applied set (excluding degree itself)
-    var baseState = Object.assign({}, state);
-    function countWith(overrides) {
-      var saved = Object.assign({}, state);
-      Object.assign(state, overrides);
-      var n = DATA.filter(matches).length;
-      state = saved;
-      return n;
-    }
-    document.querySelectorAll("#degreeSeg button").forEach(function (btn) {
-      var v = btn.getAttribute("data-val");
-      btn.querySelector(".count").textContent = countWith({ degree: v });
-    });
-    document.querySelectorAll("#fafsaSeg button").forEach(function (btn) {
-      var v = btn.getAttribute("data-val");
-      btn.querySelector(".count").textContent = countWith({ fafsa: v });
-    });
-  }
-
-  function setDegree(v) {
-    state.degree = v;
-    document.querySelectorAll("#degreeSeg button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-val") === v); });
-  }
-  function setFafsa(v) {
-    state.fafsa = v;
-    document.querySelectorAll("#fafsaSeg button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-val") === v); });
-  }
-  function toggleEssayFocus(f) {
-    var i = state.essayFoci.indexOf(f);
-    if (i === -1) state.essayFoci.push(f); else state.essayFoci.splice(i, 1);
-    document.querySelectorAll("#essayChips .chip").forEach(function (c) { c.classList.toggle("active", state.essayFoci.indexOf(c.getAttribute("data-val")) !== -1); });
-  }
-  function toggleCat(c) {
-    var i = state.cats.indexOf(c);
-    if (i === -1) state.cats.push(c); else state.cats.splice(i, 1);
-    document.querySelectorAll("#catChips .chip").forEach(function (el2) { el2.classList.toggle("active", state.cats.indexOf(el2.getAttribute("data-val")) !== -1); });
-  }
-  function toggleTopic(t) {
-    var i = state.topics.indexOf(t);
-    if (i === -1) state.topics.push(t); else state.topics.splice(i, 1);
-    document.querySelectorAll("#topicChipsPrimary .chip, #topicChipsExtra .chip").forEach(function (el2) { el2.classList.toggle("active", state.topics.indexOf(el2.getAttribute("data-val")) !== -1); });
-  }
-
-  function resetAll() {
-    state = { q: "", degree: "all", gpa: null, fafsa: "all", noEssay: false, essayFoci: [], cats: [], topics: [], sort: state.sort };
-    document.getElementById("searchInput").value = "";
-    document.getElementById("gpaInput").value = "";
-    document.getElementById("noEssayCheck").checked = false;
-    setDegree("all");
-    setFafsa("all");
-    document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
-    render();
-  }
-
-  // ---- build static controls ----
-  document.getElementById("degreeSeg").addEventListener("click", function (e) {
-    var btn = e.target.closest("button"); if (!btn) return;
-    setDegree(btn.getAttribute("data-val")); render();
-  });
-  document.getElementById("fafsaSeg").addEventListener("click", function (e) {
-    var btn = e.target.closest("button"); if (!btn) return;
-    setFafsa(btn.getAttribute("data-val")); render();
-  });
-  document.getElementById("searchInput").addEventListener("input", function (e) { state.q = e.target.value; render(); });
-  document.getElementById("gpaInput").addEventListener("input", function (e) {
-    state.gpa = e.target.value === "" ? null : parseFloat(e.target.value);
-    render();
-  });
-  document.getElementById("noEssayCheck").addEventListener("change", function (e) { state.noEssay = e.target.checked; render(); });
-  document.getElementById("sortSelect").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
-  document.getElementById("resetBtn").addEventListener("click", resetAll);
-  document.getElementById("moreTopicsBtn").addEventListener("click", function () {
-    var extra = document.getElementById("topicChipsExtra");
-    var open = extra.classList.toggle("open");
-    this.textContent = open ? t("fewerInterests") : t("moreInterests");
-  });
-
-  var essayWrap = document.getElementById("essayChips");
-  ESSAY_FOCI.forEach(function (f) {
-    var chip = el("button", "chip", essayLabel(f));
-    chip.type = "button"; chip.setAttribute("data-val", f);
-    chip.addEventListener("click", function () { toggleEssayFocus(f); render(); });
-    essayWrap.appendChild(chip);
-  });
-
-  var catWrap = document.getElementById("catChips");
-  Object.keys(CATS).forEach(function (key) {
-    var chip = el("button", "chip", catLabel(key));
-    chip.type = "button"; chip.setAttribute("data-val", key);
-    chip.addEventListener("click", function () { toggleCat(key); render(); });
-    catWrap.appendChild(chip);
-  });
-
-  var topicPrimaryWrap = document.getElementById("topicChipsPrimary");
-  TOPIC_PRIMARY.forEach(function (tg) {
-    var chip = el("button", "chip", tagLabel(tg));
-    chip.type = "button"; chip.setAttribute("data-val", tg);
-    chip.addEventListener("click", function () { toggleTopic(tg); render(); });
-    topicPrimaryWrap.appendChild(chip);
-  });
-  var topicExtraWrap = document.getElementById("topicChipsExtra");
-  TOPIC_EXTRA.forEach(function (tg) {
-    var chip = el("button", "chip", tagLabel(tg));
-    chip.type = "button"; chip.setAttribute("data-val", tg);
-    chip.addEventListener("click", function () { toggleTopic(tg); render(); });
-    topicExtraWrap.appendChild(chip);
-  });
-
-  /* ---------------- language switching ---------------- */
-  function setText(id, value) {
-    var node = document.getElementById(id);
-    if (node) node.textContent = value;
-  }
-  function applyLang() {
-    document.documentElement.setAttribute("lang", lang);
-    setText("bannerTitle", t("title"));
-    setText("bannerSub", t("sub"));
-    setText("statL1", t("statL1"));
-    setText("statL2", t("statL2"));
-    setText("statL3", t("statL3"));
-    setText("filtersTitle", t("filter"));
-    setText("resetBtn", t("reset"));
-    setText("lblSearch", t("search"));
-    document.getElementById("searchInput").placeholder = t("searchPh");
-    setText("lblDegree", t("headedTo"));
-    setText("lblGpa", t("myGpa"));
-    setText("gpaHint", t("gpaHint"));
-    setText("lblFafsa", t("needPaperwork"));
-    setText("noEssayText", t("noEssayOnly"));
-    setText("lblEssay", t("essayFocus"));
-    setText("lblPartner", t("partner"));
-    setText("lblInterests", t("interests"));
-    setText("lblSort", t("sort"));
-
-    var degLabels = { all: t("anyPath"), four: t("fourYear"), trade: t("tradePath") };
-    document.querySelectorAll("#degreeSeg button").forEach(function (b) {
-      b.firstChild.textContent = degLabels[b.getAttribute("data-val")] + " ";
-    });
-    var fafsaLabels = { all: t("needAny"), yes: t("needFiled"), no: t("needSkip") };
-    document.querySelectorAll("#fafsaSeg button").forEach(function (b) {
-      b.firstChild.textContent = fafsaLabels[b.getAttribute("data-val")] + " ";
-    });
-
-    var sortSelect = document.getElementById("sortSelect");
-    var sortLabels = { "amount-desc": t("sortAmount"), "awards-desc": t("sortAwards"), "az": t("sortAz") };
-    Array.prototype.forEach.call(sortSelect.options, function (opt) {
-      opt.textContent = sortLabels[opt.value];
-    });
-
-    var moreBtn = document.getElementById("moreTopicsBtn");
-    var extraOpen = document.getElementById("topicChipsExtra").classList.contains("open");
-    moreBtn.textContent = extraOpen ? t("fewerInterests") : t("moreInterests");
-
-    document.querySelectorAll("#essayChips .chip").forEach(function (c) {
-      c.textContent = essayLabel(c.getAttribute("data-val"));
-    });
-    document.querySelectorAll("#catChips .chip").forEach(function (c) {
-      c.textContent = catLabel(c.getAttribute("data-val"));
-    });
-    document.querySelectorAll("#topicChipsPrimary .chip, #topicChipsExtra .chip").forEach(function (c) {
-      c.textContent = tagLabel(c.getAttribute("data-val"));
-    });
-
-    document.getElementById("footNote").innerHTML = t("foot");
-
-    document.getElementById("langEn").classList.toggle("active", lang === "en");
-    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-    document.getElementById("langEs").classList.toggle("active", lang === "es");
-    document.getElementById("langEs").setAttribute("aria-pressed", lang === "es" ? "true" : "false");
-
-    render();
-  }
-  function switchLang(next) {
-    if (lang === next) return;
-    lang = next;
-    try { window.localStorage.setItem("gsf_lang", lang); } catch (e) { /* ignore */ }
-    applyLang();
-  }
-  document.getElementById("langEn").addEventListener("click", function () { switchLang("en"); });
-  document.getElementById("langEs").addEventListener("click", function () { switchLang("es"); });
-
-  document.getElementById("statCount").textContent = DATA.length;
-  applyLang();
+  buildUI();
+  render();
 })();
+
 </script>
+</body>
+</html>

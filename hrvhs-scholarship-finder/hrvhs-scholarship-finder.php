@@ -3,7 +3,7 @@
  * Plugin Name:       HRVHS Scholarship Finder
  * Plugin URI:        https://eschohrcef.wordpress.com/
  * Description:       Renders a filterable scholarship finder from the HRVHS Local Scholarship Program Google Sheet. The spreadsheet stays the single source of truth: this plugin fetches it on a daily schedule (or on demand), caches it, and displays it via the [scholarship_finder] shortcode.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Author:            HRCEF / built with Claude
  * License:           GPL-2.0-or-later
  * Text Domain:       hrvhs-sf
@@ -13,31 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HRVHS_SF_VERSION', '1.1.0' );
+define( 'HRVHS_SF_VERSION', '1.2.0' );
 define( 'HRVHS_SF_OPTION_SETTINGS', 'hrvhs_sf_settings' );
 define( 'HRVHS_SF_OPTION_DATA', 'hrvhs_sf_data' );
 define( 'HRVHS_SF_CRON_HOOK', 'hrvhs_sf_daily_sync' );
-
-/**
- * Tags in the sheet's "Tags" column that duplicate other columns
- * (degree type, FAFSA, essay). They are hidden from the interest-filter
- * chips so the list stays useful. Edit freely.
- */
-function hrvhs_sf_tag_blocklist() {
-	return array(
-		'/^four[\- ]year degrees?$/i',
-		'/^two[\- ]year degrees?( (&|and) trade certificates?)?$/i',
-		'/^trade certificates?$/i',
-		'/^fafsa/i',
-		'/^orsaa/i',
-		'/^no essay required$/i',
-		'/^no additional documents required$/i',
-		'/^category$/i',
-		'/essay prompt$/i',
-		'/^renewable \/ multi[\- ]year scholarships?$/i', // shown as its own pill instead
-		'/^rotary essay$/i',
-	);
-}
 
 /* -------------------------------------------------------------------------
  * Activation / deactivation: schedule the daily sync
@@ -238,6 +217,17 @@ function hrvhs_sf_sync() {
 		return false;
 	}
 
+	$no_link = 0;
+	foreach ( $parsed['items'] as $item ) {
+		if ( '' === $item['link'] ) {
+			$no_link++;
+		}
+	}
+	$parsed['stats'] = array(
+		'orgs'    => count( $parsed['orgs'] ),
+		'groups'  => wp_list_pluck( $parsed['tag_groups'], 'label' ),
+		'no_link' => $no_link,
+	);
 	$parsed['synced_at']  = time();
 	$parsed['last_error'] = '';
 	update_option( HRVHS_SF_OPTION_DATA, $parsed, false );
@@ -260,13 +250,14 @@ function hrvhs_sf_parse_csv( $csv ) {
 	fwrite( $fh, $csv );
 	rewind( $fh );
 
-	$col          = array();
+	$col          = array(); // field key => column index
+	$tag_cols     = array(); // "Tags: <Group>" label => column index, in sheet order
 	$items        = array();
-	$categories   = array();
-	$current_cat  = __( 'Scholarships', 'hrvhs-sf' );
+	$orgs         = array();
+	$current_org  = __( 'Scholarships', 'hrvhs-sf' );
 	$header_found = false;
 
-	while ( ( $row = fgetcsv( $fh ) ) !== false ) {
+	while ( ( $row = fgetcsv( $fh, 0, ',', '"', '' ) ) !== false ) {
 		$cells = array_map( function ( $c ) {
 			return trim( (string) $c );
 		}, $row );
@@ -279,29 +270,36 @@ function hrvhs_sf_parse_csv( $csv ) {
 			continue;
 		}
 
-		// Locate the header row.
+		// Locate the header row. The first column to claim a key keeps it, so a
+		// later header can never silently overwrite an earlier one.
 		if ( ! $header_found ) {
+			$col      = array();
+			$tag_cols = array();
 			foreach ( $cells as $i => $c ) {
 				$key = hrvhs_sf_header_key( $c );
-				if ( $key ) {
+				if ( null === $key ) {
+					continue;
+				}
+				if ( 0 === strpos( $key, 'tag:' ) ) {
+					$label = substr( $key, 4 );
+					if ( ! isset( $tag_cols[ $label ] ) ) {
+						$tag_cols[ $label ] = $i;
+					}
+				} elseif ( ! isset( $col[ $key ] ) ) {
 					$col[ $key ] = $i;
 				}
 			}
 			if ( isset( $col['name'] ) ) {
 				$header_found = true;
-			} else {
-				$col = array();
 			}
 			continue;
 		}
 
-		// Divider / disclaimer rows: one filled cell.
+		// Older sheets mark organizations with divider rows ("HRCEF SCHOLARSHIPS")
+		// instead of an Organization Name column. Other single-cell rows are skipped.
 		if ( 1 === count( $non_empty ) ) {
-			if ( preg_match( '/scholarships\s*$/i', $non_empty[0] ) ) {
-				$current_cat = hrvhs_sf_titlecase( $non_empty[0] );
-				if ( ! in_array( $current_cat, $categories, true ) ) {
-					$categories[] = $current_cat;
-				}
+			if ( ! isset( $col['org'] ) && preg_match( '/scholarships\s*$/i', $non_empty[0] ) ) {
+				$current_org = hrvhs_sf_titlecase( $non_empty[0] );
 			}
 			continue;
 		}
@@ -311,62 +309,77 @@ function hrvhs_sf_parse_csv( $csv ) {
 			continue;
 		}
 
-		$cat = hrvhs_sf_cell( $cells, $col, 'category' );
-		if ( '' === $cat ) {
-			$cat = $current_cat;
-		} elseif ( ! in_array( $cat, $categories, true ) ) {
-			$categories[] = $cat;
+		$org = isset( $col['org'] ) ? hrvhs_sf_cell( $cells, $col, 'org' ) : '';
+		$org = '' === $org ? $current_org : preg_replace( '/\s+/', ' ', $org );
+		if ( ! in_array( $org, $orgs, true ) ) {
+			$orgs[] = $org;
 		}
-		if ( ! in_array( $cat, $categories, true ) ) {
-			$categories[] = $cat;
+
+		$tags = array();
+		foreach ( $tag_cols as $label => $i ) {
+			$values = hrvhs_sf_split_list( isset( $cells[ $i ] ) ? $cells[ $i ] : '' );
+			if ( $values ) {
+				$tags[ hrvhs_sf_group_key( $label ) ] = $values;
+			}
 		}
 
 		$amount = hrvhs_sf_cell( $cells, $col, 'amount' );
-		$gpa    = hrvhs_sf_parse_gpa( hrvhs_sf_cell( $cells, $col, 'gpa' ) );
-		$essay  = hrvhs_sf_normalize_essay( hrvhs_sf_cell( $cells, $col, 'essay' ) );
-		$tags_r = hrvhs_sf_cell( $cells, $col, 'tags' );
 
 		$items[] = array(
 			'name'        => $name,
-			'category'    => $cat,
+			'org'         => $org,
 			'awards'      => hrvhs_sf_cell( $cells, $col, 'awards' ),
 			'amount'      => $amount,
 			'amount_sort' => hrvhs_sf_amount_sort( $amount ),
-			'gpa'         => $gpa,
+			'gpa'         => hrvhs_sf_parse_gpa( hrvhs_sf_cell( $cells, $col, 'gpa' ) ),
 			'fafsa'       => hrvhs_sf_parse_yes( hrvhs_sf_cell( $cells, $col, 'fafsa' ) ),
-			'essay'       => $essay,
+			'essay'       => hrvhs_sf_normalize_essay( hrvhs_sf_cell( $cells, $col, 'essay' ) ),
 			'degree'      => hrvhs_sf_parse_degree( hrvhs_sf_cell( $cells, $col, 'degree' ) ),
-			'multi_year'  => (bool) preg_match( '/renewable|multi[\- ]year/i', $tags_r . ' ' . hrvhs_sf_cell( $cells, $col, 'notes' ) ),
-			'tags'        => hrvhs_sf_parse_tags( $tags_r ),
-			'notes'       => hrvhs_sf_cell( $cells, $col, 'notes' ),
-			'notes_es'    => hrvhs_sf_cell( $cells, $col, 'notes_es' ),
+			'multi_year'  => hrvhs_sf_parse_yes( hrvhs_sf_cell( $cells, $col, 'multi_year' ) ),
+			'tags'        => $tags,
 			'link'        => esc_url_raw( hrvhs_sf_cell( $cells, $col, 'link' ) ),
 		);
 	}
 	fclose( $fh );
 
+	$groups = array();
+	foreach ( array_keys( $tag_cols ) as $label ) {
+		$groups[] = array(
+			'key'   => hrvhs_sf_group_key( $label ),
+			'label' => $label,
+		);
+	}
+
 	return array(
 		'items'      => $items,
-		'categories' => $categories,
+		'orgs'       => $orgs,
+		'tag_groups' => $groups,
 	);
 }
 
 function hrvhs_sf_header_key( $header ) {
-	$h = strtolower( trim( $header ) );
+	$header = trim( (string) $header );
+	$h      = strtolower( $header );
 	if ( '' === $h ) {
 		return null;
 	}
+	// "Tags: <Group>" columns are checked first, so a group whose name happens to
+	// contain another column's keyword (e.g. "Tags: Essay Topics") stays a tag group.
+	if ( preg_match( '/^tags?\s*:\s*(.+)$/i', $header, $m ) ) {
+		$label = trim( $m[1] );
+		if ( preg_match( '/multi[\s\-]*year/i', $label ) ) {
+			return 'multi_year';
+		}
+		return 'tag:' . $label;
+	}
 	if ( false !== strpos( $h, 'scholarship name' ) ) return 'name';
+	if ( false !== strpos( $h, 'organization' ) || false !== strpos( $h, 'organisation' ) || false !== strpos( $h, 'category' ) ) return 'org';
 	if ( false !== strpos( $h, 'award' ) && false !== strpos( $h, 'total' ) ) return 'amount';
 	if ( false !== strpos( $h, 'awards' ) || false !== strpos( $h, '# of' ) ) return 'awards';
 	if ( false !== strpos( $h, 'gpa' ) ) return 'gpa';
 	if ( false !== strpos( $h, 'fafsa' ) || false !== strpos( $h, 'orsaa' ) ) return 'fafsa';
 	if ( false !== strpos( $h, 'essay' ) ) return 'essay';
-	if ( false !== strpos( $h, 'tags' ) ) return 'tags';
 	if ( false !== strpos( $h, 'degree' ) ) return 'degree';
-	if ( false !== strpos( $h, 'notas' ) || ( false !== strpos( $h, 'notes' ) && ( false !== strpos( $h, '(es' ) || false !== strpos( $h, 'spanish' ) ) ) ) return 'notes_es';
-	if ( false !== strpos( $h, 'notes' ) ) return 'notes';
-	if ( false !== strpos( $h, 'category' ) ) return 'category';
 	if ( 'link' === $h || 'url' === $h || false !== strpos( $h, 'apply link' ) ) return 'link';
 	return null;
 }
@@ -414,30 +427,25 @@ function hrvhs_sf_normalize_essay( $raw ) {
 	return $r;
 }
 
-function hrvhs_sf_parse_tags( $raw ) {
-	if ( '' === trim( $raw ) ) {
-		return array();
-	}
-	// The sheet sometimes appends "CATEGORY ..." lines inside the cell.
-	$raw   = preg_replace( '/category\b.*$/is', '', $raw );
-	$parts = array_map( 'trim', explode( ',', $raw ) );
-	$out   = array();
-	foreach ( $parts as $p ) {
-		if ( '' === $p ) {
-			continue;
-		}
-		$blocked = false;
-		foreach ( hrvhs_sf_tag_blocklist() as $re ) {
-			if ( preg_match( $re, $p ) ) {
-				$blocked = true;
-				break;
-			}
-		}
-		if ( ! $blocked && ! in_array( $p, $out, true ) ) {
-			$out[] = $p;
+/**
+ * Split a comma-separated cell into trimmed, de-duplicated values.
+ */
+function hrvhs_sf_split_list( $raw ) {
+	$out = array();
+	foreach ( explode( ',', (string) $raw ) as $part ) {
+		$part = trim( preg_replace( '/\s+/', ' ', $part ) );
+		if ( '' !== $part && ! in_array( $part, $out, true ) ) {
+			$out[] = $part;
 		}
 	}
 	return $out;
+}
+
+/**
+ * Stable machine key for a tag group label: "Major/Career Interest" -> "major-career-interest".
+ */
+function hrvhs_sf_group_key( $label ) {
+	return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $label ) ), '-' );
 }
 
 function hrvhs_sf_amount_sort( $raw ) {
@@ -469,6 +477,12 @@ function hrvhs_sf_shortcode( $atts = array() ) {
 	$atts = shortcode_atts( array( 'lang' => 'en' ), $atts, 'scholarship_finder' );
 	$data = get_option( HRVHS_SF_OPTION_DATA, array() );
 
+	// A cache written by the pre-1.2 parser has the old shape; rebuild it once.
+	if ( ! empty( $data['items'] ) && ! isset( $data['tag_groups'] ) ) {
+		hrvhs_sf_sync();
+		$data = get_option( HRVHS_SF_OPTION_DATA, array() );
+	}
+
 	if ( empty( $data['items'] ) ) {
 		if ( current_user_can( 'manage_options' ) ) {
 			return '<p><em>' . esc_html__( 'Scholarship Finder: no data yet. Go to Settings → Scholarship Finder, enter the Google Sheet ID, and click “Sync from Google Sheet now.” (Only admins see this message.)', 'hrvhs-sf' ) . '</em></p>';
@@ -481,7 +495,8 @@ function hrvhs_sf_shortcode( $atts = array() ) {
 
 	$payload = array(
 		'items'        => $data['items'],
-		'categories'   => array_values( $data['categories'] ),
+		'orgs'         => isset( $data['orgs'] ) ? array_values( $data['orgs'] ) : array(),
+		'tag_groups'   => isset( $data['tag_groups'] ) ? $data['tag_groups'] : array(),
 		'synced_at'    => ! empty( $data['synced_at'] ) ? wp_date( 'M j, Y', $data['synced_at'] ) : '',
 		'default_lang' => ( 'es' === strtolower( $atts['lang'] ) ) ? 'es' : 'en',
 	);
@@ -491,7 +506,7 @@ function hrvhs_sf_shortcode( $atts = array() ) {
 	<div id="hrvhs-scholarship-finder" class="hrvhs-sf" data-hrvhs-sf>
 		<noscript><p><?php esc_html_e( 'The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.', 'hrvhs-sf' ); ?></p></noscript>
 	</div>
-	<script type="application/json" id="hrvhs-sf-data"><?php echo wp_json_encode( $payload, JSON_UNESCAPED_SLASHES ); ?></script>
+	<script type="application/json" id="hrvhs-sf-data"><?php echo wp_json_encode( $payload, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 	<?php
 	return ob_get_clean();
 }

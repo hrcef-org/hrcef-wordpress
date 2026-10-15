@@ -1,23 +1,24 @@
-# Scholarship Finder Prototype
+# Scholarship Finder — preview
 
-## Purpose
-Standalone UI prototype for the HRVHS Local Scholarship Program scholarship finder — used to design and test filtering and the EN/ES toggle before building the WordPress plugin.
+## What this is
 
-## Features
-- All 78 scholarships hand-transcribed from the Google Sheet
-- Filter by degree path, GPA, FAFSA/ORSAA requirement, essay workload/topic, funding partner, and interest tags
-- English/Español toggle
+`index.html` is the **real plugin front-end** (`assets/finder.js` and `assets/finder.css` from `hrvhs-scholarship-finder/`, version 1.2.0) running on a snapshot of the program spreadsheet taken October 15, 2026. The data block in the page is the exact output of the plugin's own `[scholarship_finder]` shortcode, so what you see here is what the WordPress page will show.
 
-## Running the Prototype
-1. Start local server: `python3 -m http.server 8005`
-2. Open browser: http://localhost:8005
+It replaces the earlier hand-built prototype, which was a separate implementation that had drifted from the plugin.
 
-Data is a snapshot baked into the page, not live — the production plugin (`/hrvhs-scholarship-finder/`) pulls live from the Google Sheet instead.
+## Spanish
 
-## Files
-- `index.html` — everything (markup, styles, data, filtering logic) in a single file
+Spanish mode loads every draft translation from `translations/spanish-review.csv` through `window.HRVHS_SF_ES_DRAFT`, so Jaileen can review each one in context — including whether it fits its chip. The plugin itself never sets that variable and ships reviewed Spanish only.
 
-## Next Steps
-- [x] Get feedback
-- [x] Implement in WordPress (`hrvhs-scholarship-finder` plugin)
-- [ ] Wire per-scholarship links once a Link column exists in the sheet
+## Running it
+
+Open `index.html` directly, or serve the folder:
+
+```bash
+cd prototypes/scholarship-finder
+python3 -m http.server 8003
+```
+
+## Refreshing it
+
+The page is a snapshot, so it does not change when the sheet does. To refresh it, regenerate it from the plugin and the current sheet (Claude can do this), or install the plugin and use the live site.

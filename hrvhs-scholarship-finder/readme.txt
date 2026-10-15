@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -18,7 +18,7 @@ Program Google Sheet. The spreadsheet stays the single source of truth.
    if Google is slow.
 2. The [scholarship_finder] shortcode renders the finder anywhere you place
    it: students can filter by degree path, their own GPA, FAFSA/ORSAA
-   requirement, essay type, funding partner, and interest tags.
+   requirement, essay type, and each of the sheet's tag groups.
 
 == Setup ==
 
@@ -39,42 +39,44 @@ in Settings -> Scholarship Finder. Nothing else needs to change annually.
 
 == Sheet format ==
 
-The plugin reads these columns by their header names (matching is fuzzy and
-case-insensitive): Scholarship Name, # of awards, Award Total, GPA?,
-FAFSA/ORSAA, Essay Bank, Tags, Degree Type, Notes.
+The plugin reads columns by their header names (matching is
+case-insensitive, and the first column to match a field wins):
 
-Rows like "HRCEF SCHOLARSHIPS" that contain only one filled cell ending in
-the word SCHOLARSHIPS are treated as funding-partner section dividers.
+* Organization Name - shown at the top of each card.
+* Scholarship Name, # of awards, Award Total, GPA?, FAFSA/ORSAA,
+  Essay Bank, Degree Type.
+* Tags: <Group> - any number of these. Each becomes its own filter group
+  in the sidebar, in the order the columns appear, labelled with the text
+  after "Tags:". Put several values in a cell separated by commas. Adding
+  a new "Tags: ..." column needs no code change.
+* Tags: Multi-Year - a yes/no column. "Yes" shows the Multi-year pill on
+  the card; it is not a filter group.
+* Link - each scholarship's page. Gives the card a "View & apply" button.
+  Use a plain-text URL: hyperlinks embedded in another cell's text do not
+  survive the CSV export the plugin reads.
 
-Optional columns that improve the finder if you add them to the sheet:
+After each sync, Settings -> Scholarship Finder lists the filter groups it
+found and how many scholarships have no Link, so a renamed or misspelled
+column shows up straight away.
 
-* Category - an explicit funding-partner column. If present it overrides the
-  section-divider detection, which is more robust.
-* Link (or URL) - a per-scholarship application/details URL. When present,
-  each card gets a "View & apply" button. Note: hyperlinks embedded in the
-  scholarship-name cell do NOT survive CSV export, so a plain-text URL
-  column is the reliable way to get per-scholarship links.
-
-Tags that merely duplicate other columns (e.g. "Four-Year Degrees",
-"FAFSA/ORSAA Required", "... Essay Prompt") are filtered out of the interest
-chips automatically; the list lives in hrvhs_sf_tag_blocklist() in the main
-plugin file if you ever want to adjust it.
+Older sheets without an Organization Name column still work: rows that
+contain only one filled cell ending in "SCHOLARSHIPS" (e.g. "HRCEF
+SCHOLARSHIPS") are treated as organization dividers.
 
 == Spanish / Español ==
 
 The finder has a built-in English/Español toggle (top of the results area).
 The choice is remembered in the visitor's browser.
 
-* All interface text (filters, buttons, pills, messages) is fully translated.
+* Interface text (filters, buttons, pills, messages) is translated.
 * Scholarship names are proper nouns and stay as written in the sheet.
-* Interest tags are translated through a dictionary of the sheet's known tag
-  values (TAG_ES in assets/finder.js). A tag not in the dictionary shows in
-  English — add new tags there if you coin new ones in the sheet.
-* The free-text Notes column shows in English until you add an optional
-  "Notes (ES)" column to the sheet (a header containing "Notes (ES)",
-  "Notes Spanish", or "Notas" all work). Where that column has text, the
-  Spanish view uses it; empty cells fall back to the English note. Nothing
-  is ever machine-translated automatically.
+* Tag values, Essay Bank values and filter group headings are translated
+  through dictionaries in assets/finder.js (TAG_ES, ESSAY_ES, GROUP_ES).
+  A value with no entry shows in English, so a new tag never breaks the
+  page; add its Spanish there when you coin it in the sheet.
+* Only reviewed translations ship in the plugin. Drafts awaiting review
+  live in translations/spanish-review.csv in the project repository.
+* Nothing is ever machine-translated automatically.
 
 To make a page default to Spanish (for example a "Becas" page), use:
 [scholarship_finder lang="es"]

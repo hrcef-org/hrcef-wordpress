@@ -29,6 +29,14 @@
 .hrvhs-sf *,
 .hrvhs-sf *::before,
 .hrvhs-sf *::after { box-sizing: border-box; }
+.hrvhs-sf [hidden] { display: none !important; }
+.hrvhs-sf button:focus-visible,
+.hrvhs-sf input:focus-visible,
+.hrvhs-sf select:focus-visible,
+.hrvhs-sf a:focus-visible {
+  outline: 2px solid var(--sf-teal);
+  outline-offset: 2px;
+}
 
 .hrvhs-sf .sf-layout {
   display: grid;
@@ -58,16 +66,23 @@
   font-size: 17px;
   margin: 0;
 }
-.hrvhs-sf .sf-reset {
-  background: none;
-  border: none;
+.hrvhs-sf .sf-reset,
+.hrvhs-sf .sf-active-clear {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-teal);
+  border-radius: 8px;
   color: var(--sf-teal);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 6px 12px;
 }
-.hrvhs-sf .sf-reset:hover { text-decoration: underline; }
+.hrvhs-sf .sf-reset:hover,
+.hrvhs-sf .sf-active-clear:hover {
+  background: var(--sf-teal);
+  color: #ffffff;
+}
 
 .hrvhs-sf .sf-group { margin-bottom: 18px; }
 .hrvhs-sf .sf-label {
@@ -91,8 +106,7 @@
   font-size: 14px;
 }
 .hrvhs-sf .sf-gpa-input { width: 84px; }
-.hrvhs-sf .sf-gpa-row { display: flex; align-items: center; gap: 10px; }
-.hrvhs-sf .sf-gpa-hint { font-size: 12px; color: var(--sf-text-faint); }
+.hrvhs-sf .sf-search { -webkit-appearance: none; appearance: none; }
 
 .hrvhs-sf .sf-seg { display: flex; flex-direction: column; gap: 6px; }
 .hrvhs-sf .sf-seg button {
@@ -156,8 +170,7 @@
   cursor: pointer;
   padding: 0;
 }
-.hrvhs-sf .sf-chips-extra { display: none; margin-top: 8px; }
-.hrvhs-sf .sf-chips-extra.is-open { display: flex; flex-wrap: wrap; gap: 6px; }
+
 
 /* ---------- results ---------- */
 .hrvhs-sf .sf-results-head {
@@ -183,8 +196,15 @@
 .hrvhs-sf .sf-active {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
   margin-bottom: 14px;
+}
+.hrvhs-sf .sf-active-clear { padding: 4px 11px; border-radius: 999px; font-size: 12px; }
+.hrvhs-sf .sf-cleared {
+  margin: -6px 0 14px;
+  font-size: 12.5px;
+  color: var(--sf-text-muted);
 }
 .hrvhs-sf .sf-active-pill {
   display: inline-flex;
@@ -290,12 +310,6 @@
   background: var(--sf-surface-2);
   color: var(--sf-text-muted);
   border: 1px solid var(--sf-border);
-}
-
-.hrvhs-sf .sf-note {
-  font-size: 12.5px;
-  color: var(--sf-text-muted);
-  margin: 0;
 }
 
 .hrvhs-sf .sf-card-foot {

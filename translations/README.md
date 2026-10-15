@@ -2,7 +2,7 @@
 
 ## What this is
 
-`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **117 strings**, drafted by Claude, awaiting Jaileen's review.
+`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **120 strings**, drafted by Claude, awaiting Jaileen's review.
 
 Because notes moved into the tag columns, the finder no longer displays any free text. Its Spanish content is now a *closed vocabulary* — a finite list that covers all 75 cards. Reviewing this one file once covers the whole finder, permanently. New strings only appear when a new tag value is added to the sheet.
 
@@ -27,7 +27,7 @@ Two rows are data problems rather than translation problems: `Women` appears und
 
 | Section | Strings |
 |---|---|
-| Interface | 45 |
+| Interface | 48 |
 | Tag — Major/Career Interest | 15 |
 | Tag — Athletics | 13 |
 | Tag — Background | 12 |
@@ -35,7 +35,7 @@ Two rows are data problems rather than translation problems: `Women` appears und
 | Tag — Location | 8 |
 | Tag — Extracurricular | 6 |
 | Filter group heading | 5 |
-| Degree type | 3 |
+| Degree type | 3 — not shown by the finder, which labels degree paths with its own interface strings; kept as glossary entries for the page translations |
 
 ## Translation conventions applied
 
@@ -59,12 +59,18 @@ college essay
 
 Note that `goals`, `rotary` and `athletics` leave `TAG_ES` but stay in `ESSAY_ES` — they are essay-bank values now, not tags.
 
-## Also needs changing in the code
+## Code changes — done in plugin 1.2.0
 
-- **`catName` Spanish transform must go.** It currently renders the category as `"Becas " + name`, which was right for the old divider labels ("HRCEF SCHOLARSHIPS" → "Becas HRCEF") but produces "Becas Hood River County Education Foundation" against the new `Organization Name` column. Organisation names should display identically in both languages.
-- **`notes` / `notes_es` handling can be deleted** — the header keys, the item fields, the card paragraph, and the search haystack entries. The `Notes (ES)` column documented in `readme.txt` no longer exists.
-- **`Tags: Multi-Year` needs boolean handling**, or it renders a chip reading "Yes" instead of the Multi-year pill.
+- The `"Becas "` prefix on organization names is gone; organization names read the same in both languages.
+- The `notes` / `notes_es` handling is deleted.
+- `Tags: Multi-Year` is read as a yes/no flag and shown as the Multi-year pill.
+
+## How unreviewed Spanish behaves
+
+The plugin ships only reviewed Spanish. Anything without a reviewed translation falls back to English, so in Spanish mode, until this sheet is approved, the 30 new tag values, the five group headings, and the interface labels whose English changed in 1.2 all show in English.
+
+The finder mockup is the exception: it loads every draft in this sheet through `window.HRVHS_SF_ES_DRAFT`, so Jaileen can review each translation in place. Production pages never set that variable.
 
 ---
 
-Drafted October 15, 2026.
+Drafted October 15, 2026. Three interface rows added the same day for plugin 1.2.
