@@ -129,3 +129,61 @@ One trade-off to settle alongside this: clearing filters on search (item 8 above
 ---
 
 **Created:** September 10, 2026
+
+
+## 9. Sheet v2 (modified Sept 30) — what landed, and what it breaks
+
+Verified by running the plugin's real `hrvhs_sf_parse_csv()` against the new sheet, not by eye.
+
+### Landed
+
+- `Organization Name` column, replacing the merged divider rows
+- Six tag group columns: `Tags: Major/Career Interest`, `Tags: Extracurricular`, `Tags: Athletics`, `Tags: Background`, `Tags: Location`, `Tags: Multi-Year` — a different and arguably better taxonomy than the one proposed in section 1
+- Old single `Tags` column retired
+- Ten for Tomorrow Reserve deleted outright
+- `Degree Type` normalized to Any Degree Type / Four-year Degree / Trade / Vocational / Assoc.
+- `Essay Bank` normalized to named prompts plus "Custom Prompt" / "No Essay"
+- Most scholarship names now end in "Scholarship"
+- 75 rows, 25 real organizations
+
+### Still missing
+
+- **`Link` — not added.** Still blocks the apply button and the translation scope. This remains the single blocking item.
+- `Visible` — not added. Ten for Tomorrow was handled by deleting the row instead.
+- `Notes` — **removed**, which was not in the plan. See the open decision below.
+
+### Three verified breaks
+
+Real parser output against the new sheet:
+
+```
+items parsed:       75
+category on cards:  {"Scholarships": 75}
+filter chips:       {"Yes": 11}
+multi_year flagged: 0
+notes present:      0
+apply links:        0
+```
+
+1. **Every card shows the same organization.** `hrvhs_sf_header_key()` matches the substring `category`; the column is named `Organization Name`, so it is dropped. With divider rows gone, `$current_cat` never changes from its default, so all 75 cards read "Scholarships" — the org name and colored dot become identical on every card.
+
+2. **One filter chip, reading "Yes".** `header_key()` does `strpos($h, 'tags')`, which matches all six `Tags: …` headers. Each overwrites `$col['tags']`, so only the last (`Tags: Multi-Year`) survives. All 54 real tags across the five meaningful groups are discarded.
+
+3. **No Multi-year pills.** The old detection sniffed tags + notes for `renewable|multi-year`. That phrase no longer appears in the data; the signal is now a column whose value is "Yes". Eleven multi-year scholarships lose the badge.
+
+### Data cleanup for Alex / Jaileen
+
+- `Gorge Community Foundation` is stored three ways — clean, with a trailing space, and with a trailing newline — and ` Hood River Valley High School Wrestling` has a leading space. 27 stored values, 25 real orgs. These will split into separate groups the moment the column is wired up.
+- `Women` is filed under both Background and Location (Preceptor Theta row)
+- `Parkdale` and `Mid-Valley` are under Background on the Kate Mills row; they belong in Location
+- `Performing Arts` and `STEM` appear in both Major/Career Interest and Extracurricular — possibly deliberate (studying it vs. doing it), but it produces two identical-looking chips in different filter groups
+- Essay Bank holds both `Music & Arts` (2 rows) and `Music and Arts` (1 row), splitting one chip into two
+- `Custom Prompt` is 30 of 75 Essay Bank values — as a filter chip it groups 40% of the list under a label that isn't a topic
+- `Earl C. Koberg Memorial` still missing "Scholarship"
+- `Preceptor Theta Sorority Scholarship ` has a trailing space
+- Typo: "next offere 25-26" (Hogg Family)
+- `Susanna Black Gabay Memorial` vs `Susanna Blake Gabay Peace` — Black/Blake, one is likely wrong
+
+### Open decision: do notes come back?
+
+The `Notes` column supplied the eligibility detail on each card ("Must attend an Oregon college or university", "First generation in family to attend college"). It was also the only human-translated free-text channel, via the optional `Notes (ES)` column. Without it, cards are reduced to pills and tags, and the finder has no free-text Spanish content at all — which changes what the translation workstream is actually translating.
