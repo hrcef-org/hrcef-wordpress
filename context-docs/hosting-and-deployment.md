@@ -201,7 +201,7 @@ When creating a new version:
 - Testimonials: v1.1.1 (`hrcef-testimonials-plugin-v1.1.1.zip`)
 - Announcement Banner: v1.0.3 (`hrcef-announcement-banner-v1.0.3.zip`)
 - Grant Highlights: v1.3.1 (`hrcef-grant-highlights-v1.3.1.zip`)
-- Scholarship Finder: v1.1.0 (`hrvhs-scholarship-finder-v1.1.0.zip`)
+- Scholarship Finder: v1.2.0 (`hrvhs-scholarship-finder-v1.2.0.zip`)
 
 ## Site Migration Notes (Future Reference)
 
@@ -258,16 +258,20 @@ If you ever need to migrate from WordPress.com:
 
 ### 4. HRVHS Scholarship Finder Plugin
 **Location:** `/hrvhs-scholarship-finder/`
-**Current Version:** v1.1.0
-**Zip File:** `hrvhs-scholarship-finder-v1.1.0.zip`
+**Current Version:** v1.2.0
+**Zip File:** `hrvhs-scholarship-finder-v1.2.0.zip`
 **Status:** Ready for installation
 **Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
 
 **Features:**
 - Daily sync from a Google Sheet (single source of truth), cached in the DB so visitors never hit Google
-- `[scholarship_finder]` shortcode; filters for degree path, GPA, FAFSA/ORSAA, essay workload/topic, funding partner, interest tags
-- English/Español toggle (UI strings + tag dictionary translated; scholarship names never translated)
-- Parses section-divider rows, multi-line notes, "--" GPAs, and dollar ranges as-is from the sheet
+- `[scholarship_finder]` shortcode; filters for degree path, GPA, FAFSA/ORSAA, essay type, and one group per `Tags: <Group>` column
+- English/Español toggle (reviewed Spanish only; untranslated values fall back to English; scholarship and organization names never translated)
+- Settings page reports the filter groups found and rows with no Link after each sync
+
+**Version history:**
+- **v1.2.0** — Reads the redesigned sheet: Organization Name, `Tags: <Group>` columns, `Tags: Multi-Year` flag, Link. Feedback-round changes (Funding Partner filter removed, copy updates, "Clear all" button, clear filters on search). Accent-insensitive phrase search. Fixes a hole where a sheet cell containing `</script>` could run as script. File: `hrvhs-scholarship-finder-v1.2.0.zip`
+- **v1.1.0** — Initial release, built for the original sheet layout (divider rows, single Tags column, Notes). Never deployed.
 
 ---
 

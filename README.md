@@ -57,7 +57,7 @@ Showcase Impact Teaching Grant awards with image-focused card layout.
 - Responsive: 3 → 2 → 1 cards
 
 ### 4. HRVHS Scholarship Finder Plugin
-**Status:** Ready for installation (v1.1.0)
+**Status:** Ready for installation (v1.2.0)
 **Location:** `/hrvhs-scholarship-finder/`
 **Site:** https://eschohrcef.wordpress.com/ (HRVHS Local Scholarship Program — a separate site from hrcef.wordpress.com)
 
@@ -65,7 +65,7 @@ Filterable, student-facing scholarship finder synced from a Google Sheet.
 
 **Features:**
 - Daily sync from a Google Sheet (single source of truth), cached in the DB
-- `[scholarship_finder]` shortcode; filter by degree path, GPA, FAFSA/ORSAA, essay workload/topic, funding partner, and interest tags
+- `[scholarship_finder]` shortcode; filter by degree path, GPA, FAFSA/ORSAA, essay type, and each of the sheet's `Tags:` groups
 - English/Español toggle throughout
 - Keeps its own `hrvhs-` prefix rather than `hrcef-` — see `context-docs/scholarship-finder-summary.md` for why
 
@@ -146,7 +146,7 @@ Convert prototype to WordPress plugin following HRCEF naming conventions:
 - Testimonials: v1.0.4
 - Announcement Banner: v1.0.3
 - Grant Highlights: v1.1.4
-- Scholarship Finder: v1.1.0
+- Scholarship Finder: v1.2.0
 
 Keep only the latest zip file in the project root.
 

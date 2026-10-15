@@ -5,7 +5,9 @@
 A WordPress plugin that renders a filterable, student-facing scholarship finder for the HRVHS Local Scholarship Program site (a separate site from the main hrcef.org site — see "Site" note below). The Google Sheet "Scholarship Info At a Glance for Students / Staff — 2026 HRVHS Local Scholarship Program" (shared as "anyone with link can view") is the single source of truth; the plugin syncs from it on a daily schedule (or on demand) and caches the data in the database so visitors never hit Google directly.
 
 **Site:** https://eschohrcef.wordpress.com/ (HRVHS Local Scholarship Program — distinct from hrcef.wordpress.com)
-**Status:** Ready for installation (v1.1.0)
+**Status:** Ready for installation (v1.2.0)
+
+> **Note:** The sheet structure and Spanish handling described below are from v1.1.0. Since v1.2.0 the sheet uses an Organization Name column, `Tags: <Group>` columns and a Link column, and has no Notes column. See `hrvhs-scholarship-finder/readme.txt` for the current sheet format, and `scholarship-finder-feedback-plan.md` §9 for what changed.
 **Text Domain:** `hrvhs-sf`
 
 ### Naming note
