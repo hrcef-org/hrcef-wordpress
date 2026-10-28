@@ -1,121 +1,121 @@
-Section,English,Spanish (Claude draft),Needs your eye,Note from Claude,Jaileen's revision
-Filter group heading,Major / Career Interest,Área de estudio o carrera,,,
-Filter group heading,Extracurricular,Actividades extracurriculares,,,
-Filter group heading,Athletics,Deportes,,,
-Filter group heading,Background,Situación personal y familiar,CHECK,"English 'Background' is vague; this group holds first-generation, women, minority, bilingual, family military/agriculture. Pick the phrasing a parent would recognise.",
-Filter group heading,Location,Comunidad o escuela,CHECK,"Group mixes towns (Parkdale, Mosier) with institutions (Oregon School, OSU), so a single label is awkward in both languages.",
-Tag — Major/Career Interest,Agriculture,Agricultura,,,
-Tag — Major/Career Interest,Automotive,Mecánica automotriz,CHECK,Current dictionary says just 'Automotriz'. As a career field 'Mecánica automotriz' reads better — your call.,
-Tag — Major/Career Interest,Business,Negocios,,,
-Tag — Major/Career Interest,Education,Educación,,,
-Tag — Major/Career Interest,Emergency Healthcare,Atención médica de emergencia,,,
-Tag — Major/Career Interest,Environmental Science,Ciencias ambientales,,,
-Tag — Major/Career Interest,Fire Sciences,Ciencias del fuego,CHECK,Literal. Programs are sometimes called 'bomberos' colloquially — which would students recognise?,
-Tag — Major/Career Interest,First Responder,Servicios de emergencia,,,
-Tag — Major/Career Interest,Forestry,Silvicultura,CHECK,Correct but formal. 'Forestal' may be more familiar locally.,
-Tag — Major/Career Interest,Healthcare,Atención médica,CHECK,Alternative: 'Ciencias de la salud' if the intent is the field of study rather than the work.,
-Tag — Major/Career Interest,Human Services,Servicios sociales,CHECK,'Servicios humanos' is the literal calque; 'Servicios sociales' is how it's usually said.,
-Tag — Major/Career Interest,Nursing,Enfermería,,,
-Tag — Major/Career Interest,Peace & Justice,Paz y justicia,,,
-Tag — Major/Career Interest,Performing Arts,Artes escénicas,,,
-Tag — Major/Career Interest,STEM,STEM,CHECK,"Left as the English acronym. Expand to 'STEM (ciencias, tecnología, ingeniería y matemáticas)' or leave short for the chip?",
-Tag — Extracurricular,Club / Organization,Club u organización,,,
-Tag — Extracurricular,Community Service,Servicio comunitario,,,
-Tag — Extracurricular,Performing Arts,Artes escénicas,,Same value also appears under Major/Career Interest — keep translations identical.,
-Tag — Extracurricular,STEM,STEM,,Same value also appears under Major/Career Interest.,
-Tag — Extracurricular,Student Employment,Empleo del estudiante,,,
-Tag — Extracurricular,Student in Agriculture,Estudiante en agricultura,CHECK,Means the student personally has farm experience (paid or unpaid). 'Con experiencia en agricultura' may be clearer.,
-Tag — Athletics,Any sport,Cualquier deporte,,,
-Tag — Athletics,Baseball,Béisbol,,,
-Tag — Athletics,Basketball,Básquetbol,CHECK,Used Mexican 'básquetbol' rather than Peninsular 'baloncesto'. Confirm what local families say.,
-Tag — Athletics,Cross Country,Campo traviesa,CHECK,Many US Spanish speakers just say 'cross country'. Your call.,
-Tag — Athletics,River Sports,Deportes de río,CHECK,"Covers windsurf, SUP and surfing on the Columbia — 'deportes acuáticos' may fit better.",
-Tag — Athletics,Skiing,Esquí,,,
-Tag — Athletics,Soccer,Fútbol,,,
-Tag — Athletics,Softball,Sóftbol,,,
-Tag — Athletics,Swimming,Natación,,,
-Tag — Athletics,Tennis,Tenis,,,
-Tag — Athletics,Track,Atletismo,CHECK,'Atletismo' covers track generally; 'pista' is more literal. Note Cross Country is a separate tag.,
-Tag — Athletics,Water Polo,Waterpolo,,,
-Tag — Athletics,Wrestling,Lucha,,,
-Tag — Background,Bilingual,Bilingüe,,,
-Tag — Background,Family First Responder,Familiar en servicios de emergencia,,,
-Tag — Background,Family in Agriculture,Familia en la agricultura,,,
-Tag — Background,Family in Military,Familiar en el servicio militar,,,
-Tag — Background,First Generation,Primera generación universitaria,,Added 'universitaria' so it isn't read as first-generation immigrant.,
-Tag — Background,Immigration,Inmigración,,,
-Tag — Background,Leadership,Liderazgo,,,
-Tag — Background,Mental Health,Salud mental,,,
-Tag — Background,Mid-Valley,Mid-Valley,,Place name — left untranslated.,
-Tag — Background,Minority,Grupo minoritario,CHECK,Most sensitive item here. Bare 'Minoría' reads oddly as a label for a person. Please choose the wording you'd want students to see.,
-Tag — Background,Parkdale,Parkdale,,Place name — left untranslated. Also currently misfiled under Background; belongs in Location.,
-Tag — Background,Women,Mujeres,,,
-Tag — Location,Cascade Locks,Cascade Locks,,Place name.,
-Tag — Location,May Street,May Street,,School name (May St. Elementary) — left untranslated.,
-Tag — Location,Mosier,Mosier,,Place name.,
-Tag — Location,Oregon School,Universidad en Oregon,CHECK,"Means the college attended must be in Oregon, not a school the student came from. The English is ambiguous; Spanish can be clearer than the original.",
-Tag — Location,Oregon State University,Oregon State University (OSU),,Proper noun — left untranslated.,
-Tag — Location,Parkdale,Parkdale,,Place name.,
-Tag — Location,Washington School,Universidad en Washington,CHECK,Same reasoning as Oregon School.,
-Tag — Location,Women,Mujeres,CHECK,This looks misfiled under Location — it's already in Background. Probably a data fix rather than a translation.,
-Essay Bank value,Agriculture,Agricultura,,,
-Essay Bank value,Athletics,Deportes,,,
-Essay Bank value,Custom Prompt,Pregunta propia de la beca,CHECK,30 of 75 scholarships use this. It means the scholarship asks its own question instead of using the shared essay bank — does this wording convey that?,
-Essay Bank value,Goals,Metas,,,
-Essay Bank value,Music & Arts,Música y artes,,,
-Essay Bank value,Music and Arts,Música y artes,,"Duplicate of 'Music & Arts' in the sheet — same Spanish, but worth fixing in the sheet so it's one filter chip, not two.",
-Essay Bank value,No Essay,Sin ensayo,,,
-Essay Bank value,Personal Growth,Crecimiento personal,,,
-Essay Bank value,Rotary,Rotary,,Organisation name — left untranslated.,
-Essay Bank value,Service,Servicio,,,
-Degree type,Any Degree Type,Cualquier tipo de estudios,,,
-Degree type,Four-year Degree,Licenciatura (4 años),CHECK,'Licenciatura' is the usual Mexican equivalent of a bachelor's. Confirm it reads right for families here.,
-Degree type,Trade / Vocational / Assoc.,"Técnica, vocacional o grado asociado",CHECK,'Grado asociado' is the standard rendering of associate degree but is not widely familiar.,
-Interface,Filter,Filtrar,,,
-Interface,Clear all,Borrar todo,,New label replacing 'Reset all' once the button is restyled.,
-Interface,Search,Buscar,,,
-Interface,"Name, topic, keyword…","Nombre, tema, palabra clave…",,,
-Interface,"After high school, I'm headed to…","Después de la preparatoria, planeo…",,,
-Interface,Any path,Cualquier camino,,,
-Interface,A 4-year college,Una universidad de 4 años,,,
-Interface,Trade / vocational / 2-year,Técnica / vocacional / 2 años,,,
-Interface,My GPA,Mi GPA,,,
-Interface,FAFSA/ORSAA required,FAFSA/ORSAA requerido,CHECK,New group label replacing 'Financial-need paperwork'. Should it be 'requerido' or 'obligatorio'?,
-Interface,Doesn't matter,No importa,,,
-Interface,FAFSA required,Requiere FAFSA,,,
-Interface,No FAFSA,Sin FAFSA,,,
-Interface,Only show scholarships with no essay,Mostrar solo becas sin ensayo,,,
-Interface,Essay Bank Question,Pregunta del banco de ensayos,CHECK,"New label replacing 'Essay prompt focus'. Is 'banco de ensayos' understood, or is a plainer phrase better?",
-Interface,+ Show more,+ Ver más,,,
-Interface,− Show fewer,− Ver menos,,,
-Interface,Sort,Ordenar,,,
-Interface,"Award amount, high to low","Monto, de mayor a menor",,,
-Interface,Most awards given,Más becas otorgadas,,,
-Interface,"Name, A–Z","Nombre, A–Z",,,
-Interface,{n} of {total} scholarships,{n} de {total} becas,,,
-Interface,Any degree path,Cualquier tipo de estudios,,,
-Interface,4-year only,Solo licenciatura de 4 años,,,
-Interface,Trade / 2-year only,Solo técnica / 2 años,,,
-Interface,No GPA minimum,Sin GPA mínimo,,,
-Interface,{gpa}+ GPA,GPA {gpa}+,,,
-Interface,FAFSA/ORSAA required (card pill),Requiere FAFSA/ORSAA,,,
-Interface,No essay (card pill),Sin ensayo,,,
-Interface,Essay: see page,Ensayo: ver página,,,
-Interface,{topic} essay,Ensayo: {topic},,,
-Interface,Multi-year,Renovable (varios años),,,
-Interface,{n} awards,{n} becas,,,
-Interface,Amount varies,Monto variable,,,
-Interface,Amount not listed,Monto no publicado,,New in plugin 1.2. Shown when the sheet's Award Total says 'Unknown' — three scholarships today. Previously the raw English word appeared.,
-Interface,Number of awards varies,El número de becas varía,,New in plugin 1.2. Shown when '# of awards' says 'Varies'.,
-Interface,View & apply →,Ver y solicitar →,,,
-Interface,No scholarships match yet,Ninguna beca coincide todavía,,,
-Interface,Try loosening a filter — GPA and FAFSA/ORSAA narrow the list the most.,Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.,,"Reworded from the old version, which referred to 'financial-need paperwork'.",
-Interface,Reset all filters,Restablecer los filtros,,,
-Interface,GPA ≤ {gpa},GPA ≤ {gpa},,,
-Interface,Requires FAFSA/ORSAA,Requiere FAFSA/ORSAA,,,
-Interface,Skips FAFSA/ORSAA,Sin FAFSA/ORSAA,,,
-Interface,No essay only,Solo sin ensayo,,,
-Interface,Remove filter: {label},Quitar filtro: {label},,,
-Interface,Other filters were cleared for this search.,Se quitaron los demás filtros para esta búsqueda.,,"New in plugin 1.2. Appears under the active filters when starting a search clears them, so the change isn't silent.",
-Interface,Scholarship data last updated from the program spreadsheet on {date}. Always verify details on each scholarship's own page.,Datos actualizados desde la hoja del programa el {date}. Verifica siempre los detalles en la página de cada beca.,,Matters more now that notes are gone — the linked page is the only place full requirements live.,
-Interface,"The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.",El buscador de becas necesita JavaScript. Actívalo o comunícate con la oficina de consejería para ver la lista completa de becas.,,,
+Section,English,Spanish (Claude draft),Needs your eye,Note from Claude,Jaileen's revision,Final Spanish,Status,How the final was chosen
+Filter group heading,Major / Career Interest,Área de estudio o carrera,,,,Área de estudio o carrera,Reviewed,Draft accepted
+Filter group heading,Extracurricular,Actividades extracurriculares,,,,Actividades extracurriculares,Reviewed,Draft accepted
+Filter group heading,Athletics,Deportes,,,,Deportes,Reviewed,Draft accepted
+Filter group heading,Background,Situación personal y familiar,CHECK,"English 'Background' is vague; this group holds first-generation, women, minority, bilingual, family military/agriculture. Pick the phrasing a parent would recognise.",Antecedentes personales,Antecedentes personales,Reviewed,Her revision
+Filter group heading,Location,Comunidad o escuela,CHECK,"Group mixes towns (Parkdale, Mosier) with institutions (Oregon School, OSU), so a single label is awkward in both languages.",,Comunidad o escuela,Reviewed,Draft accepted
+Tag — Major/Career Interest,Agriculture,Agricultura,,,,Agricultura,Reviewed,Draft accepted
+Tag — Major/Career Interest,Automotive,Mecánica automotriz,CHECK,Current dictionary says just 'Automotriz'. As a career field 'Mecánica automotriz' reads better — your call.,,Mecánica automotriz,Reviewed,Draft accepted
+Tag — Major/Career Interest,Business,Negocios,,,,Negocios,Reviewed,Draft accepted
+Tag — Major/Career Interest,Education,Educación,,,,Educación,Reviewed,Draft accepted
+Tag — Major/Career Interest,Emergency Healthcare,Atención médica de emergencia,,,,Atención médica de emergencia,Reviewed,Draft accepted
+Tag — Major/Career Interest,Environmental Science,Ciencias ambientales,,,,Ciencias ambientales,Reviewed,Draft accepted
+Tag — Major/Career Interest,Fire Sciences,Ciencias del fuego,CHECK,Literal. Programs are sometimes called 'bomberos' colloquially — which would students recognise?,,Ciencias del fuego,Reviewed,Draft accepted
+Tag — Major/Career Interest,First Responder,Servicios de emergencia,,,,Servicios de emergencia,Reviewed,Draft accepted
+Tag — Major/Career Interest,Forestry,Silvicultura,CHECK,Correct but formal. 'Forestal' may be more familiar locally.,"Silvicultura or ""Ciencias forestales""",Ciencias forestales,Reviewed,Took her alternative; my note had flagged Silvicultura as formal.
+Tag — Major/Career Interest,Healthcare,Atención médica,CHECK,Alternative: 'Ciencias de la salud' if the intent is the field of study rather than the work.,"Atención médica or ""Área de salud""",Área de salud,Reviewed,Took her alternative; reads as a field for a Major/Career chip.
+Tag — Major/Career Interest,Human Services,Servicios sociales,CHECK,'Servicios humanos' is the literal calque; 'Servicios sociales' is how it's usually said.,,Servicios sociales,Reviewed,Draft accepted
+Tag — Major/Career Interest,Nursing,Enfermería,,,,Enfermería,Reviewed,Draft accepted
+Tag — Major/Career Interest,Peace & Justice,Paz y justicia,,,,Paz y justicia,Reviewed,Draft accepted
+Tag — Major/Career Interest,Performing Arts,Artes escénicas,,,,Artes escénicas,Reviewed,Draft accepted
+Tag — Major/Career Interest,STEM,STEM,CHECK,"Left as the English acronym. Expand to 'STEM (ciencias, tecnología, ingeniería y matemáticas)' or leave short for the chip?",,STEM,Reviewed,Draft accepted
+Tag — Extracurricular,Club / Organization,Club u organización,,,,Club u organización,Reviewed,Draft accepted
+Tag — Extracurricular,Community Service,Servicio comunitario,,,,Servicio comunitario,Reviewed,Draft accepted
+Tag — Extracurricular,Performing Arts,Artes escénicas,,Same value also appears under Major/Career Interest — keep translations identical.,,Artes escénicas,Reviewed,Draft accepted
+Tag — Extracurricular,STEM,STEM,,Same value also appears under Major/Career Interest.,,STEM,Reviewed,Draft accepted
+Tag — Extracurricular,Student Employment,Empleo del estudiante,,,,Empleo del estudiante,Reviewed,Draft accepted
+Tag — Extracurricular,Student in Agriculture,Estudiante en agricultura,CHECK,Means the student personally has farm experience (paid or unpaid). 'Con experiencia en agricultura' may be clearer.,Con experiencia en agricultura,Con experiencia en agricultura,Reviewed,Her revision
+Tag — Athletics,Any sport,Cualquier deporte,,,,Cualquier deporte,Reviewed,Draft accepted
+Tag — Athletics,Baseball,Béisbol,,,,Béisbol,Reviewed,Draft accepted
+Tag — Athletics,Basketball,Básquetbol,CHECK,Used Mexican 'básquetbol' rather than Peninsular 'baloncesto'. Confirm what local families say.,,Básquetbol,Reviewed,Draft accepted
+Tag — Athletics,Cross Country,Campo traviesa,CHECK,Many US Spanish speakers just say 'cross country'. Your call.,,Campo traviesa,Reviewed,Draft accepted
+Tag — Athletics,River Sports,Deportes de río,CHECK,"Covers windsurf, SUP and surfing on the Columbia — 'deportes acuáticos' may fit better.",deportes acuáticos,Deportes acuáticos,Reviewed,Her revision (capitalised for the chip)
+Tag — Athletics,Skiing,Esquí,,,,Esquí,Reviewed,Draft accepted
+Tag — Athletics,Soccer,Fútbol,,,,Fútbol,Reviewed,Draft accepted
+Tag — Athletics,Softball,Sóftbol,,,,Sóftbol,Reviewed,Draft accepted
+Tag — Athletics,Swimming,Natación,,,,Natación,Reviewed,Draft accepted
+Tag — Athletics,Tennis,Tenis,,,,Tenis,Reviewed,Draft accepted
+Tag — Athletics,Track,Atletismo,CHECK,'Atletismo' covers track generally; 'pista' is more literal. Note Cross Country is a separate tag.,,Atletismo,Reviewed,Draft accepted
+Tag — Athletics,Water Polo,Waterpolo,,,,Waterpolo,Reviewed,Draft accepted
+Tag — Athletics,Wrestling,Lucha,,,,Lucha,Reviewed,Draft accepted
+Tag — Background,Bilingual,Bilingüe,,,,Bilingüe,Reviewed,Draft accepted
+Tag — Background,Family First Responder,Familiar en servicios de emergencia,,,,Familiar en servicios de emergencia,Reviewed,Draft accepted
+Tag — Background,Family in Agriculture,Familia en la agricultura,,,,Familia en la agricultura,Reviewed,Draft accepted
+Tag — Background,Family in Military,Familiar en el servicio militar,,,,Familiar en el servicio militar,Reviewed,Draft accepted
+Tag — Background,First Generation,Primera generación universitaria,,Added 'universitaria' so it isn't read as first-generation immigrant.,,Primera generación universitaria,Reviewed,Draft accepted
+Tag — Background,Immigration,Inmigración,,,,Inmigración,Reviewed,Draft accepted
+Tag — Background,Leadership,Liderazgo,,,,Liderazgo,Reviewed,Draft accepted
+Tag — Background,Mental Health,Salud mental,,,,Salud mental,Reviewed,Draft accepted
+Tag — Background,Mid-Valley,Mid-Valley,,Place name — left untranslated.,,Mid-Valley,Reviewed,Draft accepted
+Tag — Background,Minority,Grupo minoritario,CHECK,Most sensitive item here. Bare 'Minoría' reads oddly as a label for a person. Please choose the wording you'd want students to see.,"Grupo minoritario or ""étnico minoritario""",Grupo minoritario,Reviewed,"Kept the first option: closer to the English, which doesn't say ethnic. Her alternative 'Grupo étnico minoritario' is one edit away."
+Tag — Background,Parkdale,Parkdale,,Place name — left untranslated. Also currently misfiled under Background; belongs in Location.,,Parkdale,Reviewed,Draft accepted
+Tag — Background,Women,Mujeres,,,,Mujeres,Reviewed,Draft accepted
+Tag — Location,Cascade Locks,Cascade Locks,,Place name.,,Cascade Locks,Reviewed,Draft accepted
+Tag — Location,May Street,May Street,,School name (May St. Elementary) — left untranslated.,,May Street,Reviewed,Draft accepted
+Tag — Location,Mosier,Mosier,,Place name.,,Mosier,Reviewed,Draft accepted
+Tag — Location,Oregon School,Universidad en Oregon,CHECK,"Means the college attended must be in Oregon, not a school the student came from. The English is ambiguous; Spanish can be clearer than the original.",,Universidad en Oregon,Reviewed,Draft accepted
+Tag — Location,Oregon State University,Oregon State University (OSU),,Proper noun — left untranslated.,,Oregon State University (OSU),Reviewed,Draft accepted
+Tag — Location,Parkdale,Parkdale,,Place name.,,Parkdale,Reviewed,Draft accepted
+Tag — Location,Washington School,Universidad en Washington,CHECK,Same reasoning as Oregon School.,,Universidad en Washington,Reviewed,Draft accepted
+Tag — Location,Women,Mujeres,CHECK,This looks misfiled under Location — it's already in Background. Probably a data fix rather than a translation.,Agreed: data fix,Mujeres,Reviewed,Same as Background → Women; fix the sheet
+Essay Bank value,Agriculture,Agricultura,,,,Agricultura,Reviewed,Draft accepted
+Essay Bank value,Athletics,Deportes,,,,Deportes,Reviewed,Draft accepted
+Essay Bank value,Custom Prompt,Pregunta propia de la beca,CHECK,30 of 75 scholarships use this. It means the scholarship asks its own question instead of using the shared essay bank — does this wording convey that?,Pregunta personalizada de la beca,Pregunta personalizada de la beca,Reviewed,Her revision
+Essay Bank value,Goals,Metas,,,,Metas,Reviewed,Draft accepted
+Essay Bank value,Music & Arts,Música y artes,,,,Música y artes,Reviewed,Draft accepted
+Essay Bank value,Music and Arts,Música y artes,,"Duplicate of 'Music & Arts' in the sheet — same Spanish, but worth fixing in the sheet so it's one filter chip, not two.",,Música y artes,Reviewed,Draft accepted
+Essay Bank value,No Essay,Sin ensayo,,,,Sin ensayo,Reviewed,Draft accepted
+Essay Bank value,Personal Growth,Crecimiento personal,,,,Crecimiento personal,Reviewed,Draft accepted
+Essay Bank value,Rotary,Rotary,,Organisation name — left untranslated.,,Rotary,Reviewed,Draft accepted
+Essay Bank value,Service,Servicio,,,,Servicio,Reviewed,Draft accepted
+Degree type,Any Degree Type,Cualquier tipo de estudios,,,,Cualquier tipo de estudios,Reviewed,Draft accepted
+Degree type,Four-year Degree,Licenciatura (4 años),CHECK,'Licenciatura' is the usual Mexican equivalent of a bachelor's. Confirm it reads right for families here.,,Licenciatura (4 años),Reviewed,Draft accepted
+Degree type,Trade / Vocational / Assoc.,"Técnica, vocacional o grado asociado",CHECK,'Grado asociado' is the standard rendering of associate degree but is not widely familiar.,Escuela técnica (o vocacional) / Escuela de oficios / Título de asociado,Escuela técnica (o vocacional) / Escuela de oficios / Título de asociado,Reviewed,Her revision
+Interface,Filter,Filtrar,,,,Filtrar,Reviewed,Draft accepted
+Interface,Clear all,Borrar todo,,New label replacing 'Reset all' once the button is restyled.,,Borrar todo,Reviewed,Draft accepted
+Interface,Search,Buscar,,,,Buscar,Reviewed,Draft accepted
+Interface,"Name, topic, keyword…","Nombre, tema, palabra clave…",,,,"Nombre, tema, palabra clave…",Reviewed,Draft accepted
+Interface,"After high school, I'm headed to…","Después de la preparatoria, planeo…",,,,"Después de la preparatoria, planeo…",Reviewed,Draft accepted
+Interface,Any path,Cualquier camino,,,,Cualquier camino,Reviewed,Draft accepted
+Interface,A 4-year college,Una universidad de 4 años,,,,Una universidad de 4 años,Reviewed,Draft accepted
+Interface,Trade / vocational / 2-year,Técnica / vocacional / 2 años,,,,Técnica / vocacional / 2 años,Reviewed,Draft accepted
+Interface,My GPA,Mi GPA,,,,Mi GPA,Reviewed,Draft accepted
+Interface,FAFSA/ORSAA required,FAFSA/ORSAA requerido,CHECK,New group label replacing 'Financial-need paperwork'. Should it be 'requerido' or 'obligatorio'?,requerido,FAFSA/ORSAA requerido,Reviewed,Her revision (confirms requerido)
+Interface,Doesn't matter,No importa,,,,No importa,Reviewed,Draft accepted
+Interface,FAFSA required,Requiere FAFSA,,,,Requiere FAFSA,Reviewed,Draft accepted
+Interface,No FAFSA,Sin FAFSA,,,,Sin FAFSA,Reviewed,Draft accepted
+Interface,Only show scholarships with no essay,Mostrar solo becas sin ensayo,,,,Mostrar solo becas sin ensayo,Reviewed,Draft accepted
+Interface,Essay Bank Question,Pregunta del banco de ensayos,CHECK,"New label replacing 'Essay prompt focus'. Is 'banco de ensayos' understood, or is a plainer phrase better?",,Pregunta del banco de ensayos,Reviewed,Draft accepted
+Interface,+ Show more,+ Ver más,,,,+ Ver más,Reviewed,Draft accepted
+Interface,− Show fewer,− Ver menos,,,,− Ver menos,Reviewed,Draft accepted
+Interface,Sort,Ordenar,,,,Ordenar,Reviewed,Draft accepted
+Interface,"Award amount, high to low","Monto, de mayor a menor",,,,"Monto, de mayor a menor",Reviewed,Draft accepted
+Interface,Most awards given,Más becas otorgadas,,,,Más becas otorgadas,Reviewed,Draft accepted
+Interface,"Name, A–Z","Nombre, A–Z",,,,"Nombre, A–Z",Reviewed,Draft accepted
+Interface,{n} of {total} scholarships,{n} de {total} becas,,,,{n} de {total} becas,Reviewed,Draft accepted
+Interface,Any degree path,Cualquier tipo de estudios,,,,Cualquier tipo de estudios,Reviewed,Draft accepted
+Interface,4-year only,Solo licenciatura de 4 años,,,,Solo licenciatura de 4 años,Reviewed,Draft accepted
+Interface,Trade / 2-year only,Solo técnica / 2 años,,,,Solo técnica / 2 años,Reviewed,Draft accepted
+Interface,No GPA minimum,Sin GPA mínimo,,,,Sin GPA mínimo,Reviewed,Draft accepted
+Interface,{gpa}+ GPA,GPA {gpa}+,,,,GPA {gpa}+,Reviewed,Draft accepted
+Interface,FAFSA/ORSAA required (card pill),Requiere FAFSA/ORSAA,,,,Requiere FAFSA/ORSAA,Reviewed,Draft accepted
+Interface,No essay (card pill),Sin ensayo,,,,Sin ensayo,Reviewed,Draft accepted
+Interface,Essay: see page,Ensayo: ver página,,,,Ensayo: ver página,Reviewed,Draft accepted
+Interface,{topic} essay,Ensayo: {topic},,,,Ensayo: {topic},Reviewed,Draft accepted
+Interface,Multi-year,Renovable (varios años),,,,Renovable (varios años),Reviewed,Draft accepted
+Interface,{n} awards,{n} becas,,,,{n} becas,Reviewed,Draft accepted
+Interface,Amount varies,Monto variable,,,,Monto variable,Reviewed,Draft accepted
+Interface,Amount not listed,Monto no publicado,,New in plugin 1.2. Shown when the sheet's Award Total says 'Unknown' — three scholarships today. Previously the raw English word appeared.,,Monto no publicado,Not yet reviewed,Added in 1.2 after the review sheet was shared
+Interface,Number of awards varies,El número de becas varía,,New in plugin 1.2. Shown when '# of awards' says 'Varies'.,,El número de becas varía,Not yet reviewed,Added in 1.2 after the review sheet was shared
+Interface,View & apply →,Ver y solicitar →,,,,Ver y solicitar →,Reviewed,Draft accepted
+Interface,No scholarships match yet,Ninguna beca coincide todavía,,,,Ninguna beca coincide todavía,Reviewed,Draft accepted
+Interface,Try loosening a filter — GPA and FAFSA/ORSAA narrow the list the most.,Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.,,"Reworded from the old version, which referred to 'financial-need paperwork'.",,Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.,Reviewed,Draft accepted
+Interface,Reset all filters,Restablecer los filtros,,,,Restablecer los filtros,Reviewed,Draft accepted
+Interface,GPA ≤ {gpa},GPA ≤ {gpa},,,,GPA ≤ {gpa},Reviewed,Draft accepted
+Interface,Requires FAFSA/ORSAA,Requiere FAFSA/ORSAA,,,,Requiere FAFSA/ORSAA,Reviewed,Draft accepted
+Interface,Skips FAFSA/ORSAA,Sin FAFSA/ORSAA,,,,Sin FAFSA/ORSAA,Reviewed,Draft accepted
+Interface,No essay only,Solo sin ensayo,,,,Solo sin ensayo,Reviewed,Draft accepted
+Interface,Remove filter: {label},Quitar filtro: {label},,,,Quitar filtro: {label},Reviewed,Draft accepted
+Interface,Other filters were cleared for this search.,Se quitaron los demás filtros para esta búsqueda.,,"New in plugin 1.2. Appears under the active filters when starting a search clears them, so the change isn't silent.",,Se quitaron los demás filtros para esta búsqueda.,Not yet reviewed,Added in 1.2 after the review sheet was shared
+Interface,Scholarship data last updated from the program spreadsheet on {date}. Always verify details on each scholarship's own page.,Datos actualizados desde la hoja del programa el {date}. Verifica siempre los detalles en la página de cada beca.,,Matters more now that notes are gone — the linked page is the only place full requirements live.,,Datos actualizados desde la hoja del programa el {date}. Verifica siempre los detalles en la página de cada beca.,Reviewed,Draft accepted
+Interface,"The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.",El buscador de becas necesita JavaScript. Actívalo o comunícate con la oficina de consejería para ver la lista completa de becas.,,,,El buscador de becas necesita JavaScript. Actívalo o comunícate con la oficina de consejería para ver la lista completa de becas.,Reviewed,Draft accepted

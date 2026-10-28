@@ -25,11 +25,12 @@
   /* ------------------------------------------------------------------
    * Translations.
    *
-   * The Spanish below is the reviewed set. Anything without a Spanish
-   * entry falls back to English, so a new tag or label added to the sheet
-   * never breaks the page; it just shows in English until translated.
-   * Labels whose English wording changed in 1.2 are deliberately absent
-   * from `es` until reviewed, rather than showing an out-of-date meaning.
+   * The Spanish below is the reviewed set, generated from
+   * translations/spanish-review.csv (rows with Status "Reviewed", column
+   * "Final Spanish"); edit the CSV and regenerate rather than editing here.
+   * Anything without a Spanish entry falls back to English, so a new tag
+   * or label added to the sheet never breaks the page; it just shows in
+   * English until translated.
    *
    * A page may set window.HRVHS_SF_ES_DRAFT = { ui, tags, essay, groups }
    * to preview unreviewed translations. The plugin itself never does.
@@ -69,68 +70,131 @@
       footer: function (d) { return "Scholarship data last updated from the program spreadsheet on " + d + ". Always verify details on each scholarship’s own page."; }
     },
     es: {
-      filter: "Filtrar", search: "Buscar",
+      filter: "Filtrar",
+      clearAll: "Borrar todo",
+      search: "Buscar",
       searchPh: "Nombre, tema, palabra clave…",
       headedTo: "Después de la preparatoria, planeo…",
-      anyPath: "Cualquier camino", fourYear: "Universidad de 4 años", tradePath: "Técnica / vocacional / 2 años",
+      anyPath: "Cualquier camino",
+      fourYear: "Una universidad de 4 años",
+      tradePath: "Técnica / vocacional / 2 años",
       myGpa: "Mi GPA",
+      needPaperwork: "FAFSA/ORSAA requerido",
       needAny: "No importa",
+      needFiled: "Requiere FAFSA",
+      needSkip: "Sin FAFSA",
       noEssayOnly: "Mostrar solo becas sin ensayo",
-      sort: "Ordenar", sortAmount: "Monto, de mayor a menor", sortAwards: "Más becas otorgadas", sortAz: "Nombre, A–Z",
-      ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
-      degAny: "Cualquier tipo de estudios", degFour: "Solo universidad de 4 años", degTrade: "Solo técnica / 2 años",
-      noGpaMin: "Sin GPA mínimo", gpaPlus: function (g) { return "GPA " + g + "+"; },
+      essayFocus: "Pregunta del banco de ensayos",
+      showMore: "+ Ver más",
+      showFewer: "− Ver menos",
+      sort: "Ordenar",
+      sortAmount: "Monto, de mayor a menor",
+      sortAwards: "Más becas otorgadas",
+      sortAz: "Nombre, A–Z",
+      degAny: "Cualquier tipo de estudios",
+      degFour: "Solo licenciatura de 4 años",
+      degTrade: "Solo técnica / 2 años",
+      noGpaMin: "Sin GPA mínimo",
       fafsaReq: "Requiere FAFSA/ORSAA",
-      noEssay: "Sin ensayo", essaySee: "Ensayo: ver página", essayOf: function (e) { return "Ensayo: " + e; },
+      noEssay: "Sin ensayo",
+      essaySee: "Ensayo: ver página",
       multiYear: "Renovable (varios años)",
-      awards: function (a) { return a === "1" ? "1 beca" : a.replace(/\s+or\s+/i, " o ") + " becas"; },
       amountVaries: "Monto variable",
       viewApply: "Ver y solicitar →",
       emptyTitle: "Ninguna beca coincide todavía",
-      emptyReset: "Restablecer filtros",
-      gpaLe: function (g) { return "GPA ≤ " + g; },
-      requiresFafsa: "Requiere FAFSA/ORSAA", skipsFafsa: "Sin FAFSA/ORSAA",
+      emptyBody: "Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.",
+      emptyReset: "Restablecer los filtros",
+      requiresFafsa: "Requiere FAFSA/ORSAA",
+      skipsFafsa: "Sin FAFSA/ORSAA",
       noEssayPill: "Solo sin ensayo",
-      removeFilter: function (l) { return "Quitar filtro: " + l; },
-      footer: function (d) { return "Datos de becas actualizados desde la hoja de cálculo del programa el " + d + ". Verifica siempre los detalles en la página de cada beca."; }
+      ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
+      gpaPlus: function (x) { return "GPA " + x + "+"; },
+      essayOf: function (x) { return "Ensayo: " + x; },
+      gpaLe: function (x) { return "GPA ≤ " + x; },
+      removeFilter: function (x) { return "Quitar filtro: " + x; },
+      footer: function (x) { return "Datos actualizados desde la hoja del programa el " + x + ". Verifica siempre los detalles en la página de cada beca."; },
+      awards: function (a) { return a === "1" ? "1 beca" : String(a).replace(/\s+or\s+/i, " o ") + " becas"; }
     }
   };
 
   /* Spanish for tag values from the sheet's "Tags: …" columns, keyed by the
    * lowercase English value. Unlisted tags show in English. */
   var TAG_ES = {
-    "community service": "Servicio comunitario",
     "agriculture": "Agricultura",
-    "stem": "STEM",
-    "education": "Educación",
+    "automotive": "Mecánica automotriz",
     "business": "Negocios",
-    "performing arts": "Artes escénicas",
-    "women": "Mujeres",
-    "first generation": "Primera generación universitaria",
+    "education": "Educación",
+    "emergency healthcare": "Atención médica de emergencia",
+    "environmental science": "Ciencias ambientales",
+    "fire sciences": "Ciencias del fuego",
     "first responder": "Servicios de emergencia",
-    "automotive": "Automotriz",
-    "mental health": "Salud mental",
-    "peace & justice": "Paz y justicia",
+    "forestry": "Ciencias forestales",
+    "healthcare": "Área de salud",
+    "human services": "Servicios sociales",
     "nursing": "Enfermería",
-    "immigration": "Inmigración",
+    "peace & justice": "Paz y justicia",
+    "performing arts": "Artes escénicas",
+    "stem": "STEM",
+    "club / organization": "Club u organización",
+    "community service": "Servicio comunitario",
+    "student employment": "Empleo del estudiante",
+    "student in agriculture": "Con experiencia en agricultura",
+    "any sport": "Cualquier deporte",
+    "baseball": "Béisbol",
+    "basketball": "Básquetbol",
+    "cross country": "Campo traviesa",
+    "river sports": "Deportes acuáticos",
+    "skiing": "Esquí",
+    "soccer": "Fútbol",
+    "softball": "Sóftbol",
+    "swimming": "Natación",
+    "tennis": "Tenis",
+    "track": "Atletismo",
+    "water polo": "Waterpolo",
     "wrestling": "Lucha",
-    "forestry": "Silvicultura",
-    "parkdale": "Parkdale",
-    "mosier": "Mosier",
+    "bilingual": "Bilingüe",
+    "family first responder": "Familiar en servicios de emergencia",
+    "family in agriculture": "Familia en la agricultura",
+    "family in military": "Familiar en el servicio militar",
+    "first generation": "Primera generación universitaria",
+    "immigration": "Inmigración",
+    "leadership": "Liderazgo",
+    "mental health": "Salud mental",
     "mid-valley": "Mid-Valley",
-    "cascade locks": "Cascade Locks"
+    "minority": "Grupo minoritario",
+    "parkdale": "Parkdale",
+    "women": "Mujeres",
+    "cascade locks": "Cascade Locks",
+    "may street": "May Street",
+    "mosier": "Mosier",
+    "oregon school": "Universidad en Oregon",
+    "oregon state university": "Oregon State University (OSU)",
+    "washington school": "Universidad en Washington"
   };
 
   /* Spanish for Essay Bank values, keyed by the lowercase English value. */
   var ESSAY_ES = {
-    "goals": "Metas", "service": "Servicio", "personal growth": "Crecimiento personal",
-    "athletics": "Deportes", "music & arts": "Música y artes", "music and arts": "Música y artes",
-    "agriculture": "Agricultura", "rotary": "Rotary", "no essay": "Sin ensayo"
+    "agriculture": "Agricultura",
+    "athletics": "Deportes",
+    "custom prompt": "Pregunta personalizada de la beca",
+    "goals": "Metas",
+    "music & arts": "Música y artes",
+    "music and arts": "Música y artes",
+    "no essay": "Sin ensayo",
+    "personal growth": "Crecimiento personal",
+    "rotary": "Rotary",
+    "service": "Servicio"
   };
 
   /* Spanish for filter group headings, keyed by normalised English label
-   * ("major/career interest"). None reviewed yet. */
-  var GROUP_ES = {};
+   * ("major/career interest"). */
+  var GROUP_ES = {
+    "major/career interest": "Área de estudio o carrera",
+    "extracurricular": "Actividades extracurriculares",
+    "athletics": "Deportes",
+    "background": "Antecedentes personales",
+    "location": "Comunidad o escuela"
+  };
 
   var DRAFT = window.HRVHS_SF_ES_DRAFT;
   if (DRAFT) {

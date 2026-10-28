@@ -3,7 +3,7 @@
  * Plugin Name:       HRVHS Scholarship Finder
  * Plugin URI:        https://eschohrcef.wordpress.com/
  * Description:       Renders a filterable scholarship finder from the HRVHS Local Scholarship Program Google Sheet. The spreadsheet stays the single source of truth: this plugin fetches it on a daily schedule (or on demand), caches it, and displays it via the [scholarship_finder] shortcode.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Author:            HRCEF / built with Claude
  * License:           GPL-2.0-or-later
  * Text Domain:       hrvhs-sf
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HRVHS_SF_VERSION', '1.2.0' );
+define( 'HRVHS_SF_VERSION', '1.2.1' );
 define( 'HRVHS_SF_OPTION_SETTINGS', 'hrvhs_sf_settings' );
 define( 'HRVHS_SF_OPTION_DATA', 'hrvhs_sf_data' );
 define( 'HRVHS_SF_CRON_HOOK', 'hrvhs_sf_daily_sync' );

@@ -2,13 +2,13 @@
 
 ## What this is
 
-`index.html` is the **real plugin front-end** (`assets/finder.js` and `assets/finder.css` from `hrvhs-scholarship-finder/`, version 1.2.0) running on a snapshot of the program spreadsheet taken October 15, 2026. The data block in the page is the exact output of the plugin's own `[scholarship_finder]` shortcode, so what you see here is what the WordPress page will show.
+`index.html` is the **real plugin front-end** (`assets/finder.js` and `assets/finder.css` from `hrvhs-scholarship-finder/`, version 1.2.1) running on a snapshot of the program spreadsheet taken October 15, 2026. The data block in the page is the exact output of the plugin's own `[scholarship_finder]` shortcode, so what you see here is what the WordPress page will show.
 
 It replaces the earlier hand-built prototype, which was a separate implementation that had drifted from the plugin.
 
 ## Spanish
 
-Spanish mode loads every draft translation from `translations/spanish-review.csv` through `window.HRVHS_SF_ES_DRAFT`, so Jaileen can review each one in context — including whether it fits its chip. The plugin itself never sets that variable and ships reviewed Spanish only.
+Spanish mode shows the reviewed Spanish built into the plugin. The page also loads the three rows still awaiting Jaileen's review through `window.HRVHS_SF_ES_DRAFT`, so she can see them in context; the plugin never sets that variable, and on the live site those three show in English until reviewed.
 
 ## Running it
 

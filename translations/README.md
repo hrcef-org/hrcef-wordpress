@@ -2,26 +2,69 @@
 
 ## What this is
 
-`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **120 strings**, drafted by Claude, awaiting Jaileen's review.
+`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **120 strings**. Claude drafted them on October 15, 2026; Jaileen reviewed 117 of them on October 27. Those 117 ship in plugin 1.2.1.
 
-Because notes moved into the tag columns, the finder no longer displays any free text. Its Spanish content is now a *closed vocabulary* — a finite list that covers all 75 cards. Reviewing this one file once covers the whole finder, permanently. New strings only appear when a new tag value is added to the sheet.
+Because notes moved into the tag columns, the finder no longer displays any free text. Its Spanish content is a *closed vocabulary* — a finite list that covers all 75 cards. New strings only appear when a new tag value is added to the sheet.
 
-## How to review
-
-Open the CSV in Google Sheets. Six columns:
+## Columns
 
 | Column | Meaning |
 |---|---|
 | Section | Where the string appears |
 | English | Source text |
-| Spanish (Claude draft) | First pass — treat as a starting point |
+| Spanish (Claude draft) | First pass |
 | Needs your eye | `CHECK` marks the 22 judgment calls |
-| Note from Claude | Why it's flagged, or what the English actually means |
-| Jaileen's revision | Put corrections here; leave blank to accept the draft |
+| Note from Claude | Why it was flagged, or what the English actually means |
+| Jaileen's revision | Her correction or comment; blank means she accepted the draft |
+| Final Spanish | What the plugin shows. **This is the column that ships.** |
+| Status | `Reviewed` ships; `Not yet reviewed` falls back to English |
+| How the final was chosen | Audit trail for anything other than an accepted draft |
 
-Start with the 22 rows marked `CHECK`. Those are where the English is ambiguous, where regional usage matters (básquetbol vs. baloncesto, campo traviesa vs. cross country), or where the wording is sensitive — `Minority` especially. The unflagged rows are mechanical and should go quickly.
+## Outcome of Jaileen's review
 
-Two rows are data problems rather than translation problems: `Women` appears under both Background and Location, and the Essay Bank holds both `Music & Arts` and `Music and Arts`. Those want fixing in the sheet.
+Five revisions:
+
+| English | Final Spanish |
+|---|---|
+| Background (group heading) | Antecedentes personales |
+| Student in Agriculture | Con experiencia en agricultura |
+| River Sports | Deportes acuáticos |
+| Custom Prompt (Essay Bank) | Pregunta personalizada de la beca |
+| Trade / Vocational / Assoc. (glossary only) | Escuela técnica (o vocacional) / Escuela de oficios / Título de asociado |
+
+She also confirmed *requerido* (over *obligatorio*) for "FAFSA/ORSAA required", and agreed `Women` under Location is a data fix.
+
+Three rows she left with two options and no pick. Claude chose, and these are worth a second look:
+
+| English | Shipped | Her alternative |
+|---|---|---|
+| Forestry | Ciencias forestales | Silvicultura (draft) |
+| Healthcare | Área de salud | Atención médica (draft) |
+| Minority | Grupo minoritario | Grupo étnico minoritario |
+
+Every other row, including the remaining `CHECK` rows, was accepted as drafted.
+
+## Still awaiting review (3)
+
+Added for plugin 1.2 after the review sheet went out, so Jaileen hasn't seen them. They show in English on Spanish pages until she does:
+
+| English | Draft |
+|---|---|
+| Amount not listed | Monto no publicado |
+| Number of awards varies | El número de becas varía |
+| Other filters were cleared for this search. | Se quitaron los demás filtros para esta búsqueda. |
+
+## Changing a translation, or adding a new tag
+
+1. Edit the row (or add one) in `spanish-review.csv`: put the wording in **Final Spanish** and set **Status** to `Reviewed` once Jaileen approves it.
+2. From the repo root, write the reviewed Spanish into the plugin:
+   ```bash
+   python3 translations/tools/bake_es.py translations/spanish-review.csv hrvhs-scholarship-finder/assets/finder.js
+   ```
+   It replaces only the Spanish block in `finder.js` and is safe to run repeatedly.
+3. Bump the plugin version, rebuild the zip, upload.
+
+Never edit the Spanish in `finder.js` by hand — the next run of the tool would overwrite it.
 
 ## Sections
 
@@ -37,7 +80,7 @@ Two rows are data problems rather than translation problems: `Women` appears und
 | Filter group heading | 5 |
 | Degree type | 3 — not shown by the finder, which labels degree paths with its own interface strings; kept as glossary entries for the page translations |
 
-## Translation conventions applied
+## Translation conventions
 
 - Mexican / US-Latino usage, not Peninsular — this community is largely Mexican-American
 - Scholarship names, organisation names and place names stay in English (Parkdale, Mosier, Cascade Locks, May Street, Oregon State University, Rotary)
@@ -45,32 +88,14 @@ Two rows are data problems rather than translation problems: `Women` appears und
 - Student-facing register, plain rather than formal
 - Where the English is ambiguous, the Spanish is allowed to be clearer than the original (see `Oregon School`)
 
-## Entries to delete from the plugin
+These carry over to the scholarship page translations, along with the glossary decisions above.
 
-The sheet's old tag vocabulary is gone, so most of the existing dictionary is dead. After Jaileen's review, `finder.js` needs **45 entries removed** — 44 from `TAG_ES` and 1 from `ESSAY_ES`. They match no value in the current sheet:
+## Data fixes for the sheet
 
-### TAG_ES (44)
-
-volunteer · service / volunteering essay prompt · area of study: agriculture · health & medical · medical · medical, health & human services · stem / health / medical · area of study: stem / health / medical · area of study: education · area of study: miscellaneous · music & arts · sports / athletes · athletics · sports · scholarships for women · female · first generation college student · first-generation college · student & family employment · family employment · employment · student / family membership · student leadership · local community ties · club / membership required · or / wa school · or/wa college required · esl · languages & esl · immigrant / refugee · esl / immigrant or refugee · veteran · veteran / military family · fire, ems · trades & automotive · spanish · bilingual / spanish · writing · goals · rotary · black, biracial, multiracial · swim team or water polo · softball, baseball, basketball · track, cross country
-
-### ESSAY_ES (1)
-
-college essay
-
-Note that `goals`, `rotary` and `athletics` leave `TAG_ES` but stay in `ESSAY_ES` — they are essay-bank values now, not tags.
-
-## Code changes — done in plugin 1.2.0
-
-- The `"Becas "` prefix on organization names is gone; organization names read the same in both languages.
-- The `notes` / `notes_es` handling is deleted.
-- `Tags: Multi-Year` is read as a yes/no flag and shown as the Multi-year pill.
-
-## How unreviewed Spanish behaves
-
-The plugin ships only reviewed Spanish. Anything without a reviewed translation falls back to English, so in Spanish mode, until this sheet is approved, the 30 new tag values, the five group headings, and the interface labels whose English changed in 1.2 all show in English.
-
-The finder mockup is the exception: it loads every draft in this sheet through `window.HRVHS_SF_ES_DRAFT`, so Jaileen can review each translation in place. Production pages never set that variable.
+- `Women` appears under both Background and Location — remove it from Location.
+- The Essay Bank holds both `Music & Arts` and `Music and Arts` — pick one so it's one filter chip.
+- `Parkdale` appears under both Background and Location — remove it from Background.
 
 ---
 
-Drafted October 15, 2026. Three interface rows added the same day for plugin 1.2.
+Drafted October 15, 2026. Reviewed by Jaileen October 27, 2026. Folded into plugin 1.2.1 October 28, 2026.

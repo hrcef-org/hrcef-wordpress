@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -73,10 +73,25 @@ The choice is remembered in the visitor's browser.
 * Tag values, Essay Bank values and filter group headings are translated
   through dictionaries in assets/finder.js (TAG_ES, ESSAY_ES, GROUP_ES).
   A value with no entry shows in English, so a new tag never breaks the
-  page; add its Spanish there when you coin it in the sheet.
-* Only reviewed translations ship in the plugin. Drafts awaiting review
-  live in translations/spanish-review.csv in the project repository.
+  page.
+* All Spanish lives in translations/spanish-review.csv in the project
+  repository. Only rows marked Reviewed ship; translations/tools/bake_es.py
+  writes them into finder.js. When you coin a new tag in the sheet, add a
+  row to the CSV, have it reviewed, then re-run the tool.
 * Nothing is ever machine-translated automatically.
+
+== Changelog ==
+
+= 1.2.1 =
+* Spanish reviewed by a native speaker: all filter headings, tag values,
+  Essay Bank values and interface text now ship in Spanish.
+* Three messages added in 1.2.0 (amount not listed, number of awards
+  varies, filters cleared for a search) still show in English until reviewed.
+
+= 1.2.0 =
+* Reads the redesigned sheet: "Tags: …" columns become filter groups,
+  Tags: Multi-Year flag, Link column for View & apply.
+* Clear all button; starting a search clears other filters.
 
 To make a page default to Spanish (for example a "Becas" page), use:
 [scholarship_finder lang="es"]
