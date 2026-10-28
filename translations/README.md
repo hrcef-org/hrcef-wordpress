@@ -92,9 +92,7 @@ These carry over to the scholarship page translations, along with the glossary d
 
 ## Data fixes for the sheet
 
-- `Women` appears under both Background and Location — remove it from Location.
-- The Essay Bank holds both `Music & Arts` and `Music and Arts` — pick one so it's one filter chip.
-- `Parkdale` appears under both Background and Location — remove it from Background.
+Done October 28: `Women` is only under Background, `Parkdale` and `Mid-Valley` are under Location, and the Essay Bank uses `Music & Arts` throughout. The `music and arts` dictionary entry stays as a harmless fallback.
 
 ---
 
