@@ -260,7 +260,7 @@ If you ever need to migrate from WordPress.com:
 **Location:** `/hrvhs-scholarship-finder/`
 **Current Version:** v1.2.1
 **Zip File:** `hrvhs-scholarship-finder-v1.2.1.zip`
-**Status:** v1.2.0 installed; v1.2.1 ready to upload
+**Status:** v1.2.1 installed, on its own page (not the home page — too crowded there)
 **Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
 
 **Features:**
