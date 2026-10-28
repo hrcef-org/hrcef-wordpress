@@ -1,6 +1,16 @@
 # Scholarship Site Translation Plan (Spanish)
 
-Plan for translating the WordPress site — the individual scholarship pages linked from the program spreadsheet, plus the main navigation. Distinct from the scholarship finder plugin's own EN/ES toggle, which is already built and handled separately.
+Plan for translating the WordPress site: the instruction pages and menus (Phase 2), then the individual scholarship pages linked from the program spreadsheet (Phase 3). Distinct from the scholarship finder plugin's own EN/ES toggle, which is already built and handled separately.
+
+## Release phases (agreed October 28, 2026)
+
+| Release | What's in Spanish | Before it ships |
+|---|---|---|
+| **Release 1 — Tuesday, November 3** | The scholarship finder only (plugin 1.2.1). Every other page stays English. | John's check of the finder in both languages. Jaileen's three remaining strings are optional. |
+| **Phase 2** | The instruction pages reached from the sidebar menu and the home page, plus the sidebar menu and main navigation | Page list, review format, the two-toggles decision (Polylang's switcher appears for the first time), then John's check |
+| **Phase 3** | Every scholarship description page (one per row in the sheet's Link column) | Pilot batch of 5–10, then the rest, then John's check |
+
+Phase 2 is the first full-page review, so Jaileen's corrections there start the shared glossary that Phase 3 builds on. The rest of this document describes the workflow, which applies to both phases.
 
 ## Workflow: AI first pass, native-speaker review
 
