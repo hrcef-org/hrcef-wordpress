@@ -406,8 +406,8 @@
 <div class="preview-wrap">
   <p class="preview-band">
     <span class="preview-tag">Preview</span>
-    <span><strong>Scholarship finder plugin 1.2.1</strong>, running on the program spreadsheet as of October 15, 2026. Spanish reviewed by Jaileen; three short messages added since are still drafts.</span>
-    <span lang="es">Vista previa: español revisado por Jaileen; tres mensajes nuevos siguen como borrador.</span>
+    <span><strong>Scholarship finder plugin 1.2.2</strong>, running on the program spreadsheet as of October 15, 2026. Every Spanish string reviewed by Jaileen.</span>
+    <span lang="es">Vista previa: todo el español revisado por Jaileen.</span>
   </p>
 	<div id="hrvhs-scholarship-finder" class="hrvhs-sf" data-hrvhs-sf>
 		<noscript><p>The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.</p></noscript>
@@ -419,9 +419,7 @@
 <script>
 window.HRVHS_SF_ES_DRAFT = {
   ui: {
-    amountUnknown: "Monto no publicado",
-    awardsVary: "El número de becas varía",
-    clearedForSearch: "Se quitaron los demás filtros para esta búsqueda."
+    
   },
   tags: {},
   essay: {},
@@ -531,6 +529,8 @@ window.HRVHS_SF_ES_DRAFT = {
       essaySee: "Ensayo: ver página",
       multiYear: "Renovable (varios años)",
       amountVaries: "Monto variable",
+      amountUnknown: "Monto no publicado",
+      awardsVary: "El número de premios varía",
       viewApply: "Ver y solicitar →",
       emptyTitle: "Ninguna beca coincide todavía",
       emptyBody: "Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.",
@@ -538,6 +538,7 @@ window.HRVHS_SF_ES_DRAFT = {
       requiresFafsa: "Requiere FAFSA/ORSAA",
       skipsFafsa: "Sin FAFSA/ORSAA",
       noEssayPill: "Solo sin ensayo",
+      clearedForSearch: "Se eliminaron otros filtros para esta búsqueda.",
       ofScholarships: function (n, total) { return [String(n), " de " + total + " becas"]; },
       gpaPlus: function (x) { return "GPA " + x + "+"; },
       essayOf: function (x) { return "Ensayo: " + x; },
@@ -559,7 +560,7 @@ window.HRVHS_SF_ES_DRAFT = {
     "environmental science": "Ciencias ambientales",
     "fire sciences": "Ciencias del fuego",
     "first responder": "Servicios de emergencia",
-    "forestry": "Ciencias forestales",
+    "forestry": "Silvicultura",
     "healthcare": "Área de salud",
     "human services": "Servicios sociales",
     "nursing": "Enfermería",

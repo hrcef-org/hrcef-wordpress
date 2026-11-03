@@ -12,8 +12,8 @@ Tag — Major/Career Interest,Emergency Healthcare,Atención médica de emergenc
 Tag — Major/Career Interest,Environmental Science,Ciencias ambientales,,,,Ciencias ambientales,Reviewed,Draft accepted
 Tag — Major/Career Interest,Fire Sciences,Ciencias del fuego,CHECK,Literal. Programs are sometimes called 'bomberos' colloquially — which would students recognise?,,Ciencias del fuego,Reviewed,Draft accepted
 Tag — Major/Career Interest,First Responder,Servicios de emergencia,,,,Servicios de emergencia,Reviewed,Draft accepted
-Tag — Major/Career Interest,Forestry,Silvicultura,CHECK,Correct but formal. 'Forestal' may be more familiar locally.,"Silvicultura or ""Ciencias forestales""",Ciencias forestales,Reviewed,Took her alternative; my note had flagged Silvicultura as formal.
-Tag — Major/Career Interest,Healthcare,Atención médica,CHECK,Alternative: 'Ciencias de la salud' if the intent is the field of study rather than the work.,"Atención médica or ""Área de salud""",Área de salud,Reviewed,Took her alternative; reads as a field for a Major/Career chip.
+Tag — Major/Career Interest,Forestry,Silvicultura,CHECK,Correct but formal. 'Forestal' may be more familiar locally.,Silvicultura,Silvicultura,Reviewed,"Her pick (Oct 30), over Ciencias forestales"
+Tag — Major/Career Interest,Healthcare,Atención médica,CHECK,Alternative: 'Ciencias de la salud' if the intent is the field of study rather than the work.,Área de salud,Área de salud,Reviewed,Her pick (Oct 30)
 Tag — Major/Career Interest,Human Services,Servicios sociales,CHECK,'Servicios humanos' is the literal calque; 'Servicios sociales' is how it's usually said.,,Servicios sociales,Reviewed,Draft accepted
 Tag — Major/Career Interest,Nursing,Enfermería,,,,Enfermería,Reviewed,Draft accepted
 Tag — Major/Career Interest,Peace & Justice,Paz y justicia,,,,Paz y justicia,Reviewed,Draft accepted
@@ -47,7 +47,7 @@ Tag — Background,Immigration,Inmigración,,,,Inmigración,Reviewed,Draft accep
 Tag — Background,Leadership,Liderazgo,,,,Liderazgo,Reviewed,Draft accepted
 Tag — Background,Mental Health,Salud mental,,,,Salud mental,Reviewed,Draft accepted
 Tag — Background,Mid-Valley,Mid-Valley,,Place name — left untranslated.,,Mid-Valley,Reviewed,Draft accepted
-Tag — Background,Minority,Grupo minoritario,CHECK,Most sensitive item here. Bare 'Minoría' reads oddly as a label for a person. Please choose the wording you'd want students to see.,"Grupo minoritario or ""étnico minoritario""",Grupo minoritario,Reviewed,"Kept the first option: closer to the English, which doesn't say ethnic. Her alternative 'Grupo étnico minoritario' is one edit away."
+Tag — Background,Minority,Grupo minoritario,CHECK,Most sensitive item here. Bare 'Minoría' reads oddly as a label for a person. Please choose the wording you'd want students to see.,Grupo minoritario,Grupo minoritario,Reviewed,Her pick (Oct 30)
 Tag — Background,Parkdale,Parkdale,,Place name — left untranslated. Also currently misfiled under Background; belongs in Location.,,Parkdale,Reviewed,Draft accepted
 Tag — Background,Women,Mujeres,,,,Mujeres,Reviewed,Draft accepted
 Tag — Location,Cascade Locks,Cascade Locks,,Place name.,,Cascade Locks,Reviewed,Draft accepted
@@ -105,8 +105,8 @@ Interface,{topic} essay,Ensayo: {topic},,,,Ensayo: {topic},Reviewed,Draft accept
 Interface,Multi-year,Renovable (varios años),,,,Renovable (varios años),Reviewed,Draft accepted
 Interface,{n} awards,{n} becas,,,,{n} becas,Reviewed,Draft accepted
 Interface,Amount varies,Monto variable,,,,Monto variable,Reviewed,Draft accepted
-Interface,Amount not listed,Monto no publicado,,New in plugin 1.2. Shown when the sheet's Award Total says 'Unknown' — three scholarships today. Previously the raw English word appeared.,,Monto no publicado,Not yet reviewed,Added in 1.2 after the review sheet was shared
-Interface,Number of awards varies,El número de becas varía,,New in plugin 1.2. Shown when '# of awards' says 'Varies'.,,El número de becas varía,Not yet reviewed,Added in 1.2 after the review sheet was shared
+Interface,Amount not listed,Monto no publicado,,New in plugin 1.2. Shown when the sheet's Award Total says 'Unknown' — three scholarships today. Previously the raw English word appeared.,,Monto no publicado,Reviewed,Draft accepted (Oct 30)
+Interface,Number of awards varies,El número de becas varía,,New in plugin 1.2. Shown when '# of awards' says 'Varies'.,El número de premios varía,El número de premios varía,Reviewed,Her revision (Oct 30)
 Interface,View & apply →,Ver y solicitar →,,,,Ver y solicitar →,Reviewed,Draft accepted
 Interface,No scholarships match yet,Ninguna beca coincide todavía,,,,Ninguna beca coincide todavía,Reviewed,Draft accepted
 Interface,Try loosening a filter — GPA and FAFSA/ORSAA narrow the list the most.,Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.,,"Reworded from the old version, which referred to 'financial-need paperwork'.",,Prueba quitar un filtro: el GPA y FAFSA/ORSAA son los que más reducen la lista.,Reviewed,Draft accepted
@@ -116,6 +116,6 @@ Interface,Requires FAFSA/ORSAA,Requiere FAFSA/ORSAA,,,,Requiere FAFSA/ORSAA,Revi
 Interface,Skips FAFSA/ORSAA,Sin FAFSA/ORSAA,,,,Sin FAFSA/ORSAA,Reviewed,Draft accepted
 Interface,No essay only,Solo sin ensayo,,,,Solo sin ensayo,Reviewed,Draft accepted
 Interface,Remove filter: {label},Quitar filtro: {label},,,,Quitar filtro: {label},Reviewed,Draft accepted
-Interface,Other filters were cleared for this search.,Se quitaron los demás filtros para esta búsqueda.,,"New in plugin 1.2. Appears under the active filters when starting a search clears them, so the change isn't silent.",,Se quitaron los demás filtros para esta búsqueda.,Not yet reviewed,Added in 1.2 after the review sheet was shared
+Interface,Other filters were cleared for this search.,Se quitaron los demás filtros para esta búsqueda.,,"New in plugin 1.2. Appears under the active filters when starting a search clears them, so the change isn't silent.",Se eliminaron otros filtros para esta búsqueda.,Se eliminaron otros filtros para esta búsqueda.,Reviewed,Her revision (Oct 30)
 Interface,Scholarship data last updated from the program spreadsheet on {date}. Always verify details on each scholarship's own page.,Datos actualizados desde la hoja del programa el {date}. Verifica siempre los detalles en la página de cada beca.,,Matters more now that notes are gone — the linked page is the only place full requirements live.,,Datos actualizados desde la hoja del programa el {date}. Verifica siempre los detalles en la página de cada beca.,Reviewed,Draft accepted
 Interface,"The scholarship finder needs JavaScript. Please enable it, or contact the counseling office for the full scholarship list.",El buscador de becas necesita JavaScript. Actívalo o comunícate con la oficina de consejería para ver la lista completa de becas.,,,,El buscador de becas necesita JavaScript. Actívalo o comunícate con la oficina de consejería para ver la lista completa de becas.,Reviewed,Draft accepted

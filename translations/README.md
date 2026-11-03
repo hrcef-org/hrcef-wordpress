@@ -2,7 +2,7 @@
 
 ## What this is
 
-`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **120 strings**. Claude drafted them on October 15, 2026; Jaileen reviewed 117 of them on October 27. Those 117 ship in plugin 1.2.1.
+`spanish-review.csv` is the complete Spanish surface of the scholarship finder: **120 strings**. Claude drafted them on October 15, 2026; Jaileen reviewed them on October 27 and October 30. All 120 ship in plugin 1.2.2.
 
 Because notes moved into the tag columns, the finder no longer displays any free text. Its Spanish content is a *closed vocabulary* — a finite list that covers all 75 cards. New strings only appear when a new tag value is added to the sheet.
 
@@ -34,25 +34,15 @@ Five revisions:
 
 She also confirmed *requerido* (over *obligatorio*) for "FAFSA/ORSAA required", and agreed `Women` under Location is a data fix.
 
-Three rows she left with two options and no pick. Claude chose, and these are worth a second look:
+On October 30 she settled the three rows she'd left with two options — **Silvicultura** for Forestry, **Área de salud** for Healthcare, **Grupo minoritario** for Minority — and reviewed the three strings added in plugin 1.2:
 
-| English | Shipped | Her alternative |
-|---|---|---|
-| Forestry | Ciencias forestales | Silvicultura (draft) |
-| Healthcare | Área de salud | Atención médica (draft) |
-| Minority | Grupo minoritario | Grupo étnico minoritario |
-
-Every other row, including the remaining `CHECK` rows, was accepted as drafted.
-
-## Still awaiting review (3)
-
-Added for plugin 1.2 after the review sheet went out, so Jaileen hasn't seen them. They show in English on Spanish pages until she does:
-
-| English | Draft |
+| English | Final Spanish |
 |---|---|
 | Amount not listed | Monto no publicado |
-| Number of awards varies | El número de becas varía |
-| Other filters were cleared for this search. | Se quitaron los demás filtros para esta búsqueda. |
+| Number of awards varies | El número de premios varía |
+| Other filters were cleared for this search. | Se eliminaron otros filtros para esta búsqueda. |
+
+All 120 strings are now reviewed and ship in plugin 1.2.2.
 
 ## Changing a translation, or adding a new tag
 
@@ -96,4 +86,4 @@ Done October 28: `Women` is only under Background, `Parkdale` and `Mid-Valley` a
 
 ---
 
-Drafted October 15, 2026. Reviewed by Jaileen October 27, 2026. Folded into plugin 1.2.1 October 28, 2026.
+Drafted October 15, 2026. Reviewed by Jaileen October 27, 2026. Folded into plugin 1.2.1 October 28 and 1.2.2 November 2, 2026.

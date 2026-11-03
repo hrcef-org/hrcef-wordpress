@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -81,6 +81,12 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.2 =
+* All finder text is now reviewed Spanish, including the three messages
+  added in 1.2.0 (amount not listed, number of awards varies, filters
+  cleared for a search).
+* Forestry now reads "Silvicultura".
 
 = 1.2.1 =
 * Spanish reviewed by a native speaker: all filter headings, tag values,
