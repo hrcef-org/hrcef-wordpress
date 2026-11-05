@@ -697,7 +697,8 @@
       card.appendChild(wrap);
     }
 
-    if (it.link && /^https?:\/\//i.test(it.link)) {
+    // Links to this site arrive as relative paths; links elsewhere stay absolute.
+    if (it.link && /^(https?:\/\/|\/(?!\/))/i.test(it.link)) {
       var foot = el("div", "sf-card-foot");
       var a = el("a", null, t("viewApply"));
       a.href = it.link;

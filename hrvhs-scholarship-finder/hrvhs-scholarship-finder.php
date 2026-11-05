@@ -3,7 +3,7 @@
  * Plugin Name:       HRVHS Scholarship Finder
  * Plugin URI:        https://eschohrcef.wordpress.com/
  * Description:       Renders a filterable scholarship finder from the HRVHS Local Scholarship Program Google Sheet. The spreadsheet stays the single source of truth: this plugin fetches it on a daily schedule (or on demand), caches it, and displays it via the [scholarship_finder] shortcode.
- * Version:           1.2.2
+ * Version:           1.2.3
  * Author:            HRCEF / built with Claude
  * License:           GPL-2.0-or-later
  * Text Domain:       hrvhs-sf
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HRVHS_SF_VERSION', '1.2.2' );
+define( 'HRVHS_SF_VERSION', '1.2.3' );
 define( 'HRVHS_SF_OPTION_SETTINGS', 'hrvhs_sf_settings' );
 define( 'HRVHS_SF_OPTION_DATA', 'hrvhs_sf_data' );
 define( 'HRVHS_SF_CRON_HOOK', 'hrvhs_sf_daily_sync' );
@@ -337,7 +337,7 @@ function hrvhs_sf_parse_csv( $csv ) {
 			'degree'      => hrvhs_sf_parse_degree( hrvhs_sf_cell( $cells, $col, 'degree' ) ),
 			'multi_year'  => hrvhs_sf_parse_yes( hrvhs_sf_cell( $cells, $col, 'multi_year' ) ),
 			'tags'        => $tags,
-			'link'        => esc_url_raw( hrvhs_sf_cell( $cells, $col, 'link' ) ),
+			'link'        => hrvhs_sf_normalize_link( hrvhs_sf_cell( $cells, $col, 'link' ) ),
 		);
 	}
 	fclose( $fh );
@@ -446,6 +446,76 @@ function hrvhs_sf_split_list( $raw ) {
  */
 function hrvhs_sf_group_key( $label ) {
 	return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $label ) ), '-' );
+}
+
+/**
+ * Domains that are this scholarship site under another name: the old host,
+ * the launch domain and the WordPress.com staging addresses. Links to any of
+ * them are made relative, so they open on whichever address the site is
+ * served from. The site's own address is always included.
+ */
+function hrvhs_sf_local_hosts() {
+	$hosts = array(
+		'eschol.hrcef.org',
+		'hrvscholarships.hrcef.org',
+		'eschohrcef.wpcomstaging.com',
+		'eschohrcef.wordpress.com',
+	);
+	$own = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( $own ) {
+		$hosts[] = $own;
+	}
+	$hosts = (array) apply_filters( 'hrvhs_sf_local_hosts', $hosts );
+	return array_unique( array_map( function ( $h ) {
+		return preg_replace( '/^www\./', '', strtolower( trim( $h ) ) );
+	}, $hosts ) );
+}
+
+/**
+ * Normalize a Link cell.
+ *
+ * - A link to this site, under any of its addresses, becomes a relative path
+ *   ("/hrcef-avid-scholarships/").
+ * - A bare page slug with a hyphen ("hrcef-tot-asai-memorial-scholarship")
+ *   becomes "/slug/".
+ * - A domain without a scheme ("eschol.hrcef.org/x/") is read as https.
+ * - Links to other sites stay absolute. Anything else is dropped.
+ */
+function hrvhs_sf_normalize_link( $raw ) {
+	$raw = trim( (string) $raw );
+	if ( '' === $raw ) {
+		return '';
+	}
+	if ( '/' === $raw[0] && ( ! isset( $raw[1] ) || '/' !== $raw[1] ) ) {
+		return esc_url_raw( $raw );
+	}
+	// A bare slug must contain a hyphen, so a stray word such as "TBD" is not
+	// turned into a link.
+	if ( false !== strpos( $raw, '-' ) && preg_match( '~^[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*/?$~i', $raw ) ) {
+		return '/' . trim( $raw, '/' ) . '/';
+	}
+	if ( ! preg_match( '~^https?://~i', $raw ) ) {
+		if ( ! preg_match( '~^[a-z0-9-]+(\.[a-z0-9-]+)+(/|$)~i', $raw ) ) {
+			return '';
+		}
+		$raw = 'https://' . $raw;
+	}
+	$parts = wp_parse_url( $raw );
+	if ( empty( $parts['host'] ) ) {
+		return '';
+	}
+	$host = preg_replace( '/^www\./', '', strtolower( $parts['host'] ) );
+	if ( in_array( $host, hrvhs_sf_local_hosts(), true ) ) {
+		$path = isset( $parts['path'] ) && '' !== $parts['path'] ? $parts['path'] : '/';
+		if ( isset( $parts['query'] ) ) {
+			$path .= '?' . $parts['query'];
+		}
+		if ( isset( $parts['fragment'] ) ) {
+			$path .= '#' . $parts['fragment'];
+		}
+		return esc_url_raw( $path );
+	}
+	return esc_url_raw( $raw );
 }
 
 function hrvhs_sf_amount_sort( $raw ) {

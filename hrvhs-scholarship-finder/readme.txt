@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -52,6 +52,8 @@ case-insensitive, and the first column to match a field wins):
 * Tags: Multi-Year - a yes/no column. "Yes" shows the Multi-year pill on
   the card; it is not a filter group.
 * Link - each scholarship's page. Gives the card a "View & apply" button.
+  A full address or just the page slug both work; links to this site are
+  made relative, so they survive a change of domain.
   Use a plain-text URL: hyperlinks embedded in another cell's text do not
   survive the CSV export the plugin reads.
 
@@ -81,6 +83,15 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.3 =
+* Links to the scholarship site are made relative ("/hood-river-rotary/"),
+  so View & apply opens on whatever address the site is served from:
+  staging, eschol.hrcef.org or hrvscholarships.hrcef.org. Links to other
+  sites stay as written. Developers can add addresses with the
+  hrvhs_sf_local_hosts filter.
+* A Link cell holding only a page slug ("hrcef-tot-asai-memorial-scholarship")
+  now becomes a working link instead of a broken one.
 
 = 1.2.2 =
 * All finder text is now reviewed Spanish, including the three messages
