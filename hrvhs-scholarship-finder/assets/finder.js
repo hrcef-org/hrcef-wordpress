@@ -335,14 +335,33 @@
     if (it.multi_year) p.push({ text: t("multiYear"), cls: "" });
     return p;
   }
-  function cardTopics(it) {
+  /* A card's tags, each once, with the first filter group it appears in
+   * ("STEM" can be both a major and an extracurricular). */
+  function cardTopicEntries(it) {
     var seen = {}, out = [];
     GROUPS.forEach(function (g) {
       tagsOf(it, g.key).forEach(function (v) {
-        if (!seen[v]) { seen[v] = true; out.push(v); }
+        if (!seen[v]) { seen[v] = true; out.push({ value: v, group: g.key }); }
       });
     });
     return out;
+  }
+  function cardTopics(it) {
+    return cardTopicEntries(it).map(function (e) { return e.value; });
+  }
+
+  /* Clicking a tag on a card filters its group to just that tag, keeping
+   * every other filter and the search. Clicking it again removes it. */
+  function filterByTag(groupKey, v) {
+    var list = state.tags[groupKey];
+    var only = list.length === 1 && list[0] === v;
+    list.length = 0;
+    if (!only) list.push(v);
+    state.cleared = false;
+    syncChips();
+    render();
+    var top = refs.resultsHead && refs.resultsHead.getBoundingClientRect().top;
+    if (top < 0 && refs.resultsHead.scrollIntoView) refs.resultsHead.scrollIntoView();
   }
 
   /* Search text per item and language: the scholarship name, its tags and
@@ -564,6 +583,7 @@
 
     /* results head */
     var resultsHead = el("div", "sf-results-head");
+    refs.resultsHead = resultsHead;
     var countP = el("div", "sf-results-count");
     countP.setAttribute("aria-live", "polite");
     refs.countStrong = el("strong", null, String(ITEMS.length));
@@ -693,7 +713,15 @@
     var topics = cardTopics(it);
     if (topics.length) {
       var wrap = el("div", "sf-topics");
-      topics.forEach(function (v) { wrap.appendChild(el("span", "sf-topic", tagLabel(v))); });
+      cardTopicEntries(it).forEach(function (e) {
+        var b = el("button", "sf-topic", tagLabel(e.value));
+        b.type = "button";
+        var on = state.tags[e.group].indexOf(e.value) !== -1;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.addEventListener("click", function () { filterByTag(e.group, e.value); });
+        wrap.appendChild(b);
+      });
       card.appendChild(wrap);
     }
 

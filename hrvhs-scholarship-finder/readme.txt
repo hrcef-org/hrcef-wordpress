@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -83,6 +83,11 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.4 =
+* The tags on each scholarship card are now buttons. Clicking one filters
+  its group to that tag, keeping every other filter and the search;
+  clicking it again removes it.
 
 = 1.2.3 =
 * Links to the scholarship site are made relative ("/hood-river-rotary/"),

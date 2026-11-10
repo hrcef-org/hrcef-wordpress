@@ -201,7 +201,7 @@ When creating a new version:
 - Testimonials: v1.1.1 (`hrcef-testimonials-plugin-v1.1.1.zip`)
 - Announcement Banner: v1.0.3 (`hrcef-announcement-banner-v1.0.3.zip`)
 - Grant Highlights: v1.3.1 (`hrcef-grant-highlights-v1.3.1.zip`)
-- Scholarship Finder: v1.2.3 (`hrvhs-scholarship-finder-v1.2.3.zip`)
+- Scholarship Finder: v1.2.4 (`hrvhs-scholarship-finder-v1.2.4.zip`)
 
 ## Site Migration Notes (Future Reference)
 
@@ -258,9 +258,9 @@ If you ever need to migrate from WordPress.com:
 
 ### 4. HRVHS Scholarship Finder Plugin
 **Location:** `/hrvhs-scholarship-finder/`
-**Current Version:** v1.2.3
-**Zip File:** `hrvhs-scholarship-finder-v1.2.3.zip`
-**Status:** v1.2.1 installed on its own page (not the home page — too crowded there); v1.2.3 ready to upload
+**Current Version:** v1.2.4
+**Zip File:** `hrvhs-scholarship-finder-v1.2.4.zip`
+**Status:** v1.2.1 installed on its own page (not the home page — too crowded there); v1.2.4 ready to upload
 **Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
 
 **Features:**
@@ -270,6 +270,7 @@ If you ever need to migrate from WordPress.com:
 - Settings page reports the filter groups found and rows with no Link after each sync
 
 **Version history:**
+- **v1.2.4** — Tags on scholarship cards are buttons: clicking one filters its group to that tag, keeping other filters; clicking again removes it. File: `hrvhs-scholarship-finder-v1.2.4.zip`
 - **v1.2.3** — Links to the scholarship site become relative, so View & apply works on staging, eschol.hrcef.org and the launch domain hrvscholarships.hrcef.org. A Link cell holding only a page slug now works. File: `hrvhs-scholarship-finder-v1.2.3.zip`
 - **v1.2.2** — Every finder string now reviewed Spanish: the three messages added in 1.2.0, and Forestry as "Silvicultura". File: `hrvhs-scholarship-finder-v1.2.2.zip`
 - **v1.2.1** — Spanish reviewed by Jaileen (Oct 27) now ships: all filter headings, tag values, Essay Bank values and interface text. Three messages added in 1.2.0 stay English until reviewed. Spanish is generated from `translations/spanish-review.csv` by `translations/tools/bake_es.py`. File: `hrvhs-scholarship-finder-v1.2.1.zip`

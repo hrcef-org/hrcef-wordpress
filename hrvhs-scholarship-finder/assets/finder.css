@@ -304,12 +304,21 @@
 
 .hrvhs-sf .sf-topics { display: flex; flex-wrap: wrap; gap: 5px; }
 .hrvhs-sf .sf-topic {
+  font: inherit;
   font-size: 11px;
+  line-height: 1.5;
   padding: 2px 8px;
   border-radius: 6px;
   background: var(--sf-surface-2);
   color: var(--sf-text-muted);
   border: 1px solid var(--sf-border);
+  cursor: pointer;
+}
+.hrvhs-sf .sf-topic:hover { border-color: var(--sf-teal); color: var(--sf-teal); }
+.hrvhs-sf .sf-topic.is-active {
+  background: var(--sf-teal);
+  border-color: var(--sf-teal);
+  color: #ffffff;
 }
 
 .hrvhs-sf .sf-card-foot {
