@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -83,6 +83,13 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.6 =
+* On a phone, while the filters fill the screen, a button pinned to the
+  bottom shows the live result count ("12 of 75 scholarships") and jumps
+  to the list when tapped. It hides once the list is in view and never
+  appears on wider screens. It reuses the reviewed result-count text, so
+  it needs no new translation.
 
 = 1.2.5 =
 * Clicking a tag on a card now starts over: it clears the search and

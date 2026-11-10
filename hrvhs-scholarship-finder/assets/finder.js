@@ -509,6 +509,7 @@
 
     var layout = el("div", "sf-layout");
     var rail = el("aside", "sf-filters");
+    refs.rail = rail;
     var main = el("div", "sf-main");
     layout.appendChild(rail);
     layout.appendChild(main);
@@ -671,6 +672,26 @@
     /* results head */
     var resultsHead = el("div", "sf-results-head");
     refs.resultsHead = resultsHead;
+
+    /* Phones: a button pinned to the bottom of the screen while the filters
+     * fill it, showing the result count and jumping to the list. */
+    refs.jumpBar = el("button", "sf-jump");
+    refs.jumpBar.type = "button";
+    refs.jumpBar.hidden = true;
+    refs.jumpCount = el("strong");
+    refs.jumpTail = document.createTextNode("");
+    var jumpText = el("span");
+    jumpText.appendChild(refs.jumpCount);
+    jumpText.appendChild(refs.jumpTail);
+    refs.jumpBar.appendChild(jumpText);
+    var arrow = el("span", "sf-jump-arrow", "↓");
+    arrow.setAttribute("aria-hidden", "true");
+    refs.jumpBar.appendChild(arrow);
+    refs.jumpBar.addEventListener("click", function () {
+      jumpToResults(true);
+      refs.jumpBar.hidden = true;
+    });
+    root.appendChild(refs.jumpBar);
     var countP = el("div", "sf-results-count");
     countP.setAttribute("aria-live", "polite");
     refs.countStrong = el("strong", null, String(ITEMS.length));
@@ -899,8 +920,41 @@
     var parts = t("ofScholarships")(filtered.length, ITEMS.length);
     refs.countStrong.textContent = parts[0];
     refs.countTail.textContent = parts[1];
+    refs.jumpCount.textContent = parts[0];
+    refs.jumpTail.textContent = parts[1];
     renderActive();
     updateCounts();
+    updateJumpBar();
+  }
+
+  /* Show the floating button only on a narrow screen, while some of the
+   * filters are on screen and the top of the list is still below it. */
+  function updateJumpBar() {
+    var bar = refs.jumpBar;
+    if (!bar || !refs.rail || !refs.resultsHead) return;
+    var show = false;
+    if (NARROW && NARROW.matches) {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var r = refs.rail.getBoundingClientRect();
+      var listTop = refs.resultsHead.getBoundingClientRect().top;
+      show = r.bottom > 0 && r.top < vh && listTop > vh - 80;
+    }
+    if (bar.hidden === show) bar.hidden = !show;
+  }
+  var jumpQueued = false;
+  function queueJumpBar() {
+    if (jumpQueued) return;
+    jumpQueued = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+      jumpQueued = false;
+      updateJumpBar();
+    });
+  }
+  window.addEventListener("scroll", queueJumpBar, { passive: true });
+  window.addEventListener("resize", queueJumpBar);
+  if (NARROW) {
+    if (NARROW.addEventListener) NARROW.addEventListener("change", queueJumpBar);
+    else if (NARROW.addListener) NARROW.addListener(queueJumpBar);
   }
 
   buildUI();

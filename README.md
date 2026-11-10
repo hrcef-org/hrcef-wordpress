@@ -57,7 +57,7 @@ Showcase Impact Teaching Grant awards with image-focused card layout.
 - Responsive: 3 → 2 → 1 cards
 
 ### 4. HRVHS Scholarship Finder Plugin
-**Status:** v1.2.1 installed on its own page (not the home page — too crowded there); v1.2.5 ready to upload
+**Status:** v1.2.1 installed on its own page (not the home page — too crowded there); v1.2.6 ready to upload
 **Location:** `/hrvhs-scholarship-finder/`
 **Site:** https://eschohrcef.wordpress.com/ (HRVHS Local Scholarship Program — a separate site from hrcef.wordpress.com)
 
@@ -146,7 +146,7 @@ Convert prototype to WordPress plugin following HRCEF naming conventions:
 - Testimonials: v1.0.4
 - Announcement Banner: v1.0.3
 - Grant Highlights: v1.1.4
-- Scholarship Finder: v1.2.5
+- Scholarship Finder: v1.2.6
 
 Keep only the latest zip file in the project root.
 
