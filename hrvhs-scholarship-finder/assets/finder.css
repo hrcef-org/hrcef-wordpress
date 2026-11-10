@@ -174,6 +174,7 @@
 
 /* ---------- results ---------- */
 .hrvhs-sf .sf-results-head {
+  scroll-margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -298,9 +299,24 @@
   border-radius: 999px;
   background: var(--sf-neutral-bg);
   color: var(--sf-neutral-text);
+  border: 1px solid transparent;
 }
 .hrvhs-sf .sf-pill.sf-good { background: var(--sf-good-bg); color: var(--sf-good-text); }
 .hrvhs-sf .sf-pill.sf-flag { background: var(--sf-flag-bg); color: var(--sf-flag-text); }
+.hrvhs-sf .sf-pill-filter {
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.hrvhs-sf .sf-pill-filter:hover { border-color: var(--sf-teal); }
+.hrvhs-sf .sf-pill-filter.is-active {
+  background: var(--sf-teal);
+  border-color: var(--sf-teal);
+  color: #ffffff;
+}
 
 .hrvhs-sf .sf-topics { display: flex; flex-wrap: wrap; gap: 5px; }
 .hrvhs-sf .sf-topic {

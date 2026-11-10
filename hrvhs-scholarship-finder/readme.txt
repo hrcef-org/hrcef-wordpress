@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -83,6 +83,17 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.5 =
+* Clicking a tag on a card now starts over: it clears the search and
+  every filter, then filters on that tag alone. Clicking it again clears it.
+* The filter pills on a card work the same way: degree path, GPA,
+  FAFSA/ORSAA required, No essay and the essay topic. "Any degree path",
+  "No GPA minimum", "Essay: see page" and "Multi-year" have no filter of
+  their own and stay plain labels.
+* On a phone, adding a filter in any way jumps to the top of the
+  scholarship list. Search and GPA jump once entered (Enter or the
+  keyboard's Search/Done key), not on every keystroke.
 
 = 1.2.4 =
 * The tags on each scholarship card are now buttons. Clicking one filters

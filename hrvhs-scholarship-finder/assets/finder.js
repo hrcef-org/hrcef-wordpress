@@ -323,15 +323,50 @@
     if (plus) return t("awards")(plus[1] + "+");
     return t("awards")(a);
   }
+  /* The pills on a card. A pill that matches a sidebar filter carries
+   * apply() to set that filter and on() to say whether it is set; "Any
+   * degree path", "No GPA minimum", "Essay: see page" and "Multi-year" have
+   * no filter of their own and stay plain labels. */
   function cardPills(it) {
-    var p = [{ text: degreeLabel(it.degree), cls: "" }];
-    p.push(it.gpa === null
-      ? { text: t("noGpaMin"), cls: "sf-good" }
-      : { text: t("gpaPlus")(Number(it.gpa).toFixed(2)), cls: "" });
-    if (it.fafsa) p.push({ text: t("fafsaReq"), cls: "sf-flag" });
-    if (it.essay === "No Essay") p.push({ text: t("noEssay"), cls: "sf-good" });
-    else if (it.essay === "Not specified" || !it.essay) p.push({ text: t("essaySee"), cls: "" });
-    else p.push({ text: t("essayOf")(essayLabel(it.essay)), cls: "" });
+    var p = [];
+    var deg = { text: degreeLabel(it.degree), cls: "" };
+    if (it.degree === "four" || it.degree === "trade") {
+      deg.apply = function () { state.degree = it.degree; };
+      deg.on = function () { return state.degree === it.degree; };
+    }
+    p.push(deg);
+    if (it.gpa === null) {
+      p.push({ text: t("noGpaMin"), cls: "sf-good" });
+    } else {
+      p.push({
+        text: t("gpaPlus")(Number(it.gpa).toFixed(2)), cls: "",
+        apply: function () { state.gpa = Number(it.gpa); },
+        on: function () { return state.gpa !== null && Number(state.gpa) === Number(it.gpa); }
+      });
+    }
+    if (it.fafsa) {
+      p.push({
+        text: t("fafsaReq"), cls: "sf-flag",
+        apply: function () { state.fafsa = "yes"; },
+        on: function () { return state.fafsa === "yes"; }
+      });
+    }
+    if (it.essay === "No Essay") {
+      p.push({
+        text: t("noEssay"), cls: "sf-good",
+        apply: function () { state.noEssay = true; },
+        on: function () { return state.noEssay; }
+      });
+    } else if (it.essay === "Not specified" || !it.essay) {
+      p.push({ text: t("essaySee"), cls: "" });
+    } else {
+      var parts = essayParts(it);
+      p.push({
+        text: t("essayOf")(essayLabel(it.essay)), cls: "",
+        apply: function () { parts.forEach(function (e) { state.essays.push(e); }); },
+        on: function () { return parts.length > 0 && parts.every(function (e) { return state.essays.indexOf(e) !== -1; }); }
+      });
+    }
     if (it.multi_year) p.push({ text: t("multiYear"), cls: "" });
     return p;
   }
@@ -350,18 +385,52 @@
     return cardTopicEntries(it).map(function (e) { return e.value; });
   }
 
-  /* Clicking a tag on a card filters its group to just that tag, keeping
-   * every other filter and the search. Clicking it again removes it. */
-  function filterByTag(groupKey, v) {
-    var list = state.tags[groupKey];
-    var only = list.length === 1 && list[0] === v;
-    list.length = 0;
-    if (!only) list.push(v);
+  /* Clicking a tag or a filter pill on a card starts over: it clears the
+   * search and every filter, then applies just that one. Clicking it again
+   * while it is the only filter set clears it. */
+  function filterSnapshot() {
+    return JSON.stringify([state.q, state.degree, state.gpa, state.fafsa, state.noEssay,
+      state.essays.slice().sort(),
+      GROUPS.map(function (g) { return state.tags[g.key].slice().sort(); })]);
+  }
+  /* On a phone the filters sit above the results, so after a filter is
+   * added the page jumps to the top of the list. On a wide screen the list
+   * is beside the filters; there it only scrolls back up when a click on a
+   * card ("force") leaves the top of the list off screen. */
+  var NARROW = window.matchMedia ? window.matchMedia("(max-width: 840px)") : null;
+  function jumpToResults(force) {
+    var h = refs.resultsHead;
+    if (!h || !h.scrollIntoView) return;
+    var top = h.getBoundingClientRect().top;
+    var narrow = !!(NARROW && NARROW.matches);
+    if (narrow ? Math.abs(top) < 4 : !(force && top < 0)) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { h.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); }
+    catch (e) { h.scrollIntoView(); }
+  }
+
+  function filterOnly(apply) {
+    var before = filterSnapshot();
+    clearFilters();
+    state.q = "";
     state.cleared = false;
-    syncChips();
+    if (refs.searchInput) refs.searchInput.value = "";
+    apply();
+    if (filterSnapshot() === before) clearFilters();
+    syncControls();
     render();
-    var top = refs.resultsHead && refs.resultsHead.getBoundingClientRect().top;
-    if (top < 0 && refs.resultsHead.scrollIntoView) refs.resultsHead.scrollIntoView();
+    if (anyFilterActive()) jumpToResults(true);
+  }
+  function filterByTag(groupKey, v) {
+    filterOnly(function () { state.tags[groupKey].push(v); });
+  }
+  function pressable(cls, text, on, onClick) {
+    var b = el("button", cls, text);
+    b.type = "button";
+    b.classList.toggle("is-active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.addEventListener("click", onClick);
+    return b;
   }
 
   /* Search text per item and language: the scholarship name, its tags and
@@ -478,6 +547,14 @@
       }
       render();
     });
+    refs.searchInput.setAttribute("enterkeyhint", "search");
+    refs.searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && state.q.trim()) {
+        e.preventDefault();
+        refs.searchInput.blur();
+        jumpToResults();
+      }
+    });
     group(t("search")).appendChild(refs.searchInput);
 
     function segmented(labelText, key, options) {
@@ -496,6 +573,7 @@
           state.cleared = false;
           syncSeg(wrap, opt.val);
           render();
+          if (opt.val !== "all") jumpToResults();
         });
         wrap.appendChild(b);
       });
@@ -520,6 +598,13 @@
       state.cleared = false;
       render();
     });
+    refs.gpaInput.setAttribute("enterkeyhint", "done");
+    refs.gpaInput.addEventListener("change", function () {
+      if (state.gpa !== null && !isNaN(state.gpa)) jumpToResults();
+    });
+    refs.gpaInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); refs.gpaInput.blur(); }
+    });
     group(t("myGpa")).appendChild(refs.gpaInput);
 
     refs.fafsaSeg = segmented(t("needPaperwork"), "fafsa", [
@@ -538,6 +623,7 @@
       state.noEssay = refs.noEssayCheck.checked;
       state.cleared = false;
       render();
+      if (state.noEssay) jumpToResults();
     });
     checkLabel.appendChild(refs.noEssayCheck);
     checkLabel.appendChild(el("span", null, t("noEssayOnly")));
@@ -560,6 +646,7 @@
           state.cleared = false;
           syncChips();
           render();
+          if (list.indexOf(v) !== -1) jumpToResults();
         });
         wrap.appendChild(c);
       });
@@ -706,7 +793,10 @@
 
     var pills = el("div", "sf-pills");
     cardPills(it).forEach(function (p) {
-      pills.appendChild(el("span", "sf-pill" + (p.cls ? " " + p.cls : ""), p.text));
+      var cls = "sf-pill" + (p.cls ? " " + p.cls : "");
+      pills.appendChild(p.apply
+        ? pressable(cls + " sf-pill-filter", p.text, p.on(), function () { filterOnly(p.apply); })
+        : el("span", cls, p.text));
     });
     card.appendChild(pills);
 
@@ -714,13 +804,8 @@
     if (topics.length) {
       var wrap = el("div", "sf-topics");
       cardTopicEntries(it).forEach(function (e) {
-        var b = el("button", "sf-topic", tagLabel(e.value));
-        b.type = "button";
         var on = state.tags[e.group].indexOf(e.value) !== -1;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        b.addEventListener("click", function () { filterByTag(e.group, e.value); });
-        wrap.appendChild(b);
+        wrap.appendChild(pressable("sf-topic", tagLabel(e.value), on, function () { filterByTag(e.group, e.value); }));
       });
       card.appendChild(wrap);
     }
