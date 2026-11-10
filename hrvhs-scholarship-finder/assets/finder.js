@@ -273,8 +273,14 @@
 
   var state = {
     q: "", degree: "all", gpa: null, fafsa: "all", noEssay: false,
-    essays: [], tags: {}, sort: "amount-desc", open: {}, cleared: false
+    essays: [], tags: {}, sort: "amount-desc", open: {}, cleared: false,
+    /* Set only from a card's labels; the sidebar has no control for them. */
+    only: { anyDegree: false, noGpaMin: false, essayUnlisted: false, multiYear: false }
   };
+  var ONLY_KEYS = ["anyDegree", "noGpaMin", "essayUnlisted", "multiYear"];
+  function onlyLabel(k) {
+    return { anyDegree: t("degAny"), noGpaMin: t("noGpaMin"), essayUnlisted: t("essaySee"), multiYear: t("multiYear") }[k];
+  }
   GROUPS.forEach(function (g) { state.tags[g.key] = []; });
 
   /* Selection lists are emptied in place, never replaced, because chip
@@ -284,12 +290,14 @@
   }
   function anyFilterActive() {
     if (state.degree !== "all" || state.gpa !== null || state.fafsa !== "all" || state.noEssay || state.essays.length) return true;
+    if (ONLY_KEYS.some(function (k) { return state.only[k]; })) return true;
     return GROUPS.some(function (g) { return state.tags[g.key].length > 0; });
   }
   function clearFilters() {
     state.degree = "all"; state.gpa = null; state.fafsa = "all"; state.noEssay = false;
     state.essays.length = 0;
     GROUPS.forEach(function (g) { state.tags[g.key].length = 0; });
+    ONLY_KEYS.forEach(function (k) { state.only[k] = false; });
   }
 
   /* ---------- tiny DOM helpers ---------- */
@@ -323,20 +331,30 @@
     if (plus) return t("awards")(plus[1] + "+");
     return t("awards")(a);
   }
-  /* The pills on a card. A pill that matches a sidebar filter carries
-   * apply() to set that filter and on() to say whether it is set; "Any
-   * degree path", "No GPA minimum", "Essay: see page" and "Multi-year" have
-   * no filter of their own and stay plain labels. */
+  /* The pills on a card. Each carries apply() to set the filter it stands
+   * for and on() to say whether that filter is set. Most map to a sidebar
+   * control; "Any degree path", "No GPA minimum", "Essay: see page" and
+   * "Multi-year" use filters that only the card labels set (state.only). */
   function cardPills(it) {
     var p = [];
-    var deg = { text: degreeLabel(it.degree), cls: "" };
-    if (it.degree === "four" || it.degree === "trade") {
-      deg.apply = function () { state.degree = it.degree; };
-      deg.on = function () { return state.degree === it.degree; };
+    function only(k) {
+      return {
+        apply: function () { state.only[k] = true; },
+        on: function () { return state.only[k]; }
+      };
     }
-    p.push(deg);
+    function withFilter(pill, f) { pill.apply = f.apply; pill.on = f.on; return pill; }
+    if (it.degree === "four" || it.degree === "trade") {
+      p.push({
+        text: degreeLabel(it.degree), cls: "",
+        apply: function () { state.degree = it.degree; },
+        on: function () { return state.degree === it.degree; }
+      });
+    } else {
+      p.push(withFilter({ text: degreeLabel(it.degree), cls: "" }, only("anyDegree")));
+    }
     if (it.gpa === null) {
-      p.push({ text: t("noGpaMin"), cls: "sf-good" });
+      p.push(withFilter({ text: t("noGpaMin"), cls: "sf-good" }, only("noGpaMin")));
     } else {
       p.push({
         text: t("gpaPlus")(Number(it.gpa).toFixed(2)), cls: "",
@@ -358,7 +376,7 @@
         on: function () { return state.noEssay; }
       });
     } else if (it.essay === "Not specified" || !it.essay) {
-      p.push({ text: t("essaySee"), cls: "" });
+      p.push(withFilter({ text: t("essaySee"), cls: "" }, only("essayUnlisted")));
     } else {
       var parts = essayParts(it);
       p.push({
@@ -367,7 +385,7 @@
         on: function () { return parts.length > 0 && parts.every(function (e) { return state.essays.indexOf(e) !== -1; }); }
       });
     }
-    if (it.multi_year) p.push({ text: t("multiYear"), cls: "" });
+    if (it.multi_year) p.push(withFilter({ text: t("multiYear"), cls: "" }, only("multiYear")));
     return p;
   }
   /* A card's tags, each once, with the first filter group it appears in
@@ -390,7 +408,7 @@
    * while it is the only filter set clears it. */
   function filterSnapshot() {
     return JSON.stringify([state.q, state.degree, state.gpa, state.fafsa, state.noEssay,
-      state.essays.slice().sort(),
+      state.essays.slice().sort(), state.only,
       GROUPS.map(function (g) { return state.tags[g.key].slice().sort(); })]);
   }
   /* On a phone the filters sit above the results, so after a filter is
@@ -463,6 +481,10 @@
     if (state.fafsa === "yes" && !it.fafsa) return false;
     if (state.fafsa === "no" && it.fafsa) return false;
     if (state.noEssay && it.essay !== "No Essay") return false;
+    if (state.only.anyDegree && it.degree !== "any") return false;
+    if (state.only.noGpaMin && it.gpa !== null) return false;
+    if (state.only.essayUnlisted && !(it.essay === "Not specified" || !it.essay)) return false;
+    if (state.only.multiYear && !it.multi_year) return false;
     if (state.essays.length) {
       var parts = essayParts(it);
       if (!state.essays.some(function (e) { return parts.indexOf(e) !== -1; })) return false;
@@ -852,6 +874,9 @@
     if (state.gpa !== null && !isNaN(state.gpa)) pills.push({ label: t("gpaLe")(state.gpa), clear: function () { state.gpa = null; } });
     if (state.fafsa !== "all") pills.push({ label: state.fafsa === "yes" ? t("requiresFafsa") : t("skipsFafsa"), clear: function () { state.fafsa = "all"; } });
     if (state.noEssay) pills.push({ label: t("noEssayPill"), clear: function () { state.noEssay = false; } });
+    ONLY_KEYS.forEach(function (k) {
+      if (state.only[k]) pills.push({ label: onlyLabel(k), clear: function () { state.only[k] = false; } });
+    });
     state.essays.forEach(function (e) {
       pills.push({ label: t("essayOf")(essayLabel(e)), clear: function () { toggleIn(state.essays, e); } });
     });
