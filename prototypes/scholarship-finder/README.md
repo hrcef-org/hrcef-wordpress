@@ -2,7 +2,7 @@
 
 ## What this is
 
-`index.html` is the **real plugin front-end** (`assets/finder.js` and `assets/finder.css` from `hrvhs-scholarship-finder/`, version 1.2.7) running on a snapshot of the program spreadsheet taken October 15, 2026. The data block in the page is the exact output of the plugin's own `[scholarship_finder]` shortcode, so what you see here is what the WordPress page will show.
+`index.html` is the **real plugin front-end** (`assets/finder.js` and `assets/finder.css` from `hrvhs-scholarship-finder/`, version 1.2.8) running on the data the live staging site last synced from the program spreadsheet (`snapshot.json`, copied from the finder page). What you see here is what the WordPress page shows.
 
 It replaces the earlier hand-built prototype, which was a separate implementation that had drifted from the plugin.
 

@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -83,6 +83,12 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.8 =
+* The degree-path filter is now strict: "A 4-year college" shows only
+  scholarships marked Four-year Degree, and "Trade / vocational / 2-year"
+  only those marked Trade / Vocational / Assoc. Scholarships open to any
+  path show under "Any path", or by clicking "Any degree path" on a card.
 
 = 1.2.7 =
 * Every label on a card now filters when clicked, including "Any degree

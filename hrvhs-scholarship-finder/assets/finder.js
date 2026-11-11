@@ -476,7 +476,10 @@
       var phrase = fold(state.q).replace(/\s+/g, " ").trim();
       if (phrase && searchText(i).indexOf(phrase) === -1) return false;
     }
-    if (state.degree !== "all" && it.degree !== "any" && it.degree !== state.degree) return false;
+    /* Strict: "A 4-year college" shows only scholarships marked four-year,
+     * and trade only those marked trade. Scholarships open to any path show
+     * under "Any path" (or the card's "Any degree path" label). */
+    if (state.degree !== "all" && it.degree !== state.degree) return false;
     if (state.gpa !== null && !isNaN(state.gpa) && it.gpa !== null && it.gpa > state.gpa) return false;
     if (state.fafsa === "yes" && !it.fafsa) return false;
     if (state.fafsa === "no" && it.fafsa) return false;
