@@ -201,7 +201,7 @@ When creating a new version:
 - Testimonials: v1.1.1 (`hrcef-testimonials-plugin-v1.1.1.zip`)
 - Announcement Banner: v1.0.3 (`hrcef-announcement-banner-v1.0.3.zip`)
 - Grant Highlights: v1.3.1 (`hrcef-grant-highlights-v1.3.1.zip`)
-- Scholarship Finder: v1.2.8 (`hrvhs-scholarship-finder-v1.2.8.zip`)
+- Scholarship Finder: v1.2.12 (`hrvhs-scholarship-finder-v1.2.12.zip`)
 
 ## Site Migration Notes (Future Reference)
 
@@ -258,9 +258,9 @@ If you ever need to migrate from WordPress.com:
 
 ### 4. HRVHS Scholarship Finder Plugin
 **Location:** `/hrvhs-scholarship-finder/`
-**Current Version:** v1.2.8
-**Zip File:** `hrvhs-scholarship-finder-v1.2.8.zip`
-**Status:** v1.2.1 installed on its own page (not the home page — too crowded there); v1.2.8 ready to upload
+**Current Version:** v1.2.12
+**Zip File:** `hrvhs-scholarship-finder-v1.2.12.zip`
+**Status:** v1.2.12 installed (English and Spanish finder pages)
 **Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
 
 **Features:**
@@ -270,6 +270,10 @@ If you ever need to migrate from WordPress.com:
 - Settings page reports the filter groups found and rows with no Link after each sync
 
 **Version history:**
+- **v1.2.12** — On pages with a set language (both finder pages) the finder hides its own English/Español buttons; the header switcher is used instead. File: `hrvhs-scholarship-finder-v1.2.12.zip`
+- **v1.2.11** — Whole scholarship card is clickable and opens the scholarship page; tags and pills still filter. File: `hrvhs-scholarship-finder-v1.2.11.zip`
+- **v1.2.10** — Fix: Spanish links weren't found when the finder ran on a Spanish page. File: `hrvhs-scholarship-finder-v1.2.10.zip`
+- **v1.2.9** — Spanish links: in Spanish, "Ver y solicitar" opens the scholarship's Spanish page when one exists. The Spanish finder page always opens in Spanish. File: `hrvhs-scholarship-finder-v1.2.9.zip`
 - **v1.2.8** — Strict degree filter: "A 4-year college" shows only Four-year Degree scholarships, trade only Trade / Vocational / Assoc. File: `hrvhs-scholarship-finder-v1.2.8.zip`
 - **v1.2.7** — Every card label filters when clicked, including Any degree path, No GPA minimum, Essay: see page and Multi-year. File: `hrvhs-scholarship-finder-v1.2.7.zip`
 - **v1.2.6** — On phones, a floating "N of 75 scholarships ↓" button shows while the filters fill the screen and jumps to the list. File: `hrvhs-scholarship-finder-v1.2.6.zip`

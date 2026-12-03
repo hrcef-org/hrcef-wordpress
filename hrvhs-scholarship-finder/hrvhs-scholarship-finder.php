@@ -3,7 +3,7 @@
  * Plugin Name:       HRVHS Scholarship Finder
  * Plugin URI:        https://eschohrcef.wordpress.com/
  * Description:       Renders a filterable scholarship finder from the HRVHS Local Scholarship Program Google Sheet. The spreadsheet stays the single source of truth: this plugin fetches it on a daily schedule (or on demand), caches it, and displays it via the [scholarship_finder] shortcode.
- * Version:           1.2.8
+ * Version:           1.2.12
  * Author:            HRCEF / built with Claude
  * License:           GPL-2.0-or-later
  * Text Domain:       hrvhs-sf
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HRVHS_SF_VERSION', '1.2.8' );
+define( 'HRVHS_SF_VERSION', '1.2.12' );
 define( 'HRVHS_SF_OPTION_SETTINGS', 'hrvhs_sf_settings' );
 define( 'HRVHS_SF_OPTION_DATA', 'hrvhs_sf_data' );
 define( 'HRVHS_SF_CRON_HOOK', 'hrvhs_sf_daily_sync' );
@@ -231,6 +231,7 @@ function hrvhs_sf_sync() {
 	$parsed['synced_at']  = time();
 	$parsed['last_error'] = '';
 	update_option( HRVHS_SF_OPTION_DATA, $parsed, false );
+	delete_transient( 'hrvhs_sf_es_links' ); // sheet links may have changed
 	return true;
 }
 
@@ -542,9 +543,67 @@ function hrvhs_sf_titlecase( $s ) {
  * Shortcode + front-end assets
  * ---------------------------------------------------------------------- */
 
+/**
+ * Add "link_es" to each item whose Link points at a page on this site that has
+ * a published Spanish (Polylang) translation. In Spanish, the finder sends
+ * "Ver y solicitar" to that page; otherwise it uses the English link.
+ *
+ * Lookups are cached for 15 minutes and cleared whenever a page is saved, so a
+ * newly published Spanish page shows up quickly.
+ */
+function hrvhs_sf_add_spanish_links( $items ) {
+	if ( ! is_array( $items ) || ! function_exists( 'pll_get_post' ) ) {
+		return $items;
+	}
+	$map = get_transient( 'hrvhs_sf_es_links' );
+	if ( ! is_array( $map ) ) {
+		$map = array();
+		foreach ( $items as $it ) {
+			$link = isset( $it['link'] ) ? (string) $it['link'] : '';
+			if ( '' === $link || '/' !== $link[0] || isset( $map[ $link ] ) ) {
+				continue;
+			}
+			$map[ $link ] = '';
+			$path   = wp_parse_url( $link, PHP_URL_PATH );
+			// Look the page up by its path directly. url_to_postid() runs a query
+			// that Polylang limits to the current language, so on a Spanish page it
+			// can't see the English scholarship pages.
+			$page   = $path ? get_page_by_path( trim( $path, '/' ), OBJECT, 'page' ) : null;
+			$en_id  = $page ? (int) $page->ID : 0;
+			$es_id  = $en_id ? (int) pll_get_post( $en_id, 'es' ) : 0;
+			if ( $es_id && $es_id !== $en_id && 'publish' === get_post_status( $es_id ) ) {
+				$map[ $link ] = wp_make_link_relative( get_permalink( $es_id ) );
+			}
+		}
+		set_transient( 'hrvhs_sf_es_links', $map, 15 * MINUTE_IN_SECONDS );
+	}
+	foreach ( $items as $i => $it ) {
+		$link = isset( $it['link'] ) ? (string) $it['link'] : '';
+		if ( '' !== $link && ! empty( $map[ $link ] ) ) {
+			$items[ $i ]['link_es'] = $map[ $link ];
+		}
+	}
+	return $items;
+}
+add_action( 'save_post_page', function () { delete_transient( 'hrvhs_sf_es_links' ); } );
+
 add_shortcode( 'scholarship_finder', 'hrvhs_sf_shortcode' );
 function hrvhs_sf_shortcode( $atts = array() ) {
-	$atts = shortcode_atts( array( 'lang' => 'en' ), $atts, 'scholarship_finder' );
+	$atts = shortcode_atts( array( 'lang' => '' ), $atts, 'scholarship_finder' );
+
+	// Which language the page itself is in. An explicit lang="es"/"en" wins;
+	// otherwise the page's Polylang language is used. When the page language is
+	// known, the finder shows only that language and hides its own
+	// English/Español buttons (the site's language switcher handles it). With
+	// no page language, the buttons show and the visitor's choice is remembered.
+	$attr_lang = strtolower( trim( (string) $atts['lang'] ) );
+	$page_lang = in_array( $attr_lang, array( 'en', 'es' ), true ) ? $attr_lang : '';
+	if ( '' === $page_lang && function_exists( 'pll_current_language' ) ) {
+		$pll = pll_current_language();
+		if ( in_array( $pll, array( 'en', 'es' ), true ) ) {
+			$page_lang = $pll;
+		}
+	}
 	$data = get_option( HRVHS_SF_OPTION_DATA, array() );
 
 	// A cache written by the pre-1.2 parser has the old shape; rebuild it once.
@@ -564,11 +623,13 @@ function hrvhs_sf_shortcode( $atts = array() ) {
 	wp_enqueue_script( 'hrvhs-sf', plugins_url( 'assets/finder.js', __FILE__ ), array(), HRVHS_SF_VERSION, true );
 
 	$payload = array(
-		'items'        => $data['items'],
+		'items'        => hrvhs_sf_add_spanish_links( $data['items'] ),
 		'orgs'         => isset( $data['orgs'] ) ? array_values( $data['orgs'] ) : array(),
 		'tag_groups'   => isset( $data['tag_groups'] ) ? $data['tag_groups'] : array(),
 		'synced_at'    => ! empty( $data['synced_at'] ) ? wp_date( 'M j, Y', $data['synced_at'] ) : '',
-		'default_lang' => ( 'es' === strtolower( $atts['lang'] ) ) ? 'es' : 'en',
+		'default_lang' => ( 'es' === $page_lang ) ? 'es' : 'en',
+		'force_lang'   => $page_lang,
+		'show_toggle'  => '' === $page_lang,
 	);
 
 	ob_start();

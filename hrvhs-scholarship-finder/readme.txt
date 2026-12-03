@@ -4,7 +4,7 @@ Tags: scholarships, google sheets, education
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.2.8
+Stable tag: 1.2.12
 License: GPL-2.0-or-later
 
 Displays a filterable scholarship finder driven by the HRVHS Local Scholarship
@@ -83,6 +83,29 @@ The choice is remembered in the visitor's browser.
 * Nothing is ever machine-translated automatically.
 
 == Changelog ==
+
+= 1.2.12 =
+* On a page with a set language (a Polylang page, or [scholarship_finder
+  lang="en"/"es"]) the finder shows only that language and hides its own
+  English/Español buttons; use the site's language switcher instead. The
+  buttons still show where the page has no set language.
+
+= 1.2.11 =
+* The whole scholarship card is now clickable and opens the scholarship page
+  (the Spanish page in Spanish, when there is one). Tags and pills on the
+  card still filter the list. Cards highlight on hover.
+
+= 1.2.10 =
+* Fix: Spanish "Ver y solicitar" links were not found when the finder was
+  shown on a Spanish page (Polylang hid the English pages from the lookup).
+
+= 1.2.9 =
+* In Spanish, "Ver y solicitar" opens the scholarship's Spanish page when
+  one exists (a Polylang translation), and the English page otherwise.
+* A page in a set language always opens the finder in that language: the
+  Spanish finder page (a Spanish Polylang page, or [scholarship_finder
+  lang="es"]) starts in Spanish even if the visitor last chose English. On
+  other pages the visitor's last choice is still remembered.
 
 = 1.2.8 =
 * The degree-path filter is now strict: "A 4-year college" shows only

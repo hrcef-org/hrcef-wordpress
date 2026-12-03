@@ -211,10 +211,15 @@
   }
 
   var lang = payload.default_lang === "es" ? "es" : "en";
-  try {
-    var saved = window.localStorage.getItem("hrvhs_sf_lang");
-    if (saved === "en" || saved === "es") lang = saved;
-  } catch (e) { /* storage unavailable — keep default */ }
+  if (payload.force_lang === "en" || payload.force_lang === "es") {
+    // A page in a set language (e.g. the Spanish finder page) always opens in it.
+    lang = payload.force_lang;
+  } else {
+    try {
+      var saved = window.localStorage.getItem("hrvhs_sf_lang");
+      if (saved === "en" || saved === "es") lang = saved;
+    } catch (e) { /* storage unavailable — keep default */ }
+  }
 
   function t(key) {
     var v = STRINGS[lang][key];
@@ -726,8 +731,10 @@
     resultsHead.appendChild(countP);
 
     var controls = el("div", "sf-sort");
+    // The English/Español buttons only show when the page has no set language;
+    // on the site's English and Spanish finder pages the header switcher is used.
     var langWrap = el("span", "sf-lang");
-    [["en", "English"], ["es", "Español"]].forEach(function (o) {
+    if (payload.show_toggle !== false) [["en", "English"], ["es", "Español"]].forEach(function (o) {
       var b = el("button", "sf-lang-btn" + (lang === o[0] ? " is-active" : ""), o[1]);
       b.type = "button";
       b.setAttribute("lang", o[0]);
@@ -741,7 +748,7 @@
       });
       langWrap.appendChild(b);
     });
-    controls.appendChild(langWrap);
+    if (langWrap.childNodes.length) controls.appendChild(langWrap);
 
     var sortLabel = el("label", null, t("sort"));
     sortLabel.setAttribute("for", "hrvhs-sf-sort");
@@ -857,14 +864,19 @@
     }
 
     // Links to this site arrive as relative paths; links elsewhere stay absolute.
-    if (it.link && /^(https?:\/\/|\/(?!\/))/i.test(it.link)) {
+    // In Spanish, use the scholarship's Spanish page when one exists.
+    var href = (lang === "es" && it.link_es) ? it.link_es : it.link;
+    if (href && /^(https?:\/\/|\/(?!\/))/i.test(href)) {
       var foot = el("div", "sf-card-foot");
       var a = el("a", null, t("viewApply"));
-      a.href = it.link;
+      a.href = href;
       a.target = "_blank";
       a.rel = "noopener";
       foot.appendChild(a);
       card.appendChild(foot);
+      // The link stretches over the whole card (see .has-link in finder.css);
+      // the tag and pill buttons sit above it and still filter.
+      card.classList.add("has-link");
     }
     return card;
   }

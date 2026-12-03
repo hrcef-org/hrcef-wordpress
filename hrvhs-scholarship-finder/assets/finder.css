@@ -350,6 +350,30 @@
 }
 .hrvhs-sf .sf-card-foot a:hover { text-decoration: underline; }
 
+/* Whole card opens the scholarship page: the "View & apply" link is stretched
+ * over the card, and the filter buttons are lifted above it so they still
+ * work. Keyboard and screen-reader users still get the one real link. */
+.hrvhs-sf .sf-card { position: relative; transition: box-shadow 0.15s ease; }
+.hrvhs-sf .sf-card.has-link { cursor: pointer; }
+.hrvhs-sf .sf-card.has-link:hover {
+  box-shadow: 0 0 0 1px var(--sf-teal), 0 6px 18px rgba(15, 40, 70, 0.12);
+}
+.hrvhs-sf .sf-card.has-link:hover .sf-card-foot a { text-decoration: underline; }
+.hrvhs-sf .sf-card.has-link .sf-card-foot a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--sf-radius);
+}
+.hrvhs-sf .sf-card .sf-pill-filter,
+.hrvhs-sf .sf-card .sf-topic { position: relative; z-index: 2; }
+.hrvhs-sf .sf-card-foot a:focus-visible { outline: none; }
+.hrvhs-sf .sf-card-foot a:focus-visible::after {
+  outline: 2px solid var(--sf-teal);
+  outline-offset: 2px;
+}
+
 .hrvhs-sf .sf-empty {
   grid-column: 1 / -1;
   text-align: center;
