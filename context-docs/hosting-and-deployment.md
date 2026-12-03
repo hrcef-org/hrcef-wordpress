@@ -201,6 +201,7 @@ When creating a new version:
 - Testimonials: v1.1.1 (`hrcef-testimonials-plugin-v1.1.1.zip`)
 - Announcement Banner: v1.0.3 (`hrcef-announcement-banner-v1.0.3.zip`)
 - Grant Highlights: v1.3.1 (`hrcef-grant-highlights-v1.3.1.zip`)
+- Scholarship Finder: v1.2.12 (`hrvhs-scholarship-finder-v1.2.12.zip`)
 
 ## Site Migration Notes (Future Reference)
 
@@ -255,6 +256,35 @@ If you ever need to migrate from WordPress.com:
 - Responsive: 3 → 2 → 1 cards
 - Admin settings page with usage instructions
 
+### 4. HRVHS Scholarship Finder Plugin
+**Location:** `/hrvhs-scholarship-finder/`
+**Current Version:** v1.2.12
+**Zip File:** `hrvhs-scholarship-finder-v1.2.12.zip`
+**Status:** v1.2.12 installed (English and Spanish finder pages)
+**Site:** https://eschohrcef.wordpress.com/ (separate from hrcef.wordpress.com — see `context-docs/scholarship-finder-summary.md`)
+
+**Features:**
+- Daily sync from a Google Sheet (single source of truth), cached in the DB so visitors never hit Google
+- `[scholarship_finder]` shortcode; filters for degree path, GPA, FAFSA/ORSAA, essay type, and one group per `Tags: <Group>` column
+- English/Español toggle (Spanish reviewed by a native speaker; unreviewed values fall back to English; scholarship and organization names never translated)
+- Settings page reports the filter groups found and rows with no Link after each sync
+
+**Version history:**
+- **v1.2.12** — On pages with a set language (both finder pages) the finder hides its own English/Español buttons; the header switcher is used instead. File: `hrvhs-scholarship-finder-v1.2.12.zip`
+- **v1.2.11** — Whole scholarship card is clickable and opens the scholarship page; tags and pills still filter. File: `hrvhs-scholarship-finder-v1.2.11.zip`
+- **v1.2.10** — Fix: Spanish links weren't found when the finder ran on a Spanish page. File: `hrvhs-scholarship-finder-v1.2.10.zip`
+- **v1.2.9** — Spanish links: in Spanish, "Ver y solicitar" opens the scholarship's Spanish page when one exists. The Spanish finder page always opens in Spanish. File: `hrvhs-scholarship-finder-v1.2.9.zip`
+- **v1.2.8** — Strict degree filter: "A 4-year college" shows only Four-year Degree scholarships, trade only Trade / Vocational / Assoc. File: `hrvhs-scholarship-finder-v1.2.8.zip`
+- **v1.2.7** — Every card label filters when clicked, including Any degree path, No GPA minimum, Essay: see page and Multi-year. File: `hrvhs-scholarship-finder-v1.2.7.zip`
+- **v1.2.6** — On phones, a floating "N of 75 scholarships ↓" button shows while the filters fill the screen and jumps to the list. File: `hrvhs-scholarship-finder-v1.2.6.zip`
+- **v1.2.5** — Clicking a card tag or filter pill (degree, GPA, FAFSA, no essay, essay topic) clears the search and other filters and applies just that one. On phones, adding any filter jumps to the top of the list; search and GPA jump on Enter. File: `hrvhs-scholarship-finder-v1.2.5.zip`
+- **v1.2.4** — Tags on scholarship cards are buttons: clicking one filters its group to that tag, keeping other filters; clicking again removes it. File: `hrvhs-scholarship-finder-v1.2.4.zip`
+- **v1.2.3** — Links to the scholarship site become relative, so View & apply works on staging, eschol.hrcef.org and the launch domain hrvscholarships.hrcef.org. A Link cell holding only a page slug now works. File: `hrvhs-scholarship-finder-v1.2.3.zip`
+- **v1.2.2** — Every finder string now reviewed Spanish: the three messages added in 1.2.0, and Forestry as "Silvicultura". File: `hrvhs-scholarship-finder-v1.2.2.zip`
+- **v1.2.1** — Spanish reviewed by Jaileen (Oct 27) now ships: all filter headings, tag values, Essay Bank values and interface text. Three messages added in 1.2.0 stay English until reviewed. Spanish is generated from `translations/spanish-review.csv` by `translations/tools/bake_es.py`. File: `hrvhs-scholarship-finder-v1.2.1.zip`
+- **v1.2.0** — Reads the redesigned sheet: Organization Name, `Tags: <Group>` columns, `Tags: Multi-Year` flag, Link. Feedback-round changes (Funding Partner filter removed, copy updates, "Clear all" button, clear filters on search). Accent-insensitive phrase search. Fixes a hole where a sheet cell containing `</script>` could run as script. File: `hrvhs-scholarship-finder-v1.2.0.zip`
+- **v1.1.0** — Initial release, built for the original sheet layout (divider rows, single Tags column, Notes). Never deployed.
+
 ---
 
 ## Prototypes & Development Servers
@@ -284,11 +314,19 @@ python3 -m http.server 8002
 ```
 Open: http://localhost:8002
 
+**Scholarship Finder:**
+```bash
+cd /Users/barry/Projects/hrcef-wordpress/prototypes/scholarship-finder
+python3 -m http.server 8003
+```
+Open: http://localhost:8003
+
 ### Port Assignments
 - **8000** - Testimonials Plugin
 - **8001** - Announcement Banner
 - **8002** - Grant Highlights
-- **8003+** - Future prototypes
+- **8003** - Scholarship Finder
+- **8004+** - Future prototypes
 
 ### Stopping Servers
 Press `Ctrl+C` in the terminal running the server.
